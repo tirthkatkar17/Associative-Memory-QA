@@ -27,3 +27,11 @@ venv.bak/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Local data & databases
+data/
+scratch/
+results/ui_runs/
+results/runner.lock
+*.db
+mlflow.db

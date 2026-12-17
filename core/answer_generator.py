@@ -14,7 +14,7 @@ import logging
 from typing import List, Dict, Optional, Tuple
 from dataclasses import dataclass, field
 
-from core.hopfield import RetrievalResult
+from core.hopfield_torch import RetrievalResult
 from core.query_handler import ProcessedQuery
 
 logger = logging.getLogger(__name__)
@@ -52,9 +52,9 @@ class AnswerGenerator:
 
     def __init__(
         self,
-        max_answer_length: int = 600,
+        max_answer_length: int = 16000,
         min_confidence_threshold: float = 0.1,
-        top_sentences: int = 5,
+        top_sentences: int = 10,
     ):
         self.max_answer_length = max_answer_length
         self.min_confidence_threshold = min_confidence_threshold
@@ -334,11 +334,6 @@ class AnswerGenerator:
             lines.append(f"\n**Example / Note:** {example}")
 
         answer = "\n".join(lines).strip()
-
-        # Final length guard
-        if len(answer) > self.max_answer_length + 400:
-            answer = answer[:self.max_answer_length + 400].rsplit('\n', 1)[0] + "\n- *(truncated)*"
-
         return answer
 
     def _build_highlighted_passages(
@@ -357,8 +352,8 @@ class AnswerGenerator:
                 pattern = re.compile(re.escape(kw), re.IGNORECASE)
                 highlighted_words.extend([m.start() for m in pattern.finditer(text)])
 
-            # Truncate passage for display
-            display_text = text[:300] + ("..." if len(text) > 300 else "")
+            # Keep full passage text flexible for display
+            display_text = text
 
             passages.append({
                 "text": display_text,
@@ -546,3 +541,116 @@ ANSWER:"""
         # Placeholder: in production, call your LLM API here
         # response = call_llm_api(prompt, self.model_name)
         raise NotImplementedError("External LLM integration not configured.")
+from typing import List, Dict, Any, Tuple
+
+
+class ExtractiveQAAnswerGenerator(AnswerGenerator):
+    """
+    End-to-End Extractive QA generator using a pre-trained QA model.
+    """
+    def __init__(self, model_name='deepset/roberta-base-squad2', **kwargs):
+        super().__init__(**kwargs)
+        try:
+            from transformers import AutoTokenizer, AutoModelForQuestionAnswering
+            import torch
+        except ImportError:
+            raise ImportError("Please install transformers and torch to use ExtractiveQAAnswerGenerator")
+            
+        self.model_name = model_name
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        self.model = AutoModelForQuestionAnswering.from_pretrained(model_name)
+        self.model.eval()
+
+    def generate(self, processed_query: ProcessedQuery, retrieved_chunks: List[RetrievalResult]) -> GeneratedAnswer:
+        import torch
+        
+        if not retrieved_chunks:
+            return GeneratedAnswer(
+                query=processed_query.original,
+                answer="I could not find any relevant information to answer your question.",
+                confidence=0.0,
+                evidence_chunks=[],
+                highlighted_passages=[],
+                sources=[],
+                answer_type="extractive_span",
+                generation_stats={"model": self.model_name}
+            )
+
+        question = processed_query.original
+        
+        # Proper chunking to prevent truncation loss
+        best_score = float('-inf')
+        best_start = 0
+        best_end = 0
+        best_input_ids = None
+        best_chunk = retrieved_chunks[0]
+        
+        for chunk in retrieved_chunks:
+            context = chunk.text if hasattr(chunk, 'text') else chunk['text']
+            
+            inputs = self.tokenizer(
+                question,
+                context,
+                add_special_tokens=True,
+                return_tensors="pt",
+                truncation="only_second",
+                max_length=512,
+                stride=128,
+                return_overflowing_tokens=True,
+                return_offsets_mapping=True,
+                padding="max_length"
+            )
+            
+            # evaluate each window
+            for i in range(len(inputs["input_ids"])):
+                input_ids = inputs["input_ids"][i].unsqueeze(0)
+                attention_mask = inputs["attention_mask"][i].unsqueeze(0)
+                
+                with torch.no_grad():
+                    outputs = self.model(input_ids=input_ids, attention_mask=attention_mask)
+                    start_logits = outputs.start_logits[0]
+                    end_logits = outputs.end_logits[0]
+                    
+                # Exclude question tokens from answer space
+                sequence_ids = inputs.sequence_ids(i)
+                context_mask = [1 if s == 1 else 0 for s in sequence_ids]
+                
+                # Mask out logits outside of context
+                for idx, mask_val in enumerate(context_mask):
+                    if mask_val == 0:
+                        start_logits[idx] = -10000
+                        end_logits[idx] = -10000
+                
+                start_probs = torch.nn.functional.softmax(start_logits, dim=-1)
+                end_probs = torch.nn.functional.softmax(end_logits, dim=-1)
+                
+                start_idx = torch.argmax(start_logits)
+                end_idx = torch.argmax(end_logits)
+                
+                score = (start_probs[start_idx] * end_probs[end_idx]).item()
+                if score > best_score and start_idx <= end_idx:
+                    best_score = score
+                    best_start = start_idx
+                    best_end = end_idx
+                    best_input_ids = input_ids[0]
+                    best_chunk = chunk
+
+        if best_score > float('-inf') and best_start > 0 and best_start <= best_end:
+            answer_tokens = best_input_ids[best_start:best_end+1]
+            answer_text = self.tokenizer.decode(answer_tokens, skip_special_tokens=True)
+            conf = min(best_score, 1.0)
+        else:
+            first_text = retrieved_chunks[0].text if hasattr(retrieved_chunks[0], 'text') else retrieved_chunks[0]['text']
+            answer_text = "Could not extract a specific answer span. Context suggests: " + first_text[:200] + "..."
+            conf = 0.3
+            
+        return GeneratedAnswer(
+            query=question,
+            answer=answer_text,
+            confidence=conf,
+            evidence_chunks=retrieved_chunks,
+            highlighted_passages=self._build_highlighted_passages(retrieved_chunks, processed_query.keywords),
+            sources=list(dict.fromkeys(c.source if hasattr(c, 'source') else c.get('metadata', {}).get('source', 'Unknown') for c in retrieved_chunks)),
+            answer_type="extractive_span",
+            generation_stats={"model": self.model_name}
+        )

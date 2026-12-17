@@ -1,0 +1,151 @@
+{
+  "num_queries": 6,
+  "recall_at_1": 0.8333333333333334,
+  "recall_at_3": 0.8333333333333334,
+  "recall_at_5": 0.8333333333333334,
+  "mean_reciprocal_rank_mrr": 0.8333333333333334,
+  "ndcg_at_5": 0.5109559939712153,
+  "avg_latency_ms": 50.53090000005037,
+  "mean_attractor_energy": -0.4917441209157308,
+  "memory_stats": {
+    "level1_raw_memory_count": 5,
+    "level2_semantic_patterns": 5,
+    "level3_associative_beta": 8.0,
+    "level4_kg_nodes": 16,
+    "level4_kg_edges": 14,
+    "level5_episodic_interactions": 0
+  },
+  "query_details": [
+    {
+      "query": "What does YARN coordinate in Hadoop clusters?",
+      "gold_ids": [
+        "chunk_yarn",
+        "d1"
+      ],
+      "retrieved_ids": [
+        "chunk_yarn",
+        "chunk_spark",
+        "chunk_postgres",
+        "chunk_k8s",
+        "chunk_hopfield"
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "latency_ms": 212.93,
+      "attractor_energy": -0.5033875703811646,
+      "is_grounded": true
+    },
+    {
+      "query": "How does Apache Spark achieve in-memory distributed computation?",
+      "gold_ids": [
+        "d2",
+        "chunk_spark"
+      ],
+      "retrieved_ids": [
+        "chunk_spark",
+        "chunk_yarn",
+        "chunk_postgres",
+        "chunk_k8s",
+        "chunk_hopfield"
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "latency_ms": 19.76,
+      "attractor_energy": -0.5038753747940063,
+      "is_grounded": true
+    },
+    {
+      "query": "What is the storage capacity of continuous modern Hopfield networks?",
+      "gold_ids": [
+        "chunk_hopfield",
+        "d3"
+      ],
+      "retrieved_ids": [
+        "chunk_hopfield",
+        "chunk_k8s",
+        "chunk_yarn",
+        "chunk_spark",
+        "chunk_postgres"
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "latency_ms": 15.12,
+      "attractor_energy": -0.5003185272216797,
+      "is_grounded": true
+    },
+    {
+      "query": "How does PostgreSQL handle ACID transactions and concurrency?",
+      "gold_ids": [
+        "d4",
+        "chunk_postgres"
+      ],
+      "retrieved_ids": [
+        "chunk_postgres",
+        "chunk_spark",
+        "chunk_yarn",
+        "chunk_k8s",
+        "chunk_hopfield"
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "latency_ms": 25.6,
+      "attractor_energy": -0.5019104480743408,
+      "is_grounded": true
+    },
+    {
+      "query": "What system automates container deployment and self-healing pods?",
+      "gold_ids": [
+        "chunk_k8s",
+        "d5"
+      ],
+      "retrieved_ids": [
+        "chunk_k8s",
+        "chunk_yarn",
+        "chunk_postgres",
+        "chunk_spark",
+        "chunk_hopfield"
+      ],
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg@5": 0.6131471927654584,
+      "latency_ms": 15.52,
+      "attractor_energy": -0.5009137988090515,
+      "is_grounded": true
+    },
+    {
+      "query": "What is the atmospheric composition of Jupiter's moon Europa?",
+      "gold_ids": [
+        "nonexistent_doc_id"
+      ],
+      "retrieved_ids": [
+        "chunk_spark",
+        "chunk_yarn",
+        "chunk_postgres",
+        "chunk_k8s",
+        "chunk_hopfield"
+      ],
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg@5": 0.0,
+      "latency_ms": 14.26,
+      "attractor_energy": -0.44005900621414185,
+      "is_grounded": true
+    }
+  ]
+}

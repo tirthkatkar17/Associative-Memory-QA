@@ -1,0 +1,200 @@
+{
+  "analysis_name": "Hopfield Multi-Step State-Drift Hypothesis Test",
+  "dataset": "SQuAD (10k real passages, 1000 validation queries)",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "hopfield_config": {
+    "beta": 8.0,
+    "n_iter": 3,
+    "update_rule": "legacy_momentum",
+    "momentum_alpha": 0.7
+  },
+  "total_queries_evaluated": 1000,
+  "cosine_gold_recall@10": 0.917,
+  "hopfield_n3_gold_recall@10": 0.825,
+  "num_drifting_queries": 93,
+  "pct_drifting_queries": 9.3,
+  "aggregate_per_iteration_stats": {
+    "iteration_0": {
+      "mean_gold_rank": 5.21505376344086,
+      "median_gold_rank": 5.0,
+      "mean_gold_attention": 0.002764633990653981,
+      "mean_top1_attention_mass": 0.004963088184795393,
+      "mean_cosine_with_initial_query": 1.0000000346091487,
+      "mean_cosine_with_gold_passage": 0.45194777045198664,
+      "pct_gold_in_top10": 100.0
+    },
+    "iteration_1": {
+      "mean_gold_rank": 10.268817204301076,
+      "median_gold_rank": 9.0,
+      "mean_gold_attention": 0.0023464933069052315,
+      "mean_top1_attention_mass": 0.005086472283007317,
+      "mean_cosine_with_initial_query": 0.9692044450390723,
+      "mean_cosine_with_gold_passage": 0.4611668487389882,
+      "pct_gold_in_top10": 63.44086021505376
+    },
+    "iteration_2": {
+      "mean_gold_rank": 31.537634408602152,
+      "median_gold_rank": 18.0,
+      "mean_gold_attention": 0.0017770692450745451,
+      "mean_top1_attention_mass": 0.004791263077828673,
+      "mean_cosine_with_initial_query": 0.8972172217984353,
+      "mean_cosine_with_gold_passage": 0.4457227119835474,
+      "pct_gold_in_top10": 0.0
+    },
+    "iteration_3": {
+      "mean_gold_rank": 104.53763440860214,
+      "median_gold_rank": 42.0,
+      "mean_gold_attention": 0.001288274184629191,
+      "mean_top1_attention_mass": 0.004387843572805005,
+      "mean_cosine_with_initial_query": 0.8103392239539854,
+      "mean_cosine_with_gold_passage": 0.4157093245816487,
+      "pct_gold_in_top10": 0.0
+    }
+  },
+  "representative_case_studies": [
+    {
+      "query_index": 9,
+      "question": "What does AFC stand for?",
+      "gold_id": "gold_ctx_0",
+      "gold_title": "Super Bowl 50 was an American football game to det",
+      "steps": [
+        {
+          "iteration": 0,
+          "gold_rank": 4,
+          "gold_attention": 0.0016647115116938949,
+          "top1_attention": 0.002610420808196068,
+          "top1_id": "distractor_3691",
+          "top1_title": "On February 17, 2010, AF1 announced it would use t",
+          "cos_sim_with_initial_query": 1.0,
+          "cos_sim_with_gold_passage": 0.4026690721511841
+        },
+        {
+          "iteration": 1,
+          "gold_rank": 9,
+          "gold_attention": 0.0014178591081872582,
+          "top1_attention": 0.0027137943543493748,
+          "top1_id": "distractor_3691",
+          "top1_title": "On February 17, 2010, AF1 announced it would use t",
+          "cos_sim_with_initial_query": 0.9706652760505676,
+          "cos_sim_with_gold_passage": 0.41236573457717896
+        },
+        {
+          "iteration": 2,
+          "gold_rank": 17,
+          "gold_attention": 0.0010396966245025396,
+          "top1_attention": 0.0023652194067835808,
+          "top1_id": "distractor_3691",
+          "top1_title": "On February 17, 2010, AF1 announced it would use t",
+          "cos_sim_with_initial_query": 0.9014868140220642,
+          "cos_sim_with_gold_passage": 0.3956117630004883
+        },
+        {
+          "iteration": 3,
+          "gold_rank": 47,
+          "gold_attention": 0.000700819306075573,
+          "top1_attention": 0.0018207256216555834,
+          "top1_id": "distractor_3691",
+          "top1_title": "On February 17, 2010, AF1 announced it would use t",
+          "cos_sim_with_initial_query": 0.8161916732788086,
+          "cos_sim_with_gold_passage": 0.36183756589889526
+        }
+      ]
+    },
+    {
+      "query_index": 32,
+      "question": "What year was the Carolina Panthers franchise founded?",
+      "gold_id": "gold_ctx_1",
+      "gold_title": "The Panthers finished the regular season with a 15",
+      "steps": [
+        {
+          "iteration": 0,
+          "gold_rank": 10,
+          "gold_attention": 0.0014141363790258765,
+          "top1_attention": 0.007807663641870022,
+          "top1_id": "gold_ctx_9",
+          "top1_title": "Despite waiving longtime running back DeAngelo Wil",
+          "cos_sim_with_initial_query": 1.0,
+          "cos_sim_with_gold_passage": 0.39279988408088684
+        },
+        {
+          "iteration": 1,
+          "gold_rank": 13,
+          "gold_attention": 0.0012189192930236459,
+          "top1_attention": 0.0053633335046470165,
+          "top1_id": "gold_ctx_9",
+          "top1_title": "Despite waiving longtime running back DeAngelo Wil",
+          "cos_sim_with_initial_query": 0.9727839827537537,
+          "cos_sim_with_gold_passage": 0.40221497416496277
+        },
+        {
+          "iteration": 2,
+          "gold_rank": 23,
+          "gold_attention": 0.0009140904294326901,
+          "top1_attention": 0.0031008294317871332,
+          "top1_id": "gold_ctx_9",
+          "top1_title": "Despite waiving longtime running back DeAngelo Wil",
+          "cos_sim_with_initial_query": 0.9097673892974854,
+          "cos_sim_with_gold_passage": 0.3863356113433838
+        },
+        {
+          "iteration": 3,
+          "gold_rank": 61,
+          "gold_attention": 0.0006300525856204331,
+          "top1_attention": 0.0017853158060461283,
+          "top1_id": "distractor_3680",
+          "top1_title": "While some teams have enjoyed considerable on-fiel",
+          "cos_sim_with_initial_query": 0.8324985504150391,
+          "cos_sim_with_gold_passage": 0.35393351316452026
+        }
+      ]
+    },
+    {
+      "query_index": 102,
+      "question": "What was the cost for a half minute ad?",
+      "gold_id": "gold_ctx_3",
+      "gold_title": "CBS broadcast Super Bowl 50 in the U.S., and charg",
+      "steps": [
+        {
+          "iteration": 0,
+          "gold_rank": 3,
+          "gold_attention": 0.0017815512837842107,
+          "top1_attention": 0.0029590544290840626,
+          "top1_id": "distractor_1456",
+          "top1_title": "American Idol became the most expensive series on ",
+          "cos_sim_with_initial_query": 1.0,
+          "cos_sim_with_gold_passage": 0.3982325494289398
+        },
+        {
+          "iteration": 1,
+          "gold_rank": 5,
+          "gold_attention": 0.0014852660242468119,
+          "top1_attention": 0.002774264197796583,
+          "top1_id": "distractor_1456",
+          "top1_title": "American Idol became the most expensive series on ",
+          "cos_sim_with_initial_query": 0.9645519256591797,
+          "cos_sim_with_gold_passage": 0.4112229347229004
+        },
+        {
+          "iteration": 2,
+          "gold_rank": 13,
+          "gold_attention": 0.0010676196543499827,
+          "top1_attention": 0.002686215564608574,
+          "top1_id": "gold_ctx_36",
+          "top1_title": "CBS set the base rate for a 30-second advertisemen",
+          "cos_sim_with_initial_query": 0.8784804344177246,
+          "cos_sim_with_gold_passage": 0.39802828431129456
+        },
+        {
+          "iteration": 3,
+          "gold_rank": 59,
+          "gold_attention": 0.0007200206746347249,
+          "top1_attention": 0.0025478259194642305,
+          "top1_id": "distractor_7179",
+          "top1_title": "Apple spent $2.5 million purchasing all 39 adverti",
+          "cos_sim_with_initial_query": 0.7731834650039673,
+          "cos_sim_with_gold_passage": 0.3684976100921631
+        }
+      ]
+    }
+  ]
+}

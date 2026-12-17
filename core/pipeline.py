@@ -4,9 +4,10 @@ Main Pipeline Orchestrator
 Ties together: Embeddings → Hopfield Memory → Query Processing → Answer Generation
 """
 
+import os
 import numpy as np
 import time
-from typing import List, Dict, Optional, Tuple
+from typing import List, Dict, Optional, Tuple, Any
 from dataclasses import dataclass, field
 from pathlib import Path
 import json
@@ -14,9 +15,12 @@ import re
 import logging
 
 from core.embeddings import DocumentChunker, EmbeddingEngine, Chunk
-from core.hopfield import ModernHopfieldNetwork, RetrievalResult
+from core.hopfield_torch import PyTorchHopfieldMemory, RetrievalResult
 from core.query_handler import QueryProcessor, ProcessedQuery
 from core.answer_generator import AnswerGenerator, GeneratedAnswer
+from core.associative_engine import HopfieldAssociativeEngine, AssociativeMemoryResult
+from core.schemas import EvidenceChunk, EvidenceCollection, GroundedAnswer
+from core.retrievers import HopfieldRetrieverAdapter, DenseRetrieverAdapter, HybridRetrieverAdapter
 
 logger = logging.getLogger(__name__)
 
@@ -37,6 +41,11 @@ class PipelineConfig:
     hopfield_beta: float = 8.0
     hopfield_n_iter: int = 1
     similarity_threshold: float = 0.05
+    use_projection: bool = False
+    projection_path: str = None
+    use_associative_engine: bool = True
+    default_retriever: str = "hopfield"  # "hopfield" | "dense" | "hybrid"
+    persistence_dir: str = "data"
 
     # Retrieval
     top_k: int = 5
@@ -44,8 +53,27 @@ class PipelineConfig:
     n_query_variants: int = 3
 
     # Answer
-    max_answer_length: int = 600
+    max_answer_length: int = 16000
     min_confidence: float = 0.1
+
+    # LLM Answer Generation
+    llm_provider: str = "ollama"  # "ollama" | "openai" | "mock" | "deterministic"
+    llm_base_url: str = "http://localhost:11434/v1"
+    llm_model: str = "llama3.2"
+    llm_api_key: Optional[str] = None
+    llm_timeout_seconds: float = 120.0
+    llm_max_tokens: int = 8192
+    llm_temperature: float = 0.2
+    llm_fallback_to_deterministic: bool = False
+
+    # Web Augmentation & Persistent Knowledge Memory
+    web_search_enabled: bool = False
+    web_search_provider: str = os.environ.get("WEB_SEARCH_PROVIDER", "composite")
+    web_fetch_timeout_seconds: float = 8.0
+    web_cache_path: str = "data/web_memory_store.json"
+    sufficiency_min_chunks: int = 2
+    sufficiency_min_similarity: float = 0.35
+    sufficiency_min_entity_coverage: float = 0.5
 
     def to_dict(self) -> Dict:
         return self.__dict__.copy()
@@ -61,6 +89,17 @@ class QueryResult:
     retrieval_time_ms: float
     total_time_ms: float
     attention_landscape: Optional[Dict] = None
+    associative_result: Optional[AssociativeMemoryResult] = None
+    grounded_answer: Optional[GroundedAnswer] = None
+    evidence_collection: Optional[EvidenceCollection] = None
+    stage_latencies_ms: Dict[str, float] = field(default_factory=dict)
+    deduplication_diagnostics: Dict[str, Any] = field(default_factory=dict)
+    web_search_used: bool = False
+    cached_knowledge_used: bool = False
+    format_detected: Optional[str] = None
+    format_requested: Optional[str] = None
+    sufficiency_decision: Optional[Dict[str, Any]] = None
+    web_sources: List[Dict[str, Any]] = field(default_factory=list)
 
 
 class HopfieldQAPipeline:
@@ -106,21 +145,112 @@ class HopfieldQAPipeline:
             model_name=self.config.embedding_model,
             batch_size=self.config.embedding_batch_size,
         )
-        self.memory = ModernHopfieldNetwork(
+        self.memory = PyTorchHopfieldMemory(
             beta=self.config.hopfield_beta,
             n_iter=self.config.hopfield_n_iter,
             similarity_threshold=self.config.similarity_threshold,
+            energy_type=getattr(self.config, 'energy_type', 'softmax'),
+            use_projection=self.config.use_projection
         )
+        if self.config.use_projection and self.config.projection_path:
+            import torch
+            try:
+                self.memory.retriever.projection.load_state_dict(torch.load(self.config.projection_path, map_location=self.memory.device, weights_only=True))
+                print(f"Loaded trained projection layer from {self.config.projection_path}")
+            except Exception as e:
+                print(f"Could not load projection weights: {e}")
         self.query_processor = QueryProcessor()
-        self.answer_generator = AnswerGenerator(
-            max_answer_length=self.config.max_answer_length,
-            min_confidence_threshold=self.config.min_confidence,
+        from core.generative_synthesizer import GenerativeRAGSynthesizer
+        from core.llm_provider import LLMConfig
+        llm_cfg = LLMConfig(
+            provider=getattr(self.config, 'llm_provider', 'ollama'),
+            base_url=getattr(self.config, 'llm_base_url', 'http://localhost:11434/v1'),
+            model=getattr(self.config, 'llm_model', 'llama3.2'),
+            api_key=getattr(self.config, 'llm_api_key', None),
+            timeout_seconds=getattr(self.config, 'llm_timeout_seconds', 120.0),
+            max_tokens=getattr(self.config, 'llm_max_tokens', 4096),
+            temperature=getattr(self.config, 'llm_temperature', 0.2),
+            fallback_to_deterministic=getattr(self.config, 'llm_fallback_to_deterministic', False)
         )
+        self.answer_generator = GenerativeRAGSynthesizer(
+            llm_config=llm_cfg
+        )
+        self.associative_engine = HopfieldAssociativeEngine(
+            memory=self.memory,
+            beta=self.config.hopfield_beta,
+            max_hops=4,
+            alpha=0.7,
+        )
+        self.hopfield_retriever = HopfieldRetrieverAdapter(self.associative_engine)
+        self.dense_retriever = DenseRetrieverAdapter(self.memory)
+        self.hybrid_retriever = HybridRetrieverAdapter(self.hopfield_retriever, self.memory)
+
+        # Web Search & Persistent Knowledge Memory
+        from core.knowledge_memory import PersistentKnowledgeMemory
+        from core.web_search import (
+            DuckDuckGoSearchProvider,
+            MockWebSearchProvider,
+            WikipediaSearchProvider,
+            CompositeWebSearchProvider,
+            WebPageExtractor,
+            WebResearchConfig,
+            create_web_search_provider,
+        )
+        from core.retrieval_coordinator import RetrievalCoordinator, SufficiencyEvaluator
+        from core.format_detector import FormatDetector
+
+        self.knowledge_memory = PersistentKnowledgeMemory(
+            filepath=getattr(self.config, 'web_cache_path', 'data/web_memory_store.json')
+        )
+        provider_name = getattr(self.config, 'web_search_provider', 'composite').lower()
+        self.web_config = WebResearchConfig(
+            enabled=getattr(self.config, 'web_search_enabled', False),
+            provider=provider_name,
+            fetch_timeout_seconds=getattr(self.config, 'web_fetch_timeout_seconds', 8.0)
+        )
+        self.web_search_provider = create_web_search_provider(self.web_config)
+
+        self.web_extractor = WebPageExtractor(
+            mock_provider=self.web_search_provider if isinstance(self.web_search_provider, MockWebSearchProvider) else None,
+            timeout=getattr(self.config, 'web_fetch_timeout_seconds', 8.0)
+        )
+        self.retrieval_coordinator = RetrievalCoordinator(
+            doc_retriever=self.hopfield_retriever,
+            embedder=self.embedder,
+            chunker=self.chunker,
+            knowledge_memory=self.knowledge_memory,
+            web_search_provider=self.web_search_provider,
+            web_extractor=self.web_extractor,
+            web_config=self.web_config
+        )
+        self.format_detector = FormatDetector()
 
         # State
         self._all_chunks: List[Chunk] = []
         self._documents: Dict[str, str] = {}  # source → original text
         self._is_ready = False
+
+        # Document Persistence recovery
+        self._recover_persisted_index()
+
+    def _recover_persisted_index(self):
+        """Recover indexed documents from disk if available."""
+        pers_path = Path(self.config.persistence_dir) / "memory_store.json"
+        if not pers_path.exists():
+            pers_path = Path(__file__).resolve().parent.parent / "data" / "memory_store.json"
+        if pers_path.exists():
+            try:
+                with open(pers_path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    docs = data.get("documents", {})
+                    if docs:
+                        logger.info(f"Recovering {len(docs)} persisted documents from {pers_path}...")
+                        print(f"Recovering {len(docs)} persisted documents from {pers_path}...")
+                        for source, text in docs.items():
+                            self.add_document(text, source=source, persist=False)
+            except Exception as e:
+                logger.warning(f"Could not recover persisted document index: {e}")
+                print(f"Could not recover persisted document index: {e}")
 
     @property
     def is_ready(self) -> bool:
@@ -139,6 +269,7 @@ class HopfieldQAPipeline:
         text: str,
         source: str = "document",
         progress_callback=None,
+        persist: bool = True,
     ) -> Dict:
         """
         Add a document to the Hopfield memory.
@@ -176,6 +307,16 @@ class HopfieldQAPipeline:
         
         logger.info(f"Added document '{source}' with {len(chunks)} chunks.")
 
+        # Persist documents to disk if requested
+        if persist:
+            try:
+                p_dir = Path(self.config.persistence_dir)
+                p_dir.mkdir(parents=True, exist_ok=True)
+                with open(p_dir / "memory_store.json", "w", encoding="utf-8") as f:
+                    json.dump({"documents": self._documents}, f, indent=2)
+            except Exception as e:
+                logger.warning(f"Could not persist document store: {e}")
+
         elapsed = (time.time() - t0) * 1000
         self._is_ready = True
 
@@ -207,6 +348,35 @@ class HopfieldQAPipeline:
             results.append(result)
         return results
 
+    def remove_document(self, source: str) -> bool:
+        """
+        Remove a document and its chunks from memory and persist changes to disk.
+        """
+        if source not in self._documents:
+            return False
+
+        del self._documents[source]
+        self._all_chunks = [c for c in self._all_chunks if c.source != source]
+
+        if self._all_chunks:
+            self._rebuild_memory()
+        else:
+            if hasattr(self.memory, "clear"):
+                self.memory.clear()
+            self._is_ready = False
+
+        # Persist updated documents to disk
+        try:
+            p_dir = Path(self.config.persistence_dir)
+            p_dir.mkdir(parents=True, exist_ok=True)
+            with open(p_dir / "memory_store.json", "w", encoding="utf-8") as f:
+                json.dump({"documents": self._documents}, f, indent=2)
+            logger.info(f"Removed document '{source}' from Hopfield memory store.")
+        except Exception as e:
+            logger.warning(f"Could not persist document store after removal: {e}")
+
+        return True
+
     def _rebuild_memory(self):
         """Rebuild Hopfield memory from all stored chunks."""
         if not self._all_chunks:
@@ -235,71 +405,194 @@ class HopfieldQAPipeline:
         raw_query: str,
         top_k: Optional[int] = None,
         include_attention_landscape: bool = False,
+        use_associative_mode: bool = True,
+        answer_style: str = "conversational",
+        retriever_mode: Optional[str] = None,
+        llm_provider_override: Optional[Any] = None,
+        conversation_history: Optional[List[Dict[str, str]]] = None,
+        web_search_enabled: Optional[bool] = None,
+        force_web_search: bool = False,
+        web_search_provider: Optional[str] = None,
+        answer_format: Optional[str] = None,
+        active_doc_id: Optional[str] = None,
+        doc_filter: Optional[str] = None,
     ) -> QueryResult:
         """
-        Execute a complete query through the pipeline.
+        Execute a complete query through the pipeline with multi-source retrieval coordinator.
 
         Args:
             raw_query: User's raw query string.
             top_k: Number of chunks to retrieve (defaults to config).
             include_attention_landscape: Whether to include full attention map.
+            use_associative_mode: Whether to execute Hopfield continuous attractor dynamics
+                                 (replacing static naive RAG similarity).
+            answer_style: "conversational", "detailed", "executive", "concise", etc.
+            retriever_mode: "hopfield" (Continuous Associative Memory), "dense" (Cosine Baseline),
+                           or "hybrid" (BM25 + Neural RRF).
+            web_search_enabled: Whether web search augmentation is active.
+            force_web_search: Whether to force web research even if documents are present.
+            answer_format: Examination mark tier or genre (2_mark, 5_mark, 8_mark, 10_mark, comparison, etc.).
+            active_doc_id: Optional document ID or source name to restrict/filter retrieval.
+            doc_filter: Alias for active_doc_id.
 
         Returns:
             QueryResult with answer, evidence, and performance stats.
         """
-        if not self.is_ready:
+        effective_doc_filter = active_doc_id or doc_filter
+        effective_web_search = self.config.web_search_enabled if web_search_enabled is None else web_search_enabled
+        if not self.is_ready and not (effective_web_search or force_web_search):
             raise RuntimeError("Pipeline not ready. Please add documents first.")
 
         k = top_k or self.config.top_k
-        t0 = time.time()
+        t0 = time.perf_counter()
+
+        # Format & Intent Detection
+        explicit_fmt = answer_format or answer_style
+        detected_fmt, _ = self.format_detector.detect_format(raw_query, explicit_preference=explicit_fmt)
+        active_style = detected_fmt or answer_style or "conversational"
         
-        logger.info(f"Processing query: '{raw_query}' (top_k={k})")
-
-        # 1. Process query
-        processed = self.query_processor.process(raw_query)
-
-        # 2. Embed query variants
-        variant_embeddings = []
-        for variant in processed.variants[:self.config.n_query_variants]:
-            emb = self.embedder.embed_query(variant)
-            variant_embeddings.append(emb)
-
-        t_retrieval_start = time.time()
-
-        # 3. Retrieve via Hopfield network
-        if self.config.use_fusion and len(variant_embeddings) > 1:
-            # Multi-query fusion for noisy/ambiguous queries
-            fusion_weights = [1.0] + [0.7] * (len(variant_embeddings) - 1)
-            retrieved = self.memory.retrieve_with_fusion(
-                variant_embeddings,
-                top_k=k,
-                fusion_weights=fusion_weights,
-            )
+        # Determine active retriever mode
+        if retriever_mode is None:
+            if not use_associative_mode:
+                mode = "dense"
+            else:
+                mode = getattr(self.config, 'default_retriever', 'hopfield')
         else:
-            retrieved = self.memory.retrieve(variant_embeddings[0], top_k=k)
+            mode = retriever_mode.lower()
 
-        retrieval_time = (time.time() - t_retrieval_start) * 1000
+        logger.info(f"Processing query: '{raw_query}' (mode={mode}, top_k={k}, style={active_style}, doc_filter={effective_doc_filter}, web_search={effective_web_search})")
 
-        # 4. Optional: attention landscape
+        # 1. Process query (with multi-turn coreference contextualization)
+        processed = self.query_processor.process(raw_query, conversation_history=conversation_history)
+
+        # 2. Embed query
+        t_embed_start = time.perf_counter()
+        query_text = getattr(processed, 'cleaned', None) or raw_query
+        query_embedding = self.embedder.embed_query(query_text)
+        embed_time_ms = max(0.05, (time.perf_counter() - t_embed_start) * 1000)
+
+        # 3. Select retriever adapter
+        if mode == "dense":
+            selected_retriever = self.dense_retriever
+        elif mode == "hybrid":
+            selected_retriever = self.hybrid_retriever
+        else:
+            self.associative_engine.beta = self.config.hopfield_beta
+            selected_retriever = self.hopfield_retriever
+
+        # 4. Multi-Source Retrieval via RetrievalCoordinator
+        t_ret_start = time.perf_counter()
+        self.retrieval_coordinator.doc_retriever = selected_retriever
+        if web_search_provider:
+            from core.web_search import create_web_search_provider, WebResearchConfig
+            custom_cfg = WebResearchConfig(
+                enabled=effective_web_search,
+                provider=web_search_provider.lower().strip(),
+                fetch_timeout_seconds=getattr(self.config, 'web_fetch_timeout_seconds', 8.0)
+            )
+            self.retrieval_coordinator.web_search_provider = create_web_search_provider(custom_cfg)
+        coord_res = self.retrieval_coordinator.retrieve(
+            query=query_text,
+            query_embedding=query_embedding,
+            top_k=k,
+            format_id=active_style,
+            web_search_enabled=effective_web_search,
+            force_web_search=force_web_search,
+            doc_filter=effective_doc_filter,
+        )
+        retrieval_time_ms = max(0.1, (time.perf_counter() - t_ret_start) * 1000)
+
+        dedup_evidence_collection = coord_res.evidence_collection
+        dedup_diagnostics = coord_res.dedup_diagnostics or {"duplicates_removed": 0}
+        dedup_time_ms = 0.1
+
+        associative_res = getattr(self.hopfield_retriever, 'last_result', None) if mode in ("hopfield", "hybrid") else None
+
+        # 5. Optional: attention landscape
         landscape = None
-        if include_attention_landscape and variant_embeddings:
-            landscape = self.memory.get_attention_landscape(variant_embeddings[0])
+        if include_attention_landscape:
+            landscape = self.memory.get_attention_landscape(query_embedding)
 
-        # 5. Generate answer
-        answer = self.answer_generator.generate(processed, retrieved)
+        # 6. Generate answer using GenerativeRAGSynthesizer
+        t_synth_start = time.perf_counter()
+        grounded_answer = self.answer_generator.synthesize(
+            query=query_text,
+            evidence=dedup_evidence_collection,
+            style=active_style,
+            provider_override=llm_provider_override,
+            conversation_history=conversation_history
+        )
+        synth_time_ms = max(0.1, (time.perf_counter() - t_synth_start) * 1000)
 
-        total_time = (time.time() - t0) * 1000
-        
-        logger.info(f"Query completed in {total_time:.1f}ms with {len(retrieved)} chunks retrieved.")
+        # 7. Convert for backward-compatibility with legacy consumers
+        legacy_retrieved: List[RetrievalResult] = []
+        for i, c in enumerate(dedup_evidence_collection.chunks):
+            meta = c.metadata or {}
+            legacy_retrieved.append(
+                RetrievalResult(
+                    chunk_id=c.chunk_id,
+                    text=c.text,
+                    source=c.source,
+                    chunk_index=int(meta.get("chunk_index", i)),
+                    similarity_score=float(c.similarity_score),
+                    rank=c.rank or (i + 1),
+                    metadata=meta,
+                    hopfield_attention=float(c.hopfield_attention)
+                )
+            )
+
+        legacy_answer = GeneratedAnswer(
+            query=raw_query,
+            answer=grounded_answer.answer,
+            confidence=grounded_answer.confidence,
+            evidence_chunks=legacy_retrieved,
+            highlighted_passages=[
+                {"text": c.text, "chunk_id": c.chunk_id, "relevance": c.similarity_score}
+                for c in dedup_evidence_collection.chunks
+            ],
+            sources=dedup_evidence_collection.sources,
+            answer_type="grounded_rag",
+            generation_stats={
+                "provider": grounded_answer.provider_used,
+                "model": grounded_answer.model_name,
+                "time_ms": grounded_answer.generation_time_ms,
+                "abstained": grounded_answer.abstained,
+                "abstention_reason": grounded_answer.abstention_reason,
+            }
+        )
+
+        total_time = max(0.1, (time.perf_counter() - t0) * 1000)
+        logger.info(f"Query completed in {total_time:.1f}ms with {len(dedup_evidence_collection.chunks)} unique chunks (web_used={coord_res.web_search_performed}, cached_used={coord_res.cached_knowledge_used}, abstained={grounded_answer.abstained}).")
+
+        synth_stages = (grounded_answer.metadata.get("stage_latencies_ms") or {}) if grounded_answer else {}
+        stage_latencies = {
+            "embed_ms": round(embed_time_ms, 2),
+            "retrieval_ms": round(retrieval_time_ms, 2),
+            "dedup_ms": round(dedup_time_ms, 2),
+            "synthesis_ms": round(synth_time_ms, 2),
+            "total_ms": round(total_time, 2),
+            **synth_stages
+        }
 
         return QueryResult(
             query=raw_query,
             processed_query=processed,
-            retrieved_chunks=retrieved,
-            answer=answer,
-            retrieval_time_ms=retrieval_time,
-            total_time_ms=total_time,
+            retrieved_chunks=legacy_retrieved,
+            answer=legacy_answer,
+            retrieval_time_ms=round(retrieval_time_ms, 2),
+            total_time_ms=round(total_time, 2),
             attention_landscape=landscape,
+            associative_result=associative_res,
+            grounded_answer=grounded_answer,
+            evidence_collection=dedup_evidence_collection,
+            stage_latencies_ms=stage_latencies,
+            deduplication_diagnostics=dedup_diagnostics,
+            web_search_used=coord_res.web_search_performed,
+            cached_knowledge_used=coord_res.cached_knowledge_used,
+            format_detected=detected_fmt,
+            format_requested=answer_format or answer_style,
+            sufficiency_decision=coord_res.sufficiency_decision.__dict__ if coord_res.sufficiency_decision else None,
+            web_sources=coord_res.web_sources
         )
 
     def get_stats(self) -> Dict:
@@ -326,10 +619,20 @@ class HopfieldQAPipeline:
         self._all_chunks = []
         self._documents = {}
         self._is_ready = False
-        self.memory = ModernHopfieldNetwork(
+        self.memory = PyTorchHopfieldMemory(
             beta=self.config.hopfield_beta,
             n_iter=self.config.hopfield_n_iter,
+            similarity_threshold=self.config.similarity_threshold,
+            energy_type=getattr(self.config, 'energy_type', 'softmax'),
+            use_projection=self.config.use_projection
         )
+        if self.config.use_projection and self.config.projection_path:
+            import torch
+            try:
+                self.memory.retriever.projection.load_state_dict(torch.load(self.config.projection_path, map_location=self.memory.device, weights_only=True))
+                print(f"Loaded trained projection layer from {self.config.projection_path}")
+            except Exception as e:
+                print(f"Could not load projection weights: {e}")
         self.embedder.clear_cache()
 
     def load_sample_documents(self) -> List[Dict]:

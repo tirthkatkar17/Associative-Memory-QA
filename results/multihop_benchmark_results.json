@@ -1,0 +1,3766 @@
+{
+  "benchmark": "Multi-Hop Associative Memory Benchmark: HotpotQA, MuSiQue, 2WikiMultiHopQA",
+  "fixed_splits": {
+    "dev_queries_per_dataset": 200,
+    "test_queries_per_dataset": 300
+  },
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2 (d=384, use_projection=False)",
+  "bootstrap_resamples": 20000,
+  "pre_registered_decision_rule": {
+    "criterion": "Method beats Method E with paired bootstrap 95% CI strictly excluding 0 on at least 2 datasets",
+    "method_d_datasets_won": 0,
+    "method_d_verdict": "NEGATIVE / NO_WIN (D won on 0/3 datasets)",
+    "method_d_prime_datasets_won": 0,
+    "method_d_prime_verdict": "NEGATIVE / NO_WIN (D' won on 0/3 datasets)",
+    "total_datasets": 3
+  },
+  "datasets": {
+    "HotpotQA (Distractor)": {
+      "dataset_name": "HotpotQA (Distractor)",
+      "corpus_size": 4922,
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "dev_tuning": {
+        "total_configs_tried": 37,
+        "method_c_configs_tried": 12,
+        "method_d_configs_tried": 8,
+        "method_d_prime_configs_tried": 8,
+        "method_f_configs_tried": 9,
+        "tuning_scores": {
+          "Hopfield-Residual_beta8_iter1": 0.615,
+          "Hopfield-Residual_beta8_iter2": 0.595,
+          "Hopfield-Residual_beta8_iter3": 0.555,
+          "Hopfield-Residual_beta30_iter1": 0.64,
+          "Hopfield-Residual_beta30_iter2": 0.59,
+          "Hopfield-Residual_beta30_iter3": 0.525,
+          "Hopfield-Residual_beta100_iter1": 0.63,
+          "Hopfield-Residual_beta100_iter2": 0.555,
+          "Hopfield-Residual_beta100_iter3": 0.51,
+          "Hopfield-Residual_beta300_iter1": 0.62,
+          "Hopfield-Residual_beta300_iter2": 0.55,
+          "Hopfield-Residual_beta300_iter3": 0.51,
+          "Designed-MultiHop-Hopfield_w0.3": 0.625,
+          "Designed-MultiHop-Hopfield_w0.5": 0.625,
+          "Designed-MultiHop-Hopfield_w1.0": 0.645,
+          "Designed-MultiHop-Hopfield_w2.0": 0.655,
+          "Designed-MultiHop-Hopfield_w4.0": 0.675,
+          "Designed-MultiHop-Hopfield_w8.0": 0.675,
+          "Designed-MultiHop-Hopfield_w16.0": 0.68,
+          "Designed-MultiHop-Hopfield_w32.0": 0.68,
+          "Designed-MultiHop-RRF_w0.3": 0.635,
+          "Designed-MultiHop-RRF_w0.5": 0.64,
+          "Designed-MultiHop-RRF_w1.0": 0.66,
+          "Designed-MultiHop-RRF_w2.0": 0.665,
+          "Designed-MultiHop-RRF_w4.0": 0.66,
+          "Designed-MultiHop-RRF_w8.0": 0.655,
+          "Designed-MultiHop-RRF_w16.0": 0.665,
+          "Designed-MultiHop-RRF_w32.0": 0.67,
+          "Rocchio-PRF_alpha0.3_k1": 0.62,
+          "Rocchio-PRF_alpha0.3_k3": 0.645,
+          "Rocchio-PRF_alpha0.3_k5": 0.635,
+          "Rocchio-PRF_alpha0.5_k1": 0.62,
+          "Rocchio-PRF_alpha0.5_k3": 0.63,
+          "Rocchio-PRF_alpha0.5_k5": 0.64,
+          "Rocchio-PRF_alpha0.8_k1": 0.615,
+          "Rocchio-PRF_alpha0.8_k3": 0.63,
+          "Rocchio-PRF_alpha0.8_k5": 0.625
+        },
+        "selected_method_c": {
+          "beta": 30.0,
+          "n_iter": 1
+        },
+        "selected_method_d": {
+          "w": 16.0
+        },
+        "selected_method_d_prime": {
+          "w": 32.0
+        },
+        "selected_method_f": {
+          "alpha": 0.3,
+          "k_prf": 3
+        }
+      },
+      "method_c_ranking_dynamics": {
+        "ranking_rule": "Scores s = E @ normalize(z_{n_iter}) where z_0 = q and z_t = normalize(z_{t-1} + softmax(beta * E @ z_{t-1}) @ E). Candidate passages are ranked in descending order of s.",
+        "c_niter1_equals_a_assertion": {
+          "is_equal": false,
+          "exact_rank_match_count": 0,
+          "total_test_queries": 300,
+          "exact_rank_match_percentage": 0.0,
+          "mathematical_explanation": "In FlatCosine (Method A), scores are s_A = E @ q. In Method C at n_iter=1, z_1 = normalize(q + u) where u = softmax(beta * E @ q) @ E is the attention-weighted centroid of memory patterns. Because u is added to q, z_1 is displaced from q, and final scores s_C = E @ z_1 differ from s_A, yielding 0 / 300 rank matches. In contrast, Method B ranks by initial dot products E @ q before update, making B identical to A."
+        },
+        "clarified_name": "Hopfield Residual Continuous Dynamics (1-step unanchored relaxation)"
+      },
+      "method_d_associative_dynamics": {
+        "uses_associative_softmax_dynamics": false,
+        "mathematical_formulation": "z = normalize(q + w * e(p1)), step2 = topk(E @ z, mask p1)",
+        "ablation_comparison": "Identical to 2-step Rocchio PRF (k=1) with passage masking and cosine query mixing",
+        "exact_rank_match_percentage": 100.0,
+        "plain_statement": "Method D uses NO associative (softmax-over-memory) dynamics. It performs linear cosine query mixing and passage masking, identical to 2-step Rocchio PRF (k=1)."
+      },
+      "test_metrics_summary": {
+        "Method A: FlatCosine": {
+          "all_supporting_recall@5": {
+            "mean": 0.5167,
+            "wilson_ci_low": 0.4603,
+            "wilson_ci_high": 0.5726
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.6933,
+            "wilson_ci_low": 0.639,
+            "wilson_ci_high": 0.7428
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.96,
+            "wilson_ci_low": 0.9314,
+            "wilson_ci_high": 0.977
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9867,
+            "wilson_ci_low": 0.9662,
+            "wilson_ci_high": 0.9948
+          },
+          "hop1_recall@10": {
+            "mean": 0.8333,
+            "wilson_ci_low": 0.787,
+            "wilson_ci_high": 0.8712
+          },
+          "hop2_recall@10": {
+            "mean": 0.8467,
+            "wilson_ci_low": 0.8015,
+            "wilson_ci_high": 0.883
+          },
+          "latency_ms_per_query": 0.2956
+        },
+        "Method B: Hopfield Control (n=1)": {
+          "all_supporting_recall@5": {
+            "mean": 0.5167,
+            "wilson_ci_low": 0.4603,
+            "wilson_ci_high": 0.5726
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.6933,
+            "wilson_ci_low": 0.639,
+            "wilson_ci_high": 0.7428
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.96,
+            "wilson_ci_low": 0.9314,
+            "wilson_ci_high": 0.977
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9867,
+            "wilson_ci_low": 0.9662,
+            "wilson_ci_high": 0.9948
+          },
+          "hop1_recall@10": {
+            "mean": 0.8333,
+            "wilson_ci_low": 0.787,
+            "wilson_ci_high": 0.8712
+          },
+          "hop2_recall@10": {
+            "mean": 0.8467,
+            "wilson_ci_low": 0.8015,
+            "wilson_ci_high": 0.883
+          },
+          "latency_ms_per_query": 0.9293
+        },
+        "Method C: Hopfield Residual (beta=30.0, iter=1)": {
+          "all_supporting_recall@5": {
+            "mean": 0.46,
+            "wilson_ci_low": 0.4045,
+            "wilson_ci_high": 0.5165
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.6533,
+            "wilson_ci_low": 0.5978,
+            "wilson_ci_high": 0.7049
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9567,
+            "wilson_ci_low": 0.9273,
+            "wilson_ci_high": 0.9745
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9833,
+            "wilson_ci_low": 0.9616,
+            "wilson_ci_high": 0.9929
+          },
+          "hop1_recall@10": {
+            "mean": 0.8,
+            "wilson_ci_low": 0.7511,
+            "wilson_ci_high": 0.8413
+          },
+          "hop2_recall@10": {
+            "mean": 0.8367,
+            "wilson_ci_low": 0.7906,
+            "wilson_ci_high": 0.8742
+          },
+          "latency_ms_per_query": 0.577
+        },
+        "Method D: Designed Multi-Hop Hopfield (w=16.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.4733,
+            "wilson_ci_low": 0.4175,
+            "wilson_ci_high": 0.5298
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.7,
+            "wilson_ci_low": 0.6459,
+            "wilson_ci_high": 0.7491
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9467,
+            "wilson_ci_low": 0.9151,
+            "wilson_ci_high": 0.9669
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9767,
+            "wilson_ci_low": 0.9526,
+            "wilson_ci_high": 0.9887
+          },
+          "hop1_recall@10": {
+            "mean": 0.8233,
+            "wilson_ci_low": 0.7762,
+            "wilson_ci_high": 0.8623
+          },
+          "hop2_recall@10": {
+            "mean": 0.8533,
+            "wilson_ci_low": 0.8088,
+            "wilson_ci_high": 0.8889
+          },
+          "latency_ms_per_query": 0.5306
+        },
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=32.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.26,
+            "wilson_ci_low": 0.2136,
+            "wilson_ci_high": 0.3124
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.7167,
+            "wilson_ci_low": 0.6632,
+            "wilson_ci_high": 0.7647
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.78,
+            "wilson_ci_low": 0.7297,
+            "wilson_ci_high": 0.8232
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9833,
+            "wilson_ci_low": 0.9616,
+            "wilson_ci_high": 0.9929
+          },
+          "hop1_recall@10": {
+            "mean": 0.8267,
+            "wilson_ci_low": 0.7798,
+            "wilson_ci_high": 0.8653
+          },
+          "hop2_recall@10": {
+            "mean": 0.8733,
+            "wilson_ci_low": 0.8309,
+            "wilson_ci_high": 0.9063
+          },
+          "latency_ms_per_query": 0.5421
+        },
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.4733,
+            "wilson_ci_low": 0.4175,
+            "wilson_ci_high": 0.5298
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.7,
+            "wilson_ci_low": 0.6459,
+            "wilson_ci_high": 0.7491
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9467,
+            "wilson_ci_low": 0.9151,
+            "wilson_ci_high": 0.9669
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9767,
+            "wilson_ci_low": 0.9526,
+            "wilson_ci_high": 0.9887
+          },
+          "hop1_recall@10": {
+            "mean": 0.8233,
+            "wilson_ci_low": 0.7762,
+            "wilson_ci_high": 0.8623
+          },
+          "hop2_recall@10": {
+            "mean": 0.8533,
+            "wilson_ci_low": 0.8088,
+            "wilson_ci_high": 0.8889
+          },
+          "latency_ms_per_query": 0.5193
+        },
+        "Method E: Iterative Text Baseline": {
+          "all_supporting_recall@5": {
+            "mean": 0.54,
+            "wilson_ci_low": 0.4835,
+            "wilson_ci_high": 0.5955
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.74,
+            "wilson_ci_low": 0.6876,
+            "wilson_ci_high": 0.7864
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9433,
+            "wilson_ci_low": 0.9111,
+            "wilson_ci_high": 0.9643
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9833,
+            "wilson_ci_low": 0.9616,
+            "wilson_ci_high": 0.9929
+          },
+          "hop1_recall@10": {
+            "mean": 0.85,
+            "wilson_ci_low": 0.8052,
+            "wilson_ci_high": 0.886
+          },
+          "hop2_recall@10": {
+            "mean": 0.8733,
+            "wilson_ci_low": 0.8309,
+            "wilson_ci_high": 0.9063
+          },
+          "latency_ms_per_query": 0.4157,
+          "latency_breakdown_ms": {
+            "encoder_ms_per_query": 17.8217,
+            "vector_search_ms_per_query": 0.398,
+            "total_ms_per_query": 18.2198
+          }
+        },
+        "Method F: Rocchio PRF (alpha=0.3, k=3)": {
+          "all_supporting_recall@5": {
+            "mean": 0.5067,
+            "wilson_ci_low": 0.4504,
+            "wilson_ci_high": 0.5628
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.6733,
+            "wilson_ci_low": 0.6184,
+            "wilson_ci_high": 0.7239
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9467,
+            "wilson_ci_low": 0.9151,
+            "wilson_ci_high": 0.9669
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9867,
+            "wilson_ci_low": 0.9662,
+            "wilson_ci_high": 0.9948
+          },
+          "hop1_recall@10": {
+            "mean": 0.8167,
+            "wilson_ci_low": 0.769,
+            "wilson_ci_high": 0.8564
+          },
+          "hop2_recall@10": {
+            "mean": 0.8433,
+            "wilson_ci_low": 0.7979,
+            "wilson_ci_high": 0.8801
+          },
+          "latency_ms_per_query": 0.5484
+        },
+        "Method G1: BM25": {
+          "all_supporting_recall@5": {
+            "mean": 0.3533,
+            "wilson_ci_low": 0.3014,
+            "wilson_ci_high": 0.409
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.52,
+            "wilson_ci_low": 0.4636,
+            "wilson_ci_high": 0.5759
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.89,
+            "wilson_ci_low": 0.8495,
+            "wilson_ci_high": 0.9206
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9433,
+            "wilson_ci_low": 0.9111,
+            "wilson_ci_high": 0.9643
+          },
+          "hop1_recall@10": {
+            "mean": 0.7433,
+            "wilson_ci_low": 0.691,
+            "wilson_ci_high": 0.7895
+          },
+          "hop2_recall@10": {
+            "mean": 0.72,
+            "wilson_ci_low": 0.6667,
+            "wilson_ci_high": 0.7678
+          },
+          "latency_ms_per_query": 16.6202
+        },
+        "Method G2: HybridRRF": {
+          "all_supporting_recall@5": {
+            "mean": 0.4867,
+            "wilson_ci_low": 0.4306,
+            "wilson_ci_high": 0.543
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.6667,
+            "wilson_ci_low": 0.6115,
+            "wilson_ci_high": 0.7176
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.96,
+            "wilson_ci_low": 0.9314,
+            "wilson_ci_high": 0.977
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9867,
+            "wilson_ci_low": 0.9662,
+            "wilson_ci_high": 0.9948
+          },
+          "hop1_recall@10": {
+            "mean": 0.8167,
+            "wilson_ci_low": 0.769,
+            "wilson_ci_high": 0.8564
+          },
+          "hop2_recall@10": {
+            "mean": 0.8367,
+            "wilson_ci_low": 0.7906,
+            "wilson_ci_high": 0.8742
+          },
+          "latency_ms_per_query": 22.7789
+        },
+        "Method H: Oracle hop-1 for vector mixing (not an upper bound for E) (w=16.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.4367,
+            "wilson_ci_low": 0.3817,
+            "wilson_ci_high": 0.4932
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.5467,
+            "wilson_ci_low": 0.4901,
+            "wilson_ci_high": 0.6021
+          },
+          "any_supporting_recall@5": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop2_recall@10": {
+            "mean": 0.5467,
+            "wilson_ci_low": 0.4901,
+            "wilson_ci_high": 0.6021
+          },
+          "latency_ms_per_query": 0.9007
+        },
+        "Method H': Oracle hop-1 (RRF k=60) (w=32.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.4567,
+            "wilson_ci_low": 0.4012,
+            "wilson_ci_high": 0.5132
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.87,
+            "wilson_ci_low": 0.8272,
+            "wilson_ci_high": 0.9034
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.8367,
+            "wilson_ci_low": 0.7906,
+            "wilson_ci_high": 0.8742
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop2_recall@10": {
+            "mean": 0.87,
+            "wilson_ci_low": 0.8272,
+            "wilson_ci_high": 0.9034
+          },
+          "latency_ms_per_query": 1.3148
+        }
+      },
+      "method_h_reconciliation": {
+        "definition": "Method H retrieves using z = normalize(q + w * e(h1)). It prepends gold h1 as rank 1 ([h1] + step2_order[:top_k-1]), giving h1 recall of 100% and allocating 9 slots for step2.",
+        "test_set_300_metrics": {
+          "hop1_recall@10": 1.0,
+          "hop2_recall@10": 0.5467,
+          "all_supporting_recall@10": 0.5467
+        },
+        "step1_correct_subset_comparison": {
+          "n_queries_where_step1_correct": 123,
+          "method_h_hop2_in_top9": 0.5366,
+          "method_d_step2_top9": 0.5366,
+          "exact_identity_assertion": true
+        }
+      },
+      "comparison_polarization_analysis": {
+        "comparison_queries_count": 60,
+        "small_sample_flag": false,
+        "inter_passage_cos_pA_pB": 0.2456,
+        "initial_cos_q_pA": 0.6036,
+        "initial_cos_q_pB": 0.4542,
+        "mixed_cos_z_pA": 0.9989,
+        "mixed_cos_z_pB": 0.2636,
+        "polarization_gap": 0.7353
+      },
+      "strongest_non_oracle_baseline": "Method E: Iterative Text Baseline",
+      "paired_differences": {
+        "D_vs_E": {
+          "comparison": "Method D (Designed Multi-Hop Hopfield) vs Method E (Iterative Text Baseline)",
+          "mean_diff": -0.04,
+          "ci_low": -0.07,
+          "ci_high": -0.0133,
+          "b_resamples": 20000,
+          "excludes_zero": true,
+          "d_wins": false
+        },
+        "D_vs_A": {
+          "comparison": "Method D (Designed Multi-Hop Hopfield) vs Method A (FlatCosine Single-Shot)",
+          "mean_diff": 0.0067,
+          "ci_low": -0.0367,
+          "ci_high": 0.05,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        },
+        "D_vs_strongest_non_oracle": {
+          "baseline": "Method E: Iterative Text Baseline",
+          "mean_diff": -0.04,
+          "ci_low": -0.07,
+          "ci_high": -0.0133,
+          "b_resamples": 20000,
+          "excludes_zero": true
+        },
+        "D_prime_vs_E": {
+          "comparison": "Method D' (Designed Multi-Hop Hopfield RRF k=60) vs Method E (Iterative Text Baseline)",
+          "mean_diff": -0.0233,
+          "ci_low": -0.0567,
+          "ci_high": 0.01,
+          "b_resamples": 20000,
+          "excludes_zero": false,
+          "d_prime_wins": false
+        },
+        "D_prime_vs_A": {
+          "comparison": "Method D' (Designed Multi-Hop Hopfield RRF k=60) vs Method A (FlatCosine Single-Shot)",
+          "mean_diff": 0.0233,
+          "ci_low": -0.0167,
+          "ci_high": 0.0633,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        },
+        "D_prime_vs_strongest_non_oracle": {
+          "baseline": "Method E: Iterative Text Baseline",
+          "mean_diff": -0.0233,
+          "ci_low": -0.0567,
+          "ci_high": 0.01,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        }
+      },
+      "error_propagation": {
+        "Method_D": {
+          "all": {
+            "step1_hop1_correct": {
+              "n": 123,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.5772,
+              "wilson_ci": [
+                0.4889,
+                0.6609
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 177,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.2542,
+              "wilson_ci": [
+                0.1958,
+                0.3231
+              ]
+            }
+          },
+          "bridge": {
+            "step1_hop1_correct": {
+              "n": 98,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.6735,
+              "wilson_ci": [
+                0.5756,
+                0.7582
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 142,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.2958,
+              "wilson_ci": [
+                0.2269,
+                0.3754
+              ]
+            }
+          },
+          "comparison": {
+            "step1_hop1_correct": {
+              "n": 25,
+              "small_sample": true,
+              "p_hop2_in_step2_top10": 0.2,
+              "wilson_ci": [
+                0.0886,
+                0.3913
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 35,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.0857,
+              "wilson_ci": [
+                0.0296,
+                0.2238
+              ]
+            }
+          }
+        },
+        "Method_E": {
+          "all": {
+            "step1_hop1_correct": {
+              "n": 123,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.7886,
+              "wilson_ci": [
+                0.7083,
+                0.8515
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 177,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.3164,
+              "wilson_ci": [
+                0.2524,
+                0.3882
+              ]
+            }
+          },
+          "bridge": {
+            "step1_hop1_correct": {
+              "n": 98,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.7755,
+              "wilson_ci": [
+                0.6834,
+                0.8468
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 142,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.3521,
+              "wilson_ci": [
+                0.2784,
+                0.4336
+              ]
+            }
+          },
+          "comparison": {
+            "step1_hop1_correct": {
+              "n": 25,
+              "small_sample": true,
+              "p_hop2_in_step2_top10": 0.84,
+              "wilson_ci": [
+                0.6535,
+                0.936
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 35,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.1714,
+              "wilson_ci": [
+                0.081,
+                0.3268
+              ]
+            }
+          }
+        }
+      },
+      "mechanism_test_bridge_naming": {
+        "bridge_only_queries_evaluated": 240,
+        "bridge_named_in_hop1_text": {
+          "subset_name": "Bridge Questions: Bridge Entity Named in Hop-1 Text",
+          "n_queries": 113,
+          "small_sample": false,
+          "Method_D_all_supporting@10": {
+            "mean": 0.6195,
+            "wilson_ci": [
+              0.5274,
+              0.7037
+            ]
+          },
+          "Method_D_prime_all_supporting@10": {
+            "mean": 0.6637,
+            "wilson_ci": [
+              0.5725,
+              0.7442
+            ]
+          },
+          "Method_E_all_supporting@10": {
+            "mean": 0.6372,
+            "wilson_ci": [
+              0.5454,
+              0.72
+            ]
+          },
+          "paired_difference_D_minus_E": {
+            "mean_diff": -0.0177,
+            "ci_low": -0.0531,
+            "ci_high": 0.0177,
+            "excludes_zero": false
+          },
+          "paired_difference_D_prime_minus_E": {
+            "mean_diff": 0.0265,
+            "ci_low": -0.0265,
+            "ci_high": 0.0885,
+            "excludes_zero": false
+          }
+        },
+        "bridge_not_named_in_hop1_text": {
+          "subset_name": "Bridge Questions: Bridge Entity Not Named in Hop-1 Text",
+          "n_queries": 127,
+          "small_sample": false,
+          "Method_D_all_supporting@10": {
+            "mean": 0.748,
+            "wilson_ci": [
+              0.666,
+              0.8155
+            ]
+          },
+          "Method_D_prime_all_supporting@10": {
+            "mean": 0.7323,
+            "wilson_ci": [
+              0.6493,
+              0.8016
+            ]
+          },
+          "Method_E_all_supporting@10": {
+            "mean": 0.7953,
+            "wilson_ci": [
+              0.7169,
+              0.8563
+            ]
+          },
+          "paired_difference_D_minus_E": {
+            "mean_diff": -0.0472,
+            "ci_low": -0.0945,
+            "ci_high": 0.0,
+            "excludes_zero": false
+          },
+          "paired_difference_D_prime_minus_E": {
+            "mean_diff": -0.063,
+            "ci_low": -0.1102,
+            "ci_high": -0.0236,
+            "excludes_zero": true
+          }
+        },
+        "matched_sample_examples": [
+          {
+            "query_index": 0,
+            "question": "When did the character on Grey's Anatomy, played by the same actor who portrayed Rev James Lawson in \"Lee Daniel's The Butler\", debut?",
+            "gold_hop1_title": "Jackson Avery",
+            "gold_hop2_title": "Jesse Williams (actor)",
+            "tested_candidates": [
+              "Jesse Williams (actor)",
+              "Jesse Williams"
+            ],
+            "hop1_snippet": "Jackson Avery\nJackson Avery, M.D. is a fictional character from ABC prime time medical drama, \"Grey's Anatomy\", portrayed by actor Jesse Williams.  Th",
+            "matched_candidate": "jesse williams"
+          },
+          {
+            "query_index": 2,
+            "question": "Which of Tara Strong major voice role in animated series is an American animated television series based on the DC Comics fictional superhero team, the \"Teen Titans\"?",
+            "gold_hop1_title": "Tara Strong",
+            "gold_hop2_title": "Teen Titans Go! (TV series)",
+            "tested_candidates": [
+              "Teen Titans Go! (TV series)",
+              "Teen Titans Go!"
+            ],
+            "hop1_snippet": "Tara Strong\nTara Strong (born Tara Lyn Charendoff; February 12, 1973) is a Canadian\u2013American actress who has done voice work for numerous animations a",
+            "matched_candidate": "teen titans go!"
+          },
+          {
+            "query_index": 4,
+            "question": "Kung Fu Magoo is a Mexican-American animated action comedy film with an English voice cast star best known for her roll as what in \"Naruto\"? ",
+            "gold_hop1_title": "Kung Fu Magoo",
+            "gold_hop2_title": "Maile Flanagan",
+            "tested_candidates": [
+              "Maile Flanagan"
+            ],
+            "hop1_snippet": "Kung Fu Magoo\nKung Fu Magoo is a Mexican-American animated action comedy film based on the \"Mr. Magoo\" character, created by Millard Kaufman and John ",
+            "matched_candidate": "maile flanagan"
+          },
+          {
+            "query_index": 5,
+            "question": "From which alphabet was this alphabet derived that the name of the club Ilysiakos B.C. has the starting letter of?",
+            "gold_hop1_title": "Ilysiakos B.C.",
+            "gold_hop2_title": "Greek alphabet",
+            "tested_candidates": [
+              "Greek alphabet"
+            ],
+            "hop1_snippet": "Ilysiakos B.C.\nIlysiakos B.C. (Greek: \u0397\u03bb\u03c5\u03c3\u03b9\u03b1\u03ba\u03cc\u03c2 \u039a.\u0391.\u0395.)  is a Greek professional basketball team that is located in the Ilisia neighborhood of Zografo",
+            "matched_candidate": "greek alphabet"
+          },
+          {
+            "query_index": 6,
+            "question": "Which university did the third pick by the Philadelphia 76ers in the 2014 NBA draft attend before he was drafted?",
+            "gold_hop1_title": "2015\u201316 Philadelphia 76ers season",
+            "gold_hop2_title": "Joel Embiid",
+            "tested_candidates": [
+              "Joel Embiid"
+            ],
+            "hop1_snippet": "2015\u201316 Philadelphia 76ers season\nThe 2015\u201316 Philadelphia 76ers season was the 77th season of the franchise in the National Basketball Association (N",
+            "matched_candidate": "joel embiid"
+          },
+          {
+            "query_index": 11,
+            "question": "Jens Risom introduced what type of design, characterized by minimalism and functionality?",
+            "gold_hop1_title": "Jens Risom",
+            "gold_hop2_title": "Scandinavian design",
+            "tested_candidates": [
+              "Scandinavian design"
+            ],
+            "hop1_snippet": "Jens Risom\nJens Risom ( ; 8 May 1916 \u2013 9 December 2016) was a Danish American furniture designer.  An exemplar of Mid-Century modern design, Risom was",
+            "matched_candidate": "scandinavian design"
+          },
+          {
+            "query_index": 12,
+            "question": "How many chapters does Y\u014dko Sh\u014dji's most famous manga have?",
+            "gold_hop1_title": "Y\u014dko Sh\u014dji",
+            "gold_hop2_title": "Seito Shokun!",
+            "tested_candidates": [
+              "Seito Shokun!"
+            ],
+            "hop1_snippet": "Y\u014dko Sh\u014dji\nY\u014dko Sh\u014dji (\u5e84\u53f8 \u967d\u5b50 , Sh\u014dji Y\u014dko , born 4 June 1950, in Mobara, Chiba) is a Japanese manga artist.  She is best known for writing \"Seito Shok",
+            "matched_candidate": "seito shokun!"
+          },
+          {
+            "query_index": 13,
+            "question": "Which Hong Kong actor born on 19 August 1946 starred in The Sentimental Swordsman",
+            "gold_hop1_title": "Ti Lung",
+            "gold_hop2_title": "The Sentimental Swordsman",
+            "tested_candidates": [
+              "The Sentimental Swordsman"
+            ],
+            "hop1_snippet": "Ti Lung\nTommy Tam Fu-Wing (born 19 August 1946), better known by his stage name Ti Lung, is a Hong Kong actor, known for his numerous starring roles i",
+            "matched_candidate": "the sentimental swordsman"
+          },
+          {
+            "query_index": 17,
+            "question": "Who worked on the origins of Mickey Mouse and created Oswald the Lucky Rabbit?",
+            "gold_hop1_title": "Les Clark",
+            "gold_hop2_title": "Ub Iwerks",
+            "tested_candidates": [
+              "Ub Iwerks"
+            ],
+            "hop1_snippet": "Les Clark\nLeslie James \"Les\" Clark (November 17, 1907 \u2013 September 12, 1979) was the first of Disney's Nine Old Men.  Joining Disney in 1927, he was th",
+            "matched_candidate": "ub iwerks"
+          },
+          {
+            "query_index": 19,
+            "question": "How many assists did the Bosnian football player account for during the 2008\u201309 VfL Wolfsburg season?",
+            "gold_hop1_title": "2008\u201309 VfL Wolfsburg season",
+            "gold_hop2_title": "Zvjezdan Misimovi\u0107",
+            "tested_candidates": [
+              "Zvjezdan Misimovi\u0107"
+            ],
+            "hop1_snippet": "2008\u201309 VfL Wolfsburg season\nVfL Wolfsburg won their first ever Bundesliga title during this season.  Manager Felix Magath formed an attacking lineup,",
+            "matched_candidate": "zvjezdan misimovi\u0107"
+          }
+        ],
+        "unmatched_sample_examples": [
+          {
+            "query_index": 1,
+            "question": "Which of the following is known for his work \"Good Bye Lenin!\" in 2003: Vladimir Danilevich or Wolfgang Becker?",
+            "gold_hop1_title": "Wolfgang Becker",
+            "gold_hop2_title": "Vladimir Danilevich",
+            "tested_candidates": [
+              "Vladimir Danilevich"
+            ],
+            "hop1_snippet": "Wolfgang Becker\nWolfgang Becker (born 22 June 1954) is a German film director and writer.  He is best known to the international audience for his work"
+          },
+          {
+            "query_index": 3,
+            "question": "What is the translation of the name of the river on which Widnes is located ?",
+            "gold_hop1_title": "River Mersey",
+            "gold_hop2_title": "Listed buildings in Widnes",
+            "tested_candidates": [
+              "Listed buildings in Widnes"
+            ],
+            "hop1_snippet": "River Mersey\nThe River Mersey is a river in the North West of England.  Its name is derived from the Anglo-Saxon language and translates as \"boundary "
+          },
+          {
+            "query_index": 7,
+            "question": "What English rock band with Guy Garvey did Joe Duddell work with?",
+            "gold_hop1_title": "Elbow (band)",
+            "gold_hop2_title": "Joe Duddell",
+            "tested_candidates": [
+              "Joe Duddell"
+            ],
+            "hop1_snippet": "Elbow (band)\nElbow are an English rock band consisting of Guy Garvey (vocals, guitar), Craig Potter (keyboard, piano, backing vocals), Mark Potter (gu"
+          },
+          {
+            "query_index": 8,
+            "question": "The Hong Kong Museum of Coastal Defence is located on an island with a population of what?",
+            "gold_hop1_title": "Hong Kong Island",
+            "gold_hop2_title": "Hong Kong Museum of Coastal Defence",
+            "tested_candidates": [
+              "Hong Kong Museum of Coastal Defence"
+            ],
+            "hop1_snippet": "Hong Kong Island\nHong Kong Island () is an island in the southern part of Hong Kong.  It has a population of 1,289,500 and its population density is 1"
+          },
+          {
+            "query_index": 9,
+            "question": "Which of the teams for which Colin Kolles is the former team principal and managing director was sold and renamed Force India at the end of the 2007?",
+            "gold_hop1_title": "Colin Kolles",
+            "gold_hop2_title": "Spyker F1",
+            "tested_candidates": [
+              "Spyker F1"
+            ],
+            "hop1_snippet": "Colin Kolles\nColin Kolles (born C\u0103lin Colesnic 13 December 1967 in Timi\u015foara, Romania) is the former team principal and managing director of the Hispa"
+          },
+          {
+            "query_index": 10,
+            "question": "When was the conference the The 1998 West Virginia Mountaineers football team was part of  created?",
+            "gold_hop1_title": "Big East Conference (1979\u20132013)",
+            "gold_hop2_title": "1998 West Virginia Mountaineers football team",
+            "tested_candidates": [
+              "1998 West Virginia Mountaineers football team"
+            ],
+            "hop1_snippet": "Big East Conference (1979\u20132013)\nThe Big East Conference was a collegiate athletics conference that consisted of as many as 16 universities in the east"
+          },
+          {
+            "query_index": 14,
+            "question": "What was the capacity of the stadium that Colecci\u00f3n Privada that was filmed on October 10, 2000?",
+            "gold_hop1_title": "Palacio de Deportes de la Comunidad de Madrid",
+            "gold_hop2_title": "Colecci\u00f3n Privada",
+            "tested_candidates": [
+              "Colecci\u00f3n Privada"
+            ],
+            "hop1_snippet": "Palacio de Deportes de la Comunidad de Madrid\nPalacio de Deportes de la Comunidad de Madrid (English: \"Community of Madrid Sports Centre\"), since Nove"
+          },
+          {
+            "query_index": 15,
+            "question": "Who is the television producer who created a 2011 American film based on a novel by Hunter S Thompson?",
+            "gold_hop1_title": "The Rum Diary (film)",
+            "gold_hop2_title": "Colin Vaines",
+            "tested_candidates": [
+              "Colin Vaines"
+            ],
+            "hop1_snippet": "The Rum Diary (film)\nThe Rum Diary is a 2011 American film based on the novel of the same name by Hunter S. Thompson.  The film was written and direct"
+          },
+          {
+            "query_index": 16,
+            "question": "Where was the rapper in 13 Dead Men from?",
+            "gold_hop1_title": "Mystikal",
+            "gold_hop2_title": "13 Dead Men",
+            "tested_candidates": [
+              "13 Dead Men"
+            ],
+            "hop1_snippet": "Mystikal\nMichael Lawrence Tyler (born September 22, 1970), known professionally as Mystikal, is an American rapper and actor from New Orleans, Louisia"
+          },
+          {
+            "query_index": 18,
+            "question": "Along side Thomas Alan, which singer's first three albums were recorded at The Boarding House?",
+            "gold_hop1_title": "Tom Waits",
+            "gold_hop2_title": "The Boarding House (nightclub)",
+            "tested_candidates": [
+              "The Boarding House (nightclub)",
+              "The Boarding House"
+            ],
+            "hop1_snippet": "Tom Waits\nThomas Alan \"Tom\" Waits (born December 7, 1949) is an American singer-songwriter, composer, and actor."
+          }
+        ]
+      },
+      "d_beats_e_examples": [
+        {
+          "query_index": 3,
+          "question": "What is the translation of the name of the river on which Widnes is located ?",
+          "question_type": "bridge",
+          "gold_hop1_title": "River Mersey",
+          "gold_hop2_title": "Listed buildings in Widnes",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Inn (river)",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 6,
+            "hop2_rank": 10
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 6,
+            "hop2_rank": 999
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 6 and Hop 2 at rank 10 (both in top 10). Method E missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 20,
+          "question": "What American bluegrass singer performed the song Restless with The New Nashville Cats?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Restless (Carl Perkins song)",
+          "gold_hop2_title": "Mark O'Connor",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "The New Nashville Cats",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 4,
+            "hop2_rank": 9
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 2,
+            "hop2_rank": 999
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 4 and Hop 2 at rank 9 (both in top 10). Method E missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        },
+        {
+          "query_index": 29,
+          "question": "When did the husband of William Roper bornj who was also the father of  Margaret Roper?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Thomas More",
+          "gold_hop2_title": "Portrait Miniature of Margaret Roper",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "William Roper",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 10,
+            "hop2_rank": 4
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 3
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 10 and Hop 2 at rank 4 (both in top 10). Method E missed Hop 2 (rank 3). Bridge named in hop 1 text: False."
+        }
+      ],
+      "e_beats_d_examples": [
+        {
+          "query_index": 9,
+          "question": "Which of the teams for which Colin Kolles is the former team principal and managing director was sold and renamed Force India at the end of the 2007?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Colin Kolles",
+          "gold_hop2_title": "Spyker F1",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Colin Kolles",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 2,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 2,
+            "hop2_rank": 3
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 2 and Hop 2 at rank 3 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 16,
+          "question": "Where was the rapper in 13 Dead Men from?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Mystikal",
+          "gold_hop2_title": "13 Dead Men",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "13 Dead Men",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 10,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 10 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 27,
+          "question": "Who has a wider scope of profession, Pete Dexter or Elie Wiesel?",
+          "question_type": "comparison",
+          "gold_hop1_title": "Pete Dexter",
+          "gold_hop2_title": "Elie Wiesel",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Pete Dexter",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 5
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 5 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 31,
+          "question": "The National symbols of Albania are used in this part of Serbia that are composed of which municipalities?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Pre\u0161evo Valley",
+          "gold_hop2_title": "National symbols of Albania",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "National symbols of Albania",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 10,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 10 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 78,
+          "question": "Were Basil Dean and Francis Ford Coppola both alive at some point in time?",
+          "question_type": "comparison",
+          "gold_hop1_title": "Basil Dean",
+          "gold_hop2_title": "Francis Ford Coppola",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Francis Ford Coppola",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 5
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 7,
+            "hop2_rank": 3
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 7 and Hop 2 at rank 3 (both in top 10). Method D missed Hop 2 (rank 5). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 109,
+          "question": "Who was undefeated since the Athens games with 28 medals?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Michael Phelps",
+          "gold_hop2_title": "Klete Keller",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Masato Uchishiba",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 2,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 8
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 8 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 116,
+          "question": "Who was born first, Sarah Jacobson or Arthur Hiller?",
+          "question_type": "comparison",
+          "gold_hop1_title": "Arthur Hiller",
+          "gold_hop2_title": "Sarah Jacobson",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Sarah Jacobson",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 2,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 2 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 119,
+          "question": "Christmas in the Sun was performed mainly by the entertainer of what nationality?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Christmas in the Sun",
+          "gold_hop2_title": "Rolf Harris",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "Christmas in the Sun",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 10
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 10 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        },
+        {
+          "query_index": 125,
+          "question": "Where is stadium that was named after Rodney Cline Carew?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Rod Carew",
+          "gold_hop2_title": "Estadio Nacional de Panam\u00e1",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Rod Carew",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 4,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 2,
+            "hop2_rank": 5
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 2 and Hop 2 at rank 5 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 141,
+          "question": "Which magazine had more previous names, Watercolor Artist or The General?",
+          "question_type": "comparison",
+          "gold_hop1_title": "The General (magazine)",
+          "gold_hop2_title": "Watercolor Artist",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Watercolor Artist",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 9,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 9 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        }
+      ]
+    },
+    "MuSiQue": {
+      "dataset_name": "MuSiQue",
+      "corpus_size": 6950,
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "dev_tuning": {
+        "total_configs_tried": 37,
+        "method_c_configs_tried": 12,
+        "method_d_configs_tried": 8,
+        "method_d_prime_configs_tried": 8,
+        "method_f_configs_tried": 9,
+        "tuning_scores": {
+          "Hopfield-Residual_beta8_iter1": 0.19,
+          "Hopfield-Residual_beta8_iter2": 0.17,
+          "Hopfield-Residual_beta8_iter3": 0.165,
+          "Hopfield-Residual_beta30_iter1": 0.215,
+          "Hopfield-Residual_beta30_iter2": 0.205,
+          "Hopfield-Residual_beta30_iter3": 0.19,
+          "Hopfield-Residual_beta100_iter1": 0.225,
+          "Hopfield-Residual_beta100_iter2": 0.205,
+          "Hopfield-Residual_beta100_iter3": 0.19,
+          "Hopfield-Residual_beta300_iter1": 0.23,
+          "Hopfield-Residual_beta300_iter2": 0.195,
+          "Hopfield-Residual_beta300_iter3": 0.19,
+          "Designed-MultiHop-Hopfield_w0.3": 0.205,
+          "Designed-MultiHop-Hopfield_w0.5": 0.225,
+          "Designed-MultiHop-Hopfield_w1.0": 0.23,
+          "Designed-MultiHop-Hopfield_w2.0": 0.225,
+          "Designed-MultiHop-Hopfield_w4.0": 0.235,
+          "Designed-MultiHop-Hopfield_w8.0": 0.235,
+          "Designed-MultiHop-Hopfield_w16.0": 0.24,
+          "Designed-MultiHop-Hopfield_w32.0": 0.24,
+          "Designed-MultiHop-RRF_w0.3": 0.225,
+          "Designed-MultiHop-RRF_w0.5": 0.235,
+          "Designed-MultiHop-RRF_w1.0": 0.25,
+          "Designed-MultiHop-RRF_w2.0": 0.255,
+          "Designed-MultiHop-RRF_w4.0": 0.26,
+          "Designed-MultiHop-RRF_w8.0": 0.255,
+          "Designed-MultiHop-RRF_w16.0": 0.245,
+          "Designed-MultiHop-RRF_w32.0": 0.245,
+          "Rocchio-PRF_alpha0.3_k1": 0.21,
+          "Rocchio-PRF_alpha0.3_k3": 0.19,
+          "Rocchio-PRF_alpha0.3_k5": 0.195,
+          "Rocchio-PRF_alpha0.5_k1": 0.21,
+          "Rocchio-PRF_alpha0.5_k3": 0.2,
+          "Rocchio-PRF_alpha0.5_k5": 0.2,
+          "Rocchio-PRF_alpha0.8_k1": 0.215,
+          "Rocchio-PRF_alpha0.8_k3": 0.195,
+          "Rocchio-PRF_alpha0.8_k5": 0.185
+        },
+        "selected_method_c": {
+          "beta": 300.0,
+          "n_iter": 1
+        },
+        "selected_method_d": {
+          "w": 16.0
+        },
+        "selected_method_d_prime": {
+          "w": 4.0
+        },
+        "selected_method_f": {
+          "alpha": 0.8,
+          "k_prf": 1
+        }
+      },
+      "method_c_ranking_dynamics": {
+        "ranking_rule": "Scores s = E @ normalize(z_{n_iter}) where z_0 = q and z_t = normalize(z_{t-1} + softmax(beta * E @ z_{t-1}) @ E). Candidate passages are ranked in descending order of s.",
+        "c_niter1_equals_a_assertion": {
+          "is_equal": false,
+          "exact_rank_match_count": 0,
+          "total_test_queries": 300,
+          "exact_rank_match_percentage": 0.0,
+          "mathematical_explanation": "In FlatCosine (Method A), scores are s_A = E @ q. In Method C at n_iter=1, z_1 = normalize(q + u) where u = softmax(beta * E @ q) @ E is the attention-weighted centroid of memory patterns. Because u is added to q, z_1 is displaced from q, and final scores s_C = E @ z_1 differ from s_A, yielding 0 / 300 rank matches. In contrast, Method B ranks by initial dot products E @ q before update, making B identical to A."
+        },
+        "clarified_name": "Hopfield Residual Continuous Dynamics (1-step unanchored relaxation)"
+      },
+      "method_d_associative_dynamics": {
+        "uses_associative_softmax_dynamics": false,
+        "mathematical_formulation": "z = normalize(q + w * e(p1)), step2 = topk(E @ z, mask p1)",
+        "ablation_comparison": "Identical to 2-step Rocchio PRF (k=1) with passage masking and cosine query mixing",
+        "exact_rank_match_percentage": 100.0,
+        "plain_statement": "Method D uses NO associative (softmax-over-memory) dynamics. It performs linear cosine query mixing and passage masking, identical to 2-step Rocchio PRF (k=1)."
+      },
+      "test_metrics_summary": {
+        "Method A: FlatCosine": {
+          "all_supporting_recall@5": {
+            "mean": 0.1333,
+            "wilson_ci_low": 0.0995,
+            "wilson_ci_high": 0.1765
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.2367,
+            "wilson_ci_low": 0.1921,
+            "wilson_ci_high": 0.2879
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.8933,
+            "wilson_ci_low": 0.8533,
+            "wilson_ci_high": 0.9234
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9467,
+            "wilson_ci_low": 0.9151,
+            "wilson_ci_high": 0.9669
+          },
+          "hop1_recall@10": {
+            "mean": 0.8067,
+            "wilson_ci_low": 0.7582,
+            "wilson_ci_high": 0.8474
+          },
+          "hop2_recall@10": {
+            "mean": 0.3667,
+            "wilson_ci_low": 0.3141,
+            "wilson_ci_high": 0.4226
+          },
+          "latency_ms_per_query": 0.3487
+        },
+        "Method B: Hopfield Control (n=1)": {
+          "all_supporting_recall@5": {
+            "mean": 0.1333,
+            "wilson_ci_low": 0.0995,
+            "wilson_ci_high": 0.1765
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.2367,
+            "wilson_ci_low": 0.1921,
+            "wilson_ci_high": 0.2879
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.8933,
+            "wilson_ci_low": 0.8533,
+            "wilson_ci_high": 0.9234
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9467,
+            "wilson_ci_low": 0.9151,
+            "wilson_ci_high": 0.9669
+          },
+          "hop1_recall@10": {
+            "mean": 0.8067,
+            "wilson_ci_low": 0.7582,
+            "wilson_ci_high": 0.8474
+          },
+          "hop2_recall@10": {
+            "mean": 0.3667,
+            "wilson_ci_low": 0.3141,
+            "wilson_ci_high": 0.4226
+          },
+          "latency_ms_per_query": 1.5524
+        },
+        "Method C: Hopfield Residual (beta=300.0, iter=1)": {
+          "all_supporting_recall@5": {
+            "mean": 0.1233,
+            "wilson_ci_low": 0.0908,
+            "wilson_ci_high": 0.1654
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.19,
+            "wilson_ci_low": 0.1496,
+            "wilson_ci_high": 0.2382
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.8267,
+            "wilson_ci_low": 0.7798,
+            "wilson_ci_high": 0.8653
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9,
+            "wilson_ci_low": 0.8608,
+            "wilson_ci_high": 0.9291
+          },
+          "hop1_recall@10": {
+            "mean": 0.63,
+            "wilson_ci_low": 0.574,
+            "wilson_ci_high": 0.6827
+          },
+          "hop2_recall@10": {
+            "mean": 0.39,
+            "wilson_ci_low": 0.3365,
+            "wilson_ci_high": 0.4463
+          },
+          "latency_ms_per_query": 0.7451
+        },
+        "Method D: Designed Multi-Hop Hopfield (w=16.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.1567,
+            "wilson_ci_low": 0.1199,
+            "wilson_ci_high": 0.2021
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.26,
+            "wilson_ci_low": 0.2136,
+            "wilson_ci_high": 0.3124
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.7733,
+            "wilson_ci_low": 0.7227,
+            "wilson_ci_high": 0.8171
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.8767,
+            "wilson_ci_low": 0.8346,
+            "wilson_ci_high": 0.9092
+          },
+          "hop1_recall@10": {
+            "mean": 0.69,
+            "wilson_ci_low": 0.6355,
+            "wilson_ci_high": 0.7397
+          },
+          "hop2_recall@10": {
+            "mean": 0.4,
+            "wilson_ci_low": 0.3462,
+            "wilson_ci_high": 0.4564
+          },
+          "latency_ms_per_query": 0.6891
+        },
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.1,
+            "wilson_ci_low": 0.0709,
+            "wilson_ci_high": 0.1392
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.27,
+            "wilson_ci_low": 0.2229,
+            "wilson_ci_high": 0.3229
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.7267,
+            "wilson_ci_low": 0.6736,
+            "wilson_ci_high": 0.774
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.93,
+            "wilson_ci_low": 0.8954,
+            "wilson_ci_high": 0.9538
+          },
+          "hop1_recall@10": {
+            "mean": 0.7567,
+            "wilson_ci_low": 0.7051,
+            "wilson_ci_high": 0.8018
+          },
+          "hop2_recall@10": {
+            "mean": 0.4233,
+            "wilson_ci_low": 0.3687,
+            "wilson_ci_high": 0.4799
+          },
+          "latency_ms_per_query": 0.7134
+        },
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.1567,
+            "wilson_ci_low": 0.1199,
+            "wilson_ci_high": 0.2021
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.26,
+            "wilson_ci_low": 0.2136,
+            "wilson_ci_high": 0.3124
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.7733,
+            "wilson_ci_low": 0.7227,
+            "wilson_ci_high": 0.8171
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.8767,
+            "wilson_ci_low": 0.8346,
+            "wilson_ci_high": 0.9092
+          },
+          "hop1_recall@10": {
+            "mean": 0.69,
+            "wilson_ci_low": 0.6355,
+            "wilson_ci_high": 0.7397
+          },
+          "hop2_recall@10": {
+            "mean": 0.4,
+            "wilson_ci_low": 0.3462,
+            "wilson_ci_high": 0.4564
+          },
+          "latency_ms_per_query": 0.6648
+        },
+        "Method E: Iterative Text Baseline": {
+          "all_supporting_recall@5": {
+            "mean": 0.18,
+            "wilson_ci_low": 0.1407,
+            "wilson_ci_high": 0.2274
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.2733,
+            "wilson_ci_low": 0.226,
+            "wilson_ci_high": 0.3264
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.82,
+            "wilson_ci_low": 0.7726,
+            "wilson_ci_high": 0.8593
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9167,
+            "wilson_ci_low": 0.8799,
+            "wilson_ci_high": 0.9429
+          },
+          "hop1_recall@10": {
+            "mean": 0.7233,
+            "wilson_ci_low": 0.6701,
+            "wilson_ci_high": 0.7709
+          },
+          "hop2_recall@10": {
+            "mean": 0.44,
+            "wilson_ci_low": 0.3849,
+            "wilson_ci_high": 0.4966
+          },
+          "latency_ms_per_query": 0.4988,
+          "latency_breakdown_ms": {
+            "encoder_ms_per_query": 18.0947,
+            "vector_search_ms_per_query": 0.482,
+            "total_ms_per_query": 18.5767
+          }
+        },
+        "Method F: Rocchio PRF (alpha=0.8, k=1)": {
+          "all_supporting_recall@5": {
+            "mean": 0.1267,
+            "wilson_ci_low": 0.0937,
+            "wilson_ci_high": 0.1691
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.1933,
+            "wilson_ci_low": 0.1526,
+            "wilson_ci_high": 0.2418
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.8167,
+            "wilson_ci_low": 0.769,
+            "wilson_ci_high": 0.8564
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9067,
+            "wilson_ci_low": 0.8684,
+            "wilson_ci_high": 0.9346
+          },
+          "hop1_recall@10": {
+            "mean": 0.6367,
+            "wilson_ci_low": 0.5808,
+            "wilson_ci_high": 0.689
+          },
+          "hop2_recall@10": {
+            "mean": 0.38,
+            "wilson_ci_low": 0.3269,
+            "wilson_ci_high": 0.4361
+          },
+          "latency_ms_per_query": 0.683
+        },
+        "Method G1: BM25": {
+          "all_supporting_recall@5": {
+            "mean": 0.06,
+            "wilson_ci_low": 0.0383,
+            "wilson_ci_high": 0.0928
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.0767,
+            "wilson_ci_low": 0.0516,
+            "wilson_ci_high": 0.1124
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.63,
+            "wilson_ci_low": 0.574,
+            "wilson_ci_high": 0.6827
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.7467,
+            "wilson_ci_low": 0.6945,
+            "wilson_ci_high": 0.7926
+          },
+          "hop1_recall@10": {
+            "mean": 0.55,
+            "wilson_ci_low": 0.4934,
+            "wilson_ci_high": 0.6053
+          },
+          "hop2_recall@10": {
+            "mean": 0.1733,
+            "wilson_ci_low": 0.1347,
+            "wilson_ci_high": 0.2202
+          },
+          "latency_ms_per_query": 28.8166
+        },
+        "Method G2: HybridRRF": {
+          "all_supporting_recall@5": {
+            "mean": 0.1067,
+            "wilson_ci_low": 0.0766,
+            "wilson_ci_high": 0.1467
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.17,
+            "wilson_ci_low": 0.1317,
+            "wilson_ci_high": 0.2166
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.84,
+            "wilson_ci_low": 0.7943,
+            "wilson_ci_high": 0.8771
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9167,
+            "wilson_ci_low": 0.8799,
+            "wilson_ci_high": 0.9429
+          },
+          "hop1_recall@10": {
+            "mean": 0.76,
+            "wilson_ci_low": 0.7086,
+            "wilson_ci_high": 0.8048
+          },
+          "hop2_recall@10": {
+            "mean": 0.3167,
+            "wilson_ci_low": 0.2666,
+            "wilson_ci_high": 0.3713
+          },
+          "latency_ms_per_query": 37.5085
+        },
+        "Method H: Oracle hop-1 for vector mixing (not an upper bound for E) (w=16.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.13,
+            "wilson_ci_low": 0.0966,
+            "wilson_ci_high": 0.1728
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.1733,
+            "wilson_ci_low": 0.1347,
+            "wilson_ci_high": 0.2202
+          },
+          "any_supporting_recall@5": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop2_recall@10": {
+            "mean": 0.2667,
+            "wilson_ci_low": 0.2198,
+            "wilson_ci_high": 0.3194
+          },
+          "latency_ms_per_query": 1.227
+        },
+        "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.1467,
+            "wilson_ci_low": 0.1111,
+            "wilson_ci_high": 0.1912
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.33,
+            "wilson_ci_low": 0.2792,
+            "wilson_ci_high": 0.3851
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.8333,
+            "wilson_ci_low": 0.787,
+            "wilson_ci_high": 0.8712
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop2_recall@10": {
+            "mean": 0.4467,
+            "wilson_ci_low": 0.3914,
+            "wilson_ci_high": 0.5032
+          },
+          "latency_ms_per_query": 1.6353
+        }
+      },
+      "method_h_reconciliation": {
+        "definition": "Method H retrieves using z = normalize(q + w * e(h1)). It prepends gold h1 as rank 1 ([h1] + step2_order[:top_k-1]), giving h1 recall of 100% and allocating 9 slots for step2.",
+        "test_set_300_metrics": {
+          "hop1_recall@10": 1.0,
+          "hop2_recall@10": 0.2667,
+          "all_supporting_recall@10": 0.1733
+        },
+        "step1_correct_subset_comparison": {
+          "n_queries_where_step1_correct": 128,
+          "method_h_hop2_in_top9": 0.3359,
+          "method_d_step2_top9": 0.3359,
+          "exact_identity_assertion": true
+        }
+      },
+      "comparison_polarization_analysis": {
+        "comparison_queries_count": 0,
+        "small_sample_flag": true,
+        "inter_passage_cos_pA_pB": null,
+        "initial_cos_q_pA": null,
+        "initial_cos_q_pB": null,
+        "mixed_cos_z_pA": null,
+        "mixed_cos_z_pB": null,
+        "polarization_gap": null
+      },
+      "strongest_non_oracle_baseline": "Method E: Iterative Text Baseline",
+      "paired_differences": {
+        "D_vs_E": {
+          "comparison": "Method D (Designed Multi-Hop Hopfield) vs Method E (Iterative Text Baseline)",
+          "mean_diff": -0.0133,
+          "ci_low": -0.0367,
+          "ci_high": 0.01,
+          "b_resamples": 20000,
+          "excludes_zero": false,
+          "d_wins": false
+        },
+        "D_vs_A": {
+          "comparison": "Method D (Designed Multi-Hop Hopfield) vs Method A (FlatCosine Single-Shot)",
+          "mean_diff": 0.0233,
+          "ci_low": -0.0167,
+          "ci_high": 0.0633,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        },
+        "D_vs_strongest_non_oracle": {
+          "baseline": "Method E: Iterative Text Baseline",
+          "mean_diff": -0.0133,
+          "ci_low": -0.0367,
+          "ci_high": 0.01,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        },
+        "D_prime_vs_E": {
+          "comparison": "Method D' (Designed Multi-Hop Hopfield RRF k=60) vs Method E (Iterative Text Baseline)",
+          "mean_diff": -0.0033,
+          "ci_low": -0.03,
+          "ci_high": 0.0233,
+          "b_resamples": 20000,
+          "excludes_zero": false,
+          "d_prime_wins": false
+        },
+        "D_prime_vs_A": {
+          "comparison": "Method D' (Designed Multi-Hop Hopfield RRF k=60) vs Method A (FlatCosine Single-Shot)",
+          "mean_diff": 0.0333,
+          "ci_low": -0.0067,
+          "ci_high": 0.0733,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        },
+        "D_prime_vs_strongest_non_oracle": {
+          "baseline": "Method E: Iterative Text Baseline",
+          "mean_diff": -0.0033,
+          "ci_low": -0.03,
+          "ci_high": 0.0233,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        }
+      },
+      "error_propagation": {
+        "Method_D": {
+          "all": {
+            "step1_hop1_correct": {
+              "n": 128,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.3516,
+              "wilson_ci": [
+                0.2743,
+                0.4375
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 172,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.157,
+              "wilson_ci": [
+                0.1102,
+                0.2188
+              ]
+            }
+          },
+          "bridge": {
+            "step1_hop1_correct": {
+              "n": 128,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.3516,
+              "wilson_ci": [
+                0.2743,
+                0.4375
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 172,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.157,
+              "wilson_ci": [
+                0.1102,
+                0.2188
+              ]
+            }
+          },
+          "comparison": {
+            "step1_hop1_correct": {
+              "n": 0,
+              "small_sample": true,
+              "p_hop2_in_step2_top10": 0.0,
+              "wilson_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 0,
+              "small_sample": true,
+              "p_hop2_in_step2_top10": 0.0,
+              "wilson_ci": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "Method_E": {
+          "all": {
+            "step1_hop1_correct": {
+              "n": 128,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.4922,
+              "wilson_ci": [
+                0.4071,
+                0.5778
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 172,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.2151,
+              "wilson_ci": [
+                0.1603,
+                0.2824
+              ]
+            }
+          },
+          "bridge": {
+            "step1_hop1_correct": {
+              "n": 128,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.4922,
+              "wilson_ci": [
+                0.4071,
+                0.5778
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 172,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.2151,
+              "wilson_ci": [
+                0.1603,
+                0.2824
+              ]
+            }
+          },
+          "comparison": {
+            "step1_hop1_correct": {
+              "n": 0,
+              "small_sample": true,
+              "p_hop2_in_step2_top10": 0.0,
+              "wilson_ci": [
+                0.0,
+                0.0
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 0,
+              "small_sample": true,
+              "p_hop2_in_step2_top10": 0.0,
+              "wilson_ci": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "mechanism_test_bridge_naming": {
+        "bridge_only_queries_evaluated": 300,
+        "bridge_named_in_hop1_text": {
+          "subset_name": "Bridge Questions: Bridge Entity Named in Hop-1 Text",
+          "n_queries": 93,
+          "small_sample": false,
+          "Method_D_all_supporting@10": {
+            "mean": 0.2903,
+            "wilson_ci": [
+              0.2079,
+              0.3894
+            ]
+          },
+          "Method_D_prime_all_supporting@10": {
+            "mean": 0.3011,
+            "wilson_ci": [
+              0.2173,
+              0.4007
+            ]
+          },
+          "Method_E_all_supporting@10": {
+            "mean": 0.2903,
+            "wilson_ci": [
+              0.2079,
+              0.3894
+            ]
+          },
+          "paired_difference_D_minus_E": {
+            "mean_diff": 0.0,
+            "ci_low": -0.043,
+            "ci_high": 0.043,
+            "excludes_zero": false
+          },
+          "paired_difference_D_prime_minus_E": {
+            "mean_diff": 0.0108,
+            "ci_low": -0.0323,
+            "ci_high": 0.0538,
+            "excludes_zero": false
+          }
+        },
+        "bridge_not_named_in_hop1_text": {
+          "subset_name": "Bridge Questions: Bridge Entity Not Named in Hop-1 Text",
+          "n_queries": 207,
+          "small_sample": false,
+          "Method_D_all_supporting@10": {
+            "mean": 0.2464,
+            "wilson_ci": [
+              0.1927,
+              0.3093
+            ]
+          },
+          "Method_D_prime_all_supporting@10": {
+            "mean": 0.256,
+            "wilson_ci": [
+              0.2014,
+              0.3196
+            ]
+          },
+          "Method_E_all_supporting@10": {
+            "mean": 0.2657,
+            "wilson_ci": [
+              0.2102,
+              0.3297
+            ]
+          },
+          "paired_difference_D_minus_E": {
+            "mean_diff": -0.0193,
+            "ci_low": -0.0483,
+            "ci_high": 0.0048,
+            "excludes_zero": false
+          },
+          "paired_difference_D_prime_minus_E": {
+            "mean_diff": -0.0097,
+            "ci_low": -0.0435,
+            "ci_high": 0.0242,
+            "excludes_zero": false
+          }
+        },
+        "matched_sample_examples": [
+          {
+            "query_index": 0,
+            "question": "What was the first OS to support the Hyper-V protocol, developed by the company that the letters MS stand for, in the network where The Rachel Maddow Show is found?",
+            "gold_hop1_title": "The Rachel Maddow Show",
+            "gold_hop2_title": "MSNBC",
+            "tested_candidates": [
+              "MSNBC"
+            ],
+            "hop1_snippet": "The Rachel Maddow Show\nThe Rachel Maddow Show (also abbreviated TRMS) is a daily news and opinion television program that airs on MSNBC, running in th",
+            "matched_candidate": "msnbc"
+          },
+          {
+            "query_index": 2,
+            "question": "When did the town WLUJ is licensed in become the capital of the state where The Poor Boob's screenwriter was born?",
+            "gold_hop1_title": "The Poor Boob",
+            "gold_hop2_title": "Margaret Mayo (playwright)",
+            "tested_candidates": [
+              "Margaret Mayo (playwright)",
+              "Margaret Mayo"
+            ],
+            "hop1_snippet": "The Poor Boob\nThe Poor Boob is a lost 1919 American silent comedy film directed by Donald Crisp and written by Margaret Mayo, Z. Wall Covington and Ga",
+            "matched_candidate": "margaret mayo"
+          },
+          {
+            "query_index": 3,
+            "question": "What's the life span of the scholar who theorized about pulmonary circulation?",
+            "gold_hop1_title": "Muslim world",
+            "gold_hop2_title": "Muslim world",
+            "tested_candidates": [
+              "Muslim world"
+            ],
+            "hop1_snippet": "Muslim world\nMuslim physicians contributed to the field of medicine, including the subjects of anatomy and physiology: such as in the 15th century Per",
+            "matched_candidate": "muslim world"
+          },
+          {
+            "query_index": 4,
+            "question": "What is the date of birth for the performer of Hits?",
+            "gold_hop1_title": "Hits (Mauro Scocco album)",
+            "gold_hop2_title": "Mauro Scocco",
+            "tested_candidates": [
+              "Mauro Scocco"
+            ],
+            "hop1_snippet": "Hits (Mauro Scocco album)\nHits is the first greatest hits album by Swedish pop music artist Mauro Scocco. It was released in 1997 on Scocco's own reco",
+            "matched_candidate": "mauro scocco"
+          },
+          {
+            "query_index": 5,
+            "question": "When does the regular season of the league where the team with the most titles from the series after which the MLB MVP award is given out plays?",
+            "gold_hop1_title": "Major League Baseball Most Valuable Player Award",
+            "gold_hop2_title": "World Series",
+            "tested_candidates": [
+              "World Series"
+            ],
+            "hop1_snippet": "Major League Baseball Most Valuable Player Award\nMVP voting takes place before the postseason, but the results are not announced until after the World",
+            "matched_candidate": "world series"
+          },
+          {
+            "query_index": 13,
+            "question": "What is the symbol of the Saints from the headquarters location of Ten High's manufacturer called?",
+            "gold_hop1_title": "Ten High",
+            "gold_hop2_title": "Sazerac",
+            "tested_candidates": [
+              "Sazerac"
+            ],
+            "hop1_snippet": "Ten High\nTen High is a brand of American whiskey first introduced in the 1930s by Hiram Walker & Sons, now produced by the Barton Brands division of t",
+            "matched_candidate": "sazerac"
+          },
+          {
+            "query_index": 14,
+            "question": "What happened to the Curonians who lived in the area where Erich Zakowski was born?",
+            "gold_hop1_title": "Erich Zakowski",
+            "gold_hop2_title": "East Prussia",
+            "tested_candidates": [
+              "East Prussia"
+            ],
+            "hop1_snippet": "Erich Zakowski\nErich Zakowski (born 25 November 1934 in East Prussia) is a German master mechanic, and the founder and longtime head of the Zakspeed r",
+            "matched_candidate": "east prussia"
+          },
+          {
+            "query_index": 19,
+            "question": "When was the kingdom that Heptarchy was part of abolished?",
+            "gold_hop1_title": "Mercian Supremacy",
+            "gold_hop2_title": "Mercia",
+            "tested_candidates": [
+              "Mercia"
+            ],
+            "hop1_snippet": "Mercian Supremacy\nThe Mercian Supremacy was the period of Anglo-Saxon history between 600 and 900, when the kingdom of Mercia dominated the Anglo-Saxo",
+            "matched_candidate": "mercia"
+          },
+          {
+            "query_index": 23,
+            "question": "What year was the person who described the use of bitumen and pitch to tar ships born?",
+            "gold_hop1_title": "Asphalt",
+            "gold_hop2_title": "Pierre Belon",
+            "tested_candidates": [
+              "Pierre Belon"
+            ],
+            "hop1_snippet": "Asphalt\nOne hundred years after the fall of Constantinople in 1453, Pierre Belon described in his work Observations in 1553 that pissasphalto, a mixtu",
+            "matched_candidate": "pierre belon"
+          },
+          {
+            "query_index": 24,
+            "question": "Who was in charge of the state where Graft-De Rijp is located?",
+            "gold_hop1_title": "Graft-De Rijp",
+            "gold_hop2_title": "North Holland",
+            "tested_candidates": [
+              "North Holland"
+            ],
+            "hop1_snippet": "Graft-De Rijp\nGraft-De Rijp () is a former municipality in the Netherlands, in the province of North Holland. Since 2015 it has been a part of Alkmaar",
+            "matched_candidate": "north holland"
+          }
+        ],
+        "unmatched_sample_examples": [
+          {
+            "query_index": 1,
+            "question": "When did Nissan, the Acura Legend maker and the Scion xD manufacturer open US assembly plants?",
+            "gold_hop1_title": "Acura Legend",
+            "gold_hop2_title": "Scion xD",
+            "tested_candidates": [
+              "Scion xD"
+            ],
+            "hop1_snippet": "Acura Legend\nThe Acura Legend is a mid-size luxury/executive car manufactured by Honda. It was sold in the U.S., Canada, and parts of China under Hond"
+          },
+          {
+            "query_index": 6,
+            "question": "When was the last time Darren Carter's team beat the 1894-95 FA Cup winner?",
+            "gold_hop1_title": "1894\u201395 FA Cup",
+            "gold_hop2_title": "Darren Carter",
+            "tested_candidates": [
+              "Darren Carter"
+            ],
+            "hop1_snippet": "1894\u201395 FA Cup\nThe Trophy was stolen from a display in the shop window of W. Shillcock (a football fitter) in Newton Row, Birmingham, after the Final "
+          },
+          {
+            "query_index": 7,
+            "question": "Who is the father of the man with the same name as the Big Brother hot dog challenge winner?",
+            "gold_hop1_title": "Big Brother 19 (American season)",
+            "gold_hop2_title": "Aeson",
+            "tested_candidates": [
+              "Aeson"
+            ],
+            "hop1_snippet": "Big Brother 19 (American season)\nFollowing Mark's eviction, the HouseGuests were splattered in the Everyone's A Wiener Head of Household competition. "
+          },
+          {
+            "query_index": 8,
+            "question": "Who became the president of Frederic Chopin's original country in 1990?",
+            "gold_hop1_title": "Paris",
+            "gold_hop2_title": "1990 Polish presidential election",
+            "tested_candidates": [
+              "1990 Polish presidential election"
+            ],
+            "hop1_snippet": "Paris\nIn the late 12th-century, a school of polyphony was established at the Notre-Dame. A group of Parisian aristocrats, known as Trouv\u00e8res, became k"
+          },
+          {
+            "query_index": 9,
+            "question": "What year did the Governor of the city where the basilica named after the same saint as the one that Mantua Cathedral is dedicated to die?",
+            "gold_hop1_title": "\u0110akovo Cathedral",
+            "gold_hop2_title": "St. Peter's Basilica",
+            "tested_candidates": [
+              "St. Peter's Basilica"
+            ],
+            "hop1_snippet": "\u0110akovo Cathedral\nThe \u0110akovo Cathedral or Cathedral basilica of St. Peter () is the cathedral of the Roman Catholic Archdiocese of \u0110akovo-Osijek in \u0110ak"
+          },
+          {
+            "query_index": 10,
+            "question": "When did the political party that favored harsh punishment of southern states after the Civil War, gain control of the House?",
+            "gold_hop1_title": "Reconstruction era",
+            "gold_hop2_title": "2010 United States House of Representatives elections",
+            "tested_candidates": [
+              "2010 United States House of Representatives elections"
+            ],
+            "hop1_snippet": "Reconstruction era\nPresidents Abraham Lincoln and Andrew Johnson both took moderate positions designed to bring the South back into the union as quick"
+          },
+          {
+            "query_index": 11,
+            "question": "Where did the player who scored the most points in a NBA season go in the NBA Draft?",
+            "gold_hop1_title": "List of National Basketball Association annual scoring leaders",
+            "gold_hop2_title": "2007 NBA draft",
+            "tested_candidates": [
+              "2007 NBA draft"
+            ],
+            "hop1_snippet": "List of National Basketball Association annual scoring leaders\nWilt Chamberlain holds the all - time records for total points scored (4,029) and point"
+          },
+          {
+            "query_index": 12,
+            "question": "When does the new season of the Carolina Hurricanes' league start?",
+            "gold_hop1_title": "North Carolina",
+            "gold_hop2_title": "2018\u201319 NHL season",
+            "tested_candidates": [
+              "2018\u201319 NHL season"
+            ],
+            "hop1_snippet": "North Carolina\nIn Raleigh many tourists visit the Capital, African American Cultural Complex, Contemporary Art Museum of Raleigh, Gregg Museum of Art "
+          },
+          {
+            "query_index": 15,
+            "question": "When was the last time the team employing Ronnie Morris beat the 1894-95 FA Cup winner?",
+            "gold_hop1_title": "1894\u201395 FA Cup",
+            "gold_hop2_title": "Ronnie Morris (footballer)",
+            "tested_candidates": [
+              "Ronnie Morris (footballer)",
+              "Ronnie Morris"
+            ],
+            "hop1_snippet": "1894\u201395 FA Cup\nThe Trophy was stolen from a display in the shop window of W. Shillcock (a football fitter) in Newton Row, Birmingham, after the Final "
+          },
+          {
+            "query_index": 16,
+            "question": "what year did the Japanese get to city where Wang Yue died and the rest of Guangdong province?",
+            "gold_hop1_title": "Death of Wang Yue",
+            "gold_hop2_title": "Twenty-First Army (Japan)",
+            "tested_candidates": [
+              "Twenty-First Army (Japan)",
+              "Twenty-First Army"
+            ],
+            "hop1_snippet": "Death of Wang Yue\nWang Yue (), also known as \"Little Yue Yue\" (), was a two-year-old Chinese girl who was run over by two vehicles on the afternoon of"
+          }
+        ]
+      },
+      "d_beats_e_examples": [
+        {
+          "query_index": 55,
+          "question": "What record label does the performer of Adventures in Your Own Backyard belong to?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Adventures in Your Own Backyard",
+          "gold_hop2_title": "Wooden Arms",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "Adventures in Your Own Backyard",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 3
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 1 and Hop 2 at rank 3 (both in top 10). Method E missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        },
+        {
+          "query_index": 95,
+          "question": "What is the Till dom ensamma performer's birth date?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Till dom ensamma",
+          "gold_hop2_title": "Mauro Scocco",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "Till dom ensamma",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 7
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 1 and Hop 2 at rank 7 (both in top 10). Method E missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        },
+        {
+          "query_index": 143,
+          "question": "When did the maker of the Acura Legend, the manufacturer of the Scion xB, and Nissan, open US assembly plants?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Acura Legend",
+          "gold_hop2_title": "Scion xB",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Scion xD",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 9,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 9 and Hop 2 at rank 1 (both in top 10). Method E missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 281,
+          "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Phommathat's country of citizenship?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Phommathat",
+          "gold_hop2_title": "Geography of Myanmar",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Myanmar",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 7,
+            "hop2_rank": 8
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 7,
+            "hop2_rank": 9
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 7 and Hop 2 at rank 8 (both in top 10). Method E missed Hop 2 (rank 9). Bridge named in hop 1 text: False."
+        }
+      ],
+      "e_beats_d_examples": [
+        {
+          "query_index": 11,
+          "question": "Where did the player who scored the most points in a NBA season go in the NBA Draft?",
+          "question_type": "bridge",
+          "gold_hop1_title": "List of National Basketball Association annual scoring leaders",
+          "gold_hop2_title": "2007 NBA draft",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "NBA high school draftees",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 2
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 7,
+            "hop2_rank": 2
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 7 and Hop 2 at rank 2 (both in top 10). Method D missed Hop 2 (rank 2). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 32,
+          "question": "What is the average winter daytime temperature in the region containing Richmond, in the state where WXBX is located?",
+          "question_type": "bridge",
+          "gold_hop1_title": "WXBX",
+          "gold_hop2_title": "Richmond, Virginia",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Climate of California",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 8,
+            "hop2_rank": 9
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 8 and Hop 2 at rank 9 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 77,
+          "question": "Who led the military expedition in the province that borders Zhejiang to the south?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Zhejiang",
+          "gold_hop2_title": "Hokkien",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Zhejiang",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 9
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 9 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 120,
+          "question": "What line by a cast member of Birds of Feather is believed to have started the archie nickname?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Birds of a Feather (1936 film)",
+          "gold_hop2_title": "Anti-aircraft warfare",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Charlie Quirke",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 3,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 4,
+            "hop2_rank": 10
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 4 and Hop 2 at rank 10 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 166,
+          "question": "What watercourse is the river on which the Lostock Dam is located the mouth of?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Lostock Dam",
+          "gold_hop2_title": "Paterson River",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "Lostock Dam",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 4
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 4 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        },
+        {
+          "query_index": 184,
+          "question": "Who is the father of the author of Novum Organum?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Novum Organum",
+          "gold_hop2_title": "Francis Bacon",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "Novum Organum",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 9
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 9 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        },
+        {
+          "query_index": 278,
+          "question": "When does the sport which has Jim Wilson's Cleveland team as a member start the regular season?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Jim Wilson (first baseman)",
+          "gold_hop2_title": "Cleveland Indians",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Jim Wilson (first baseman)",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 4
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 2,
+            "hop2_rank": 3
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 2 and Hop 2 at rank 3 (both in top 10). Method D missed Hop 2 (rank 4). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 282,
+          "question": "Who is the child of the male star of the 1921 film Money?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Money (1921 film)",
+          "gold_hop2_title": "Richard Ainley",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Money (1921 film)",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 7
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 7 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        }
+      ]
+    },
+    "2WikiMultiHopQA": {
+      "dataset_name": "2WikiMultiHopQA",
+      "corpus_size": 3196,
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "dev_tuning": {
+        "total_configs_tried": 37,
+        "method_c_configs_tried": 12,
+        "method_d_configs_tried": 8,
+        "method_d_prime_configs_tried": 8,
+        "method_f_configs_tried": 9,
+        "tuning_scores": {
+          "Hopfield-Residual_beta8_iter1": 0.34,
+          "Hopfield-Residual_beta8_iter2": 0.285,
+          "Hopfield-Residual_beta8_iter3": 0.2,
+          "Hopfield-Residual_beta30_iter1": 0.385,
+          "Hopfield-Residual_beta30_iter2": 0.32,
+          "Hopfield-Residual_beta30_iter3": 0.305,
+          "Hopfield-Residual_beta100_iter1": 0.355,
+          "Hopfield-Residual_beta100_iter2": 0.31,
+          "Hopfield-Residual_beta100_iter3": 0.32,
+          "Hopfield-Residual_beta300_iter1": 0.34,
+          "Hopfield-Residual_beta300_iter2": 0.31,
+          "Hopfield-Residual_beta300_iter3": 0.32,
+          "Designed-MultiHop-Hopfield_w0.3": 0.42,
+          "Designed-MultiHop-Hopfield_w0.5": 0.43,
+          "Designed-MultiHop-Hopfield_w1.0": 0.44,
+          "Designed-MultiHop-Hopfield_w2.0": 0.455,
+          "Designed-MultiHop-Hopfield_w4.0": 0.475,
+          "Designed-MultiHop-Hopfield_w8.0": 0.47,
+          "Designed-MultiHop-Hopfield_w16.0": 0.47,
+          "Designed-MultiHop-Hopfield_w32.0": 0.475,
+          "Designed-MultiHop-RRF_w0.3": 0.41,
+          "Designed-MultiHop-RRF_w0.5": 0.43,
+          "Designed-MultiHop-RRF_w1.0": 0.445,
+          "Designed-MultiHop-RRF_w2.0": 0.46,
+          "Designed-MultiHop-RRF_w4.0": 0.48,
+          "Designed-MultiHop-RRF_w8.0": 0.48,
+          "Designed-MultiHop-RRF_w16.0": 0.48,
+          "Designed-MultiHop-RRF_w32.0": 0.48,
+          "Rocchio-PRF_alpha0.3_k1": 0.405,
+          "Rocchio-PRF_alpha0.3_k3": 0.395,
+          "Rocchio-PRF_alpha0.3_k5": 0.385,
+          "Rocchio-PRF_alpha0.5_k1": 0.405,
+          "Rocchio-PRF_alpha0.5_k3": 0.38,
+          "Rocchio-PRF_alpha0.5_k5": 0.385,
+          "Rocchio-PRF_alpha0.8_k1": 0.36,
+          "Rocchio-PRF_alpha0.8_k3": 0.385,
+          "Rocchio-PRF_alpha0.8_k5": 0.39
+        },
+        "selected_method_c": {
+          "beta": 30.0,
+          "n_iter": 1
+        },
+        "selected_method_d": {
+          "w": 4.0
+        },
+        "selected_method_d_prime": {
+          "w": 4.0
+        },
+        "selected_method_f": {
+          "alpha": 0.3,
+          "k_prf": 1
+        }
+      },
+      "method_c_ranking_dynamics": {
+        "ranking_rule": "Scores s = E @ normalize(z_{n_iter}) where z_0 = q and z_t = normalize(z_{t-1} + softmax(beta * E @ z_{t-1}) @ E). Candidate passages are ranked in descending order of s.",
+        "c_niter1_equals_a_assertion": {
+          "is_equal": false,
+          "exact_rank_match_count": 0,
+          "total_test_queries": 300,
+          "exact_rank_match_percentage": 0.0,
+          "mathematical_explanation": "In FlatCosine (Method A), scores are s_A = E @ q. In Method C at n_iter=1, z_1 = normalize(q + u) where u = softmax(beta * E @ q) @ E is the attention-weighted centroid of memory patterns. Because u is added to q, z_1 is displaced from q, and final scores s_C = E @ z_1 differ from s_A, yielding 0 / 300 rank matches. In contrast, Method B ranks by initial dot products E @ q before update, making B identical to A."
+        },
+        "clarified_name": "Hopfield Residual Continuous Dynamics (1-step unanchored relaxation)"
+      },
+      "method_d_associative_dynamics": {
+        "uses_associative_softmax_dynamics": false,
+        "mathematical_formulation": "z = normalize(q + w * e(p1)), step2 = topk(E @ z, mask p1)",
+        "ablation_comparison": "Identical to 2-step Rocchio PRF (k=1) with passage masking and cosine query mixing",
+        "exact_rank_match_percentage": 100.0,
+        "plain_statement": "Method D uses NO associative (softmax-over-memory) dynamics. It performs linear cosine query mixing and passage masking, identical to 2-step Rocchio PRF (k=1)."
+      },
+      "test_metrics_summary": {
+        "Method A: FlatCosine": {
+          "all_supporting_recall@5": {
+            "mean": 0.34,
+            "wilson_ci_low": 0.2887,
+            "wilson_ci_high": 0.3953
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.4267,
+            "wilson_ci_low": 0.372,
+            "wilson_ci_high": 0.4832
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9933,
+            "wilson_ci_low": 0.976,
+            "wilson_ci_high": 0.9982
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 0.7,
+            "wilson_ci_low": 0.6459,
+            "wilson_ci_high": 0.7491
+          },
+          "hop2_recall@10": {
+            "mean": 0.72,
+            "wilson_ci_low": 0.6667,
+            "wilson_ci_high": 0.7678
+          },
+          "latency_ms_per_query": 0.2143
+        },
+        "Method B: Hopfield Control (n=1)": {
+          "all_supporting_recall@5": {
+            "mean": 0.34,
+            "wilson_ci_low": 0.2887,
+            "wilson_ci_high": 0.3953
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.4267,
+            "wilson_ci_low": 0.372,
+            "wilson_ci_high": 0.4832
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9933,
+            "wilson_ci_low": 0.976,
+            "wilson_ci_high": 0.9982
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 0.7,
+            "wilson_ci_low": 0.6459,
+            "wilson_ci_high": 0.7491
+          },
+          "hop2_recall@10": {
+            "mean": 0.72,
+            "wilson_ci_low": 0.6667,
+            "wilson_ci_high": 0.7678
+          },
+          "latency_ms_per_query": 0.6954
+        },
+        "Method C: Hopfield Residual (beta=30.0, iter=1)": {
+          "all_supporting_recall@5": {
+            "mean": 0.33,
+            "wilson_ci_low": 0.2792,
+            "wilson_ci_high": 0.3851
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.4267,
+            "wilson_ci_low": 0.372,
+            "wilson_ci_high": 0.4832
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9767,
+            "wilson_ci_low": 0.9526,
+            "wilson_ci_high": 0.9887
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.99,
+            "wilson_ci_low": 0.971,
+            "wilson_ci_high": 0.9966
+          },
+          "hop1_recall@10": {
+            "mean": 0.69,
+            "wilson_ci_low": 0.6355,
+            "wilson_ci_high": 0.7397
+          },
+          "hop2_recall@10": {
+            "mean": 0.6967,
+            "wilson_ci_low": 0.6424,
+            "wilson_ci_high": 0.7459
+          },
+          "latency_ms_per_query": 0.5333
+        },
+        "Method D: Designed Multi-Hop Hopfield (w=4.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.3767,
+            "wilson_ci_low": 0.3237,
+            "wilson_ci_high": 0.4327
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.5,
+            "wilson_ci_low": 0.4438,
+            "wilson_ci_high": 0.5562
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9733,
+            "wilson_ci_low": 0.9483,
+            "wilson_ci_high": 0.9864
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9933,
+            "wilson_ci_low": 0.976,
+            "wilson_ci_high": 0.9982
+          },
+          "hop1_recall@10": {
+            "mean": 0.7367,
+            "wilson_ci_low": 0.6841,
+            "wilson_ci_high": 0.7833
+          },
+          "hop2_recall@10": {
+            "mean": 0.76,
+            "wilson_ci_low": 0.7086,
+            "wilson_ci_high": 0.8048
+          },
+          "latency_ms_per_query": 0.432
+        },
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.2267,
+            "wilson_ci_low": 0.1829,
+            "wilson_ci_high": 0.2773
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.5267,
+            "wilson_ci_low": 0.4702,
+            "wilson_ci_high": 0.5825
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.8267,
+            "wilson_ci_low": 0.7798,
+            "wilson_ci_high": 0.8653
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9967,
+            "wilson_ci_low": 0.9814,
+            "wilson_ci_high": 0.9994
+          },
+          "hop1_recall@10": {
+            "mean": 0.7467,
+            "wilson_ci_low": 0.6945,
+            "wilson_ci_high": 0.7926
+          },
+          "hop2_recall@10": {
+            "mean": 0.77,
+            "wilson_ci_low": 0.7191,
+            "wilson_ci_high": 0.814
+          },
+          "latency_ms_per_query": 0.4471
+        },
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=4.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.3767,
+            "wilson_ci_low": 0.3237,
+            "wilson_ci_high": 0.4327
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.5,
+            "wilson_ci_low": 0.4438,
+            "wilson_ci_high": 0.5562
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9733,
+            "wilson_ci_low": 0.9483,
+            "wilson_ci_high": 0.9864
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9933,
+            "wilson_ci_low": 0.976,
+            "wilson_ci_high": 0.9982
+          },
+          "hop1_recall@10": {
+            "mean": 0.7367,
+            "wilson_ci_low": 0.6841,
+            "wilson_ci_high": 0.7833
+          },
+          "hop2_recall@10": {
+            "mean": 0.76,
+            "wilson_ci_low": 0.7086,
+            "wilson_ci_high": 0.8048
+          },
+          "latency_ms_per_query": 0.4351
+        },
+        "Method E: Iterative Text Baseline": {
+          "all_supporting_recall@5": {
+            "mean": 0.43,
+            "wilson_ci_low": 0.3752,
+            "wilson_ci_high": 0.4866
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.55,
+            "wilson_ci_low": 0.4934,
+            "wilson_ci_high": 0.6053
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.98,
+            "wilson_ci_low": 0.9571,
+            "wilson_ci_high": 0.9908
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 0.7667,
+            "wilson_ci_low": 0.7156,
+            "wilson_ci_high": 0.811
+          },
+          "hop2_recall@10": {
+            "mean": 0.7933,
+            "wilson_ci_low": 0.7439,
+            "wilson_ci_high": 0.8353
+          },
+          "latency_ms_per_query": 0.2901,
+          "latency_breakdown_ms": {
+            "encoder_ms_per_query": 17.2422,
+            "vector_search_ms_per_query": 0.2743,
+            "total_ms_per_query": 17.5164
+          }
+        },
+        "Method F: Rocchio PRF (alpha=0.3, k=1)": {
+          "all_supporting_recall@5": {
+            "mean": 0.3133,
+            "wilson_ci_low": 0.2635,
+            "wilson_ci_high": 0.3679
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.44,
+            "wilson_ci_low": 0.3849,
+            "wilson_ci_high": 0.4966
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.99,
+            "wilson_ci_low": 0.971,
+            "wilson_ci_high": 0.9966
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9967,
+            "wilson_ci_low": 0.9814,
+            "wilson_ci_high": 0.9994
+          },
+          "hop1_recall@10": {
+            "mean": 0.71,
+            "wilson_ci_low": 0.6563,
+            "wilson_ci_high": 0.7584
+          },
+          "hop2_recall@10": {
+            "mean": 0.7133,
+            "wilson_ci_low": 0.6597,
+            "wilson_ci_high": 0.7616
+          },
+          "latency_ms_per_query": 0.4675
+        },
+        "Method G1: BM25": {
+          "all_supporting_recall@5": {
+            "mean": 0.21,
+            "wilson_ci_low": 0.1677,
+            "wilson_ci_high": 0.2596
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.2833,
+            "wilson_ci_low": 0.2353,
+            "wilson_ci_high": 0.3368
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.87,
+            "wilson_ci_low": 0.8272,
+            "wilson_ci_high": 0.9034
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9033,
+            "wilson_ci_low": 0.8646,
+            "wilson_ci_high": 0.9318
+          },
+          "hop1_recall@10": {
+            "mean": 0.57,
+            "wilson_ci_low": 0.5134,
+            "wilson_ci_high": 0.6248
+          },
+          "hop2_recall@10": {
+            "mean": 0.5967,
+            "wilson_ci_low": 0.5403,
+            "wilson_ci_high": 0.6506
+          },
+          "latency_ms_per_query": 7.4193
+        },
+        "Method G2: HybridRRF": {
+          "all_supporting_recall@5": {
+            "mean": 0.31,
+            "wilson_ci_low": 0.2603,
+            "wilson_ci_high": 0.3645
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.4133,
+            "wilson_ci_low": 0.359,
+            "wilson_ci_high": 0.4698
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.9567,
+            "wilson_ci_low": 0.9273,
+            "wilson_ci_high": 0.9745
+          },
+          "any_supporting_recall@10": {
+            "mean": 0.9933,
+            "wilson_ci_low": 0.976,
+            "wilson_ci_high": 0.9982
+          },
+          "hop1_recall@10": {
+            "mean": 0.69,
+            "wilson_ci_low": 0.6355,
+            "wilson_ci_high": 0.7397
+          },
+          "hop2_recall@10": {
+            "mean": 0.7067,
+            "wilson_ci_low": 0.6528,
+            "wilson_ci_high": 0.7553
+          },
+          "latency_ms_per_query": 10.7837
+        },
+        "Method H: Oracle hop-1 for vector mixing (not an upper bound for E) (w=4.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.36,
+            "wilson_ci_low": 0.3078,
+            "wilson_ci_high": 0.4158
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.4467,
+            "wilson_ci_low": 0.3914,
+            "wilson_ci_high": 0.5032
+          },
+          "any_supporting_recall@5": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop2_recall@10": {
+            "mean": 0.4667,
+            "wilson_ci_low": 0.411,
+            "wilson_ci_high": 0.5232
+          },
+          "latency_ms_per_query": 0.6883
+        },
+        "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": {
+          "all_supporting_recall@5": {
+            "mean": 0.4067,
+            "wilson_ci_low": 0.3526,
+            "wilson_ci_high": 0.4631
+          },
+          "all_supporting_recall@10": {
+            "mean": 0.6867,
+            "wilson_ci_low": 0.6321,
+            "wilson_ci_high": 0.7365
+          },
+          "any_supporting_recall@5": {
+            "mean": 0.8733,
+            "wilson_ci_low": 0.8309,
+            "wilson_ci_high": 0.9063
+          },
+          "any_supporting_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop1_recall@10": {
+            "mean": 1.0,
+            "wilson_ci_low": 0.9874,
+            "wilson_ci_high": 1.0
+          },
+          "hop2_recall@10": {
+            "mean": 0.7733,
+            "wilson_ci_low": 0.7227,
+            "wilson_ci_high": 0.8171
+          },
+          "latency_ms_per_query": 0.9469
+        }
+      },
+      "method_h_reconciliation": {
+        "definition": "Method H retrieves using z = normalize(q + w * e(h1)). It prepends gold h1 as rank 1 ([h1] + step2_order[:top_k-1]), giving h1 recall of 100% and allocating 9 slots for step2.",
+        "test_set_300_metrics": {
+          "hop1_recall@10": 1.0,
+          "hop2_recall@10": 0.4667,
+          "all_supporting_recall@10": 0.4467
+        },
+        "step1_correct_subset_comparison": {
+          "n_queries_where_step1_correct": 134,
+          "method_h_hop2_in_top9": 0.4701,
+          "method_d_step2_top9": 0.4701,
+          "exact_identity_assertion": true
+        }
+      },
+      "comparison_polarization_analysis": {
+        "comparison_queries_count": 129,
+        "small_sample_flag": false,
+        "inter_passage_cos_pA_pB": 0.1885,
+        "initial_cos_q_pA": 0.5544,
+        "initial_cos_q_pB": 0.3899,
+        "mixed_cos_z_pA": 0.9838,
+        "mixed_cos_z_pB": 0.2465,
+        "polarization_gap": 0.7373
+      },
+      "strongest_non_oracle_baseline": "Method E: Iterative Text Baseline",
+      "paired_differences": {
+        "D_vs_E": {
+          "comparison": "Method D (Designed Multi-Hop Hopfield) vs Method E (Iterative Text Baseline)",
+          "mean_diff": -0.05,
+          "ci_low": -0.0833,
+          "ci_high": -0.02,
+          "b_resamples": 20000,
+          "excludes_zero": true,
+          "d_wins": false
+        },
+        "D_vs_A": {
+          "comparison": "Method D (Designed Multi-Hop Hopfield) vs Method A (FlatCosine Single-Shot)",
+          "mean_diff": 0.0733,
+          "ci_low": 0.0267,
+          "ci_high": 0.12,
+          "b_resamples": 20000,
+          "excludes_zero": true
+        },
+        "D_vs_strongest_non_oracle": {
+          "baseline": "Method E: Iterative Text Baseline",
+          "mean_diff": -0.05,
+          "ci_low": -0.0833,
+          "ci_high": -0.02,
+          "b_resamples": 20000,
+          "excludes_zero": true
+        },
+        "D_prime_vs_E": {
+          "comparison": "Method D' (Designed Multi-Hop Hopfield RRF k=60) vs Method E (Iterative Text Baseline)",
+          "mean_diff": -0.0233,
+          "ci_low": -0.0533,
+          "ci_high": 0.0067,
+          "b_resamples": 20000,
+          "excludes_zero": false,
+          "d_prime_wins": false
+        },
+        "D_prime_vs_A": {
+          "comparison": "Method D' (Designed Multi-Hop Hopfield RRF k=60) vs Method A (FlatCosine Single-Shot)",
+          "mean_diff": 0.1,
+          "ci_low": 0.0567,
+          "ci_high": 0.1433,
+          "b_resamples": 20000,
+          "excludes_zero": true
+        },
+        "D_prime_vs_strongest_non_oracle": {
+          "baseline": "Method E: Iterative Text Baseline",
+          "mean_diff": -0.0233,
+          "ci_low": -0.0533,
+          "ci_high": 0.0067,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        }
+      },
+      "error_propagation": {
+        "Method_D": {
+          "all": {
+            "step1_hop1_correct": {
+              "n": 134,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.4776,
+              "wilson_ci": [
+                0.3948,
+                0.5616
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 166,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.1145,
+              "wilson_ci": [
+                0.0745,
+                0.1718
+              ]
+            }
+          },
+          "bridge": {
+            "step1_hop1_correct": {
+              "n": 79,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.7089,
+              "wilson_ci": [
+                0.6009,
+                0.7975
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 92,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.0978,
+              "wilson_ci": [
+                0.0523,
+                0.1756
+              ]
+            }
+          },
+          "comparison": {
+            "step1_hop1_correct": {
+              "n": 55,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.1455,
+              "wilson_ci": [
+                0.0756,
+                0.2616
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 74,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.1351,
+              "wilson_ci": [
+                0.0751,
+                0.2312
+              ]
+            }
+          }
+        },
+        "Method_E": {
+          "all": {
+            "step1_hop1_correct": {
+              "n": 134,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.597,
+              "wilson_ci": [
+                0.5124,
+                0.6762
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 166,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.1566,
+              "wilson_ci": [
+                0.1092,
+                0.2196
+              ]
+            }
+          },
+          "bridge": {
+            "step1_hop1_correct": {
+              "n": 79,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.6962,
+              "wilson_ci": [
+                0.5877,
+                0.7866
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 92,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.1087,
+              "wilson_ci": [
+                0.0601,
+                0.1886
+              ]
+            }
+          },
+          "comparison": {
+            "step1_hop1_correct": {
+              "n": 55,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.4545,
+              "wilson_ci": [
+                0.3303,
+                0.5848
+              ]
+            },
+            "step1_hop1_incorrect": {
+              "n": 74,
+              "small_sample": false,
+              "p_hop2_in_step2_top10": 0.2162,
+              "wilson_ci": [
+                0.1377,
+                0.3227
+              ]
+            }
+          }
+        }
+      },
+      "mechanism_test_bridge_naming": {
+        "bridge_only_queries_evaluated": 171,
+        "bridge_named_in_hop1_text": {
+          "subset_name": "Bridge Questions: Bridge Entity Named in Hop-1 Text",
+          "n_queries": 82,
+          "small_sample": false,
+          "Method_D_all_supporting@10": {
+            "mean": 0.5854,
+            "wilson_ci": [
+              0.4773,
+              0.6858
+            ]
+          },
+          "Method_D_prime_all_supporting@10": {
+            "mean": 0.6098,
+            "wilson_ci": [
+              0.5015,
+              0.7082
+            ]
+          },
+          "Method_E_all_supporting@10": {
+            "mean": 0.6341,
+            "wilson_ci": [
+              0.5261,
+              0.7302
+            ]
+          },
+          "paired_difference_D_minus_E": {
+            "mean_diff": -0.0488,
+            "ci_low": -0.1098,
+            "ci_high": 0.0,
+            "excludes_zero": false
+          },
+          "paired_difference_D_prime_minus_E": {
+            "mean_diff": -0.0244,
+            "ci_low": -0.0854,
+            "ci_high": 0.0366,
+            "excludes_zero": false
+          }
+        },
+        "bridge_not_named_in_hop1_text": {
+          "subset_name": "Bridge Questions: Bridge Entity Not Named in Hop-1 Text",
+          "n_queries": 89,
+          "small_sample": false,
+          "Method_D_all_supporting@10": {
+            "mean": 0.5506,
+            "wilson_ci": [
+              0.4473,
+              0.6497
+            ]
+          },
+          "Method_D_prime_all_supporting@10": {
+            "mean": 0.5618,
+            "wilson_ci": [
+              0.4583,
+              0.6602
+            ]
+          },
+          "Method_E_all_supporting@10": {
+            "mean": 0.618,
+            "wilson_ci": [
+              0.5141,
+              0.7121
+            ]
+          },
+          "paired_difference_D_minus_E": {
+            "mean_diff": -0.0674,
+            "ci_low": -0.1348,
+            "ci_high": 0.0,
+            "excludes_zero": false
+          },
+          "paired_difference_D_prime_minus_E": {
+            "mean_diff": -0.0562,
+            "ci_low": -0.1124,
+            "ci_high": 0.0,
+            "excludes_zero": false
+          }
+        },
+        "matched_sample_examples": [
+          {
+            "query_index": 4,
+            "question": "Who is Asma Al-Assad's father-in-law?",
+            "gold_hop1_title": "Asma al-Assad",
+            "gold_hop2_title": "Bashar al-Assad",
+            "tested_candidates": [
+              "Bashar al-Assad"
+            ],
+            "hop1_snippet": "Asma al-Assad\nAsma al-Assad (: ; born 11 August 1975) is the First Lady of Syria. Born and raised in London to Syrian parents, she is married to the 1",
+            "matched_candidate": "bashar al-assad"
+          },
+          {
+            "query_index": 7,
+            "question": "Where was the place of death of the director of film Small Town Boy?",
+            "gold_hop1_title": "Small Town Boy",
+            "gold_hop2_title": "Glenn Tryon",
+            "tested_candidates": [
+              "Glenn Tryon"
+            ],
+            "hop1_snippet": "Small Town Boy\nSmall Town Boy is a 1937 American film directed by Glenn Tryon.",
+            "matched_candidate": "glenn tryon"
+          },
+          {
+            "query_index": 11,
+            "question": "Who is the sibling-in-law of Tharrawaddy Min?",
+            "gold_hop1_title": "Tharrawaddy Min",
+            "gold_hop2_title": "Bagyidaw",
+            "tested_candidates": [
+              "Bagyidaw"
+            ],
+            "hop1_snippet": "Tharrawaddy Min\nTharrawaddy Min (14 March 1787 \u2013 17 November 1846) was the 8th king of the Konbaung Dynasty of Burma. He repudiated the Treaty of Yand",
+            "matched_candidate": "bagyidaw"
+          },
+          {
+            "query_index": 14,
+            "question": "Where was the place of death of the director of film Along Came Love?",
+            "gold_hop1_title": "Along Came Love",
+            "gold_hop2_title": "Bert Lytell",
+            "tested_candidates": [
+              "Bert Lytell"
+            ],
+            "hop1_snippet": "Along Came Love\nAlong Came Love is a 1936 American comedy film directed by Bert Lytell and written by Arthur Caesar. The film stars Irene Hervey, Char",
+            "matched_candidate": "bert lytell"
+          },
+          {
+            "query_index": 15,
+            "question": "What is the place of birth of Pons, Count Of Toulouse's wife?",
+            "gold_hop1_title": "Pons, Count of Toulouse",
+            "gold_hop2_title": "Almodis de la Marche",
+            "tested_candidates": [
+              "Almodis de la Marche"
+            ],
+            "hop1_snippet": "Pons, Count of Toulouse\nPons (II) William (991 \u2013 1060) was the Count of Toulouse from 1037. He was the eldest son and successor of William III Taillef",
+            "matched_candidate": "almodis de la marche"
+          },
+          {
+            "query_index": 18,
+            "question": "What nationality is the director of film Estudantes?",
+            "gold_hop1_title": "Estudantes",
+            "gold_hop2_title": "Wallace Downey",
+            "tested_candidates": [
+              "Wallace Downey"
+            ],
+            "hop1_snippet": "Estudantes\nEstudantes was a Brazilian musical comedy film directed by Wallace Downey and starring Carmen Miranda, Barbosa J\u00fanior, Mesquitinha and M\u00e1ri",
+            "matched_candidate": "wallace downey"
+          },
+          {
+            "query_index": 27,
+            "question": "What is the place of birth of Ray Hutchison's wife?",
+            "gold_hop1_title": "Ray Hutchison",
+            "gold_hop2_title": "Kay Bailey Hutchison",
+            "tested_candidates": [
+              "Kay Bailey Hutchison"
+            ],
+            "hop1_snippet": "Ray Hutchison\nElton Ray Hutchison (September 16, 1932 \u2013 March 30, 2014), was an attorney in Dallas, Texas, who served as a Republican in the Texas Hou",
+            "matched_candidate": "kay bailey hutchison"
+          },
+          {
+            "query_index": 29,
+            "question": "Which country Agatha (Wife Of Samuel Of Bulgaria)'s husband is from?",
+            "gold_hop1_title": "Agatha (wife of Samuel of Bulgaria)",
+            "gold_hop2_title": "Samuel of Bulgaria",
+            "tested_candidates": [
+              "Samuel of Bulgaria"
+            ],
+            "hop1_snippet": "Agatha (wife of Samuel of Bulgaria)\nAgatha  was the wife of Emperor Samuel of Bulgaria.",
+            "matched_candidate": "samuel of bulgaria"
+          },
+          {
+            "query_index": 31,
+            "question": "What is the place of birth of George Linnaeus Banks's wife?",
+            "gold_hop1_title": "George Linnaeus Banks",
+            "gold_hop2_title": "Isabella Banks",
+            "tested_candidates": [
+              "Isabella Banks"
+            ],
+            "hop1_snippet": "George Linnaeus Banks\nGeorge Linnaeus Banks (2 March 1821 \u2013 3 May 1881), husband of author Isabella Banks, was a British journalist, editor, poet, pla",
+            "matched_candidate": "isabella banks"
+          },
+          {
+            "query_index": 36,
+            "question": "What is the place of birth of Philip Ii Of Piedmont's father?",
+            "gold_hop1_title": "Philip II of Piedmont",
+            "gold_hop2_title": "James of Piedmont",
+            "tested_candidates": [
+              "James of Piedmont"
+            ],
+            "hop1_snippet": "Philip II of Piedmont\nPhilip II (1340 \u2013 20 January 1368) was the Count of Piedmont and claimant to the Principality of Achaea briefly from 1367 to his",
+            "matched_candidate": "james of piedmont"
+          }
+        ],
+        "unmatched_sample_examples": [
+          {
+            "query_index": 0,
+            "question": "Which film has the director who is older, The Bitter Tears Of Petra Von Kant or The Beloved Of His Highness?",
+            "gold_hop1_title": "Jacob Fleck",
+            "gold_hop2_title": "Rainer Werner Fassbinder",
+            "tested_candidates": [
+              "Rainer Werner Fassbinder"
+            ],
+            "hop1_snippet": "Jacob Fleck\nJacob Fleck( 8 November 1881 in Vienna as Jacob Julius Fleck \u2013 19 September 1953, also in Vienna) was an Austrian film director, screenwri"
+          },
+          {
+            "query_index": 1,
+            "question": "Who lived longer, Adolphe Berty or Hamlet Gonashvili?",
+            "gold_hop1_title": "Hamlet Gonashvili",
+            "gold_hop2_title": "Adolphe Berty",
+            "tested_candidates": [
+              "Adolphe Berty"
+            ],
+            "hop1_snippet": "Hamlet Gonashvili\nHamlet Gonashvili( 20 June 1928- 25 July 1985), sometimes referred to as\" the voice of Georgia\", was a Soviet- born Georgian singer("
+          },
+          {
+            "query_index": 2,
+            "question": "Where was the director of film Tuos born?",
+            "gold_hop1_title": "Derick Cabrido",
+            "gold_hop2_title": "Tuos",
+            "tested_candidates": [
+              "Tuos"
+            ],
+            "hop1_snippet": "Derick Cabrido\nRoderick \"Derick\" Cabrido is an award-winning Filipino documentary producer and film maker. He was awarded with the Bronze World Medal "
+          },
+          {
+            "query_index": 3,
+            "question": "What is the date of birth of Francesco Iii Gonzaga, Duke Of Mantua's mother?",
+            "gold_hop1_title": "Francesco III Gonzaga, Duke of Mantua",
+            "gold_hop2_title": "Margaret Paleologa",
+            "tested_candidates": [
+              "Margaret Paleologa"
+            ],
+            "hop1_snippet": "Francesco III Gonzaga, Duke of Mantua\nFrancesco III Gonzaga (10 March 1533 \u2013 22 February 1550) was Duke of Mantua and Marquess of Montferrat from 1540"
+          },
+          {
+            "query_index": 5,
+            "question": "Which country Jochi's mother is from?",
+            "gold_hop1_title": "B\u00f6rte",
+            "gold_hop2_title": "Jochi",
+            "tested_candidates": [
+              "Jochi"
+            ],
+            "hop1_snippet": "B\u00f6rte\nB\u00f6rte (simply Borte, also B\u00f6rte \u00dcjin; Cyrillic: \u0411\u04e9\u0440\u0442\u044d \u04af\u0436\u0438\u043d; c. 1161\u20131230) was the first wife of Tem\u00fcjin, who became Genghis Khan, the founder of"
+          },
+          {
+            "query_index": 6,
+            "question": "Where was the place of death of the director of film Write And Fight?",
+            "gold_hop1_title": "Wojciech Has",
+            "gold_hop2_title": "Write and Fight",
+            "tested_candidates": [
+              "Write and Fight"
+            ],
+            "hop1_snippet": "Wojciech Has\nWojciech Jerzy Has (1 April 1925, Krak\u00f3w \u2013 3 October 2000, \u0141\u00f3d\u017a) was a Polish film director, screenwriter and film producer."
+          },
+          {
+            "query_index": 8,
+            "question": "Who is the mother-in-law of Catherine I, Latin Empress?",
+            "gold_hop1_title": "Charles, Count of Valois",
+            "gold_hop2_title": "Catherine I, Latin Empress",
+            "tested_candidates": [
+              "Catherine I, Latin Empress"
+            ],
+            "hop1_snippet": "Charles, Count of Valois\nCharles of Valois (12 March 1270 \u2013 16 December 1325), the third son of Philip III of France and Isabella of Aragon, was a mem"
+          },
+          {
+            "query_index": 9,
+            "question": "Who was born first, Lady Tatiana Mountbatten or Peter \u0160tih?",
+            "gold_hop1_title": "Lady Tatiana Mountbatten",
+            "gold_hop2_title": "Peter \u0160tih",
+            "tested_candidates": [
+              "Peter \u0160tih"
+            ],
+            "hop1_snippet": "Lady Tatiana Mountbatten\nLady Tatiana Helen Georgia Mountbatten( born 16 April 1990) is an English socialite and equestrian."
+          },
+          {
+            "query_index": 10,
+            "question": "Where did the performer of song I Can Sing A Rainbow die?",
+            "gold_hop1_title": "Andy Williams",
+            "gold_hop2_title": "I Can Sing a Rainbow",
+            "tested_candidates": [
+              "I Can Sing a Rainbow"
+            ],
+            "hop1_snippet": "Andy Williams\nHoward Andrew Williams (December 3, 1927 \u2013 September 25, 2012) was an American singer. He recorded 43 albums in his career, of which 15 "
+          },
+          {
+            "query_index": 12,
+            "question": "Who is the father of the director of film Manasuku Nachindi?",
+            "gold_hop1_title": "Manjula Ghattamaneni",
+            "gold_hop2_title": "Manasuku Nachindi",
+            "tested_candidates": [
+              "Manasuku Nachindi"
+            ],
+            "hop1_snippet": "Manjula Ghattamaneni\nManjula Swaroop (n\u00e9e Ghattamaneni; born 1970), better known as Manjula, is an Indian film producer and actress known for her work"
+          }
+        ]
+      },
+      "d_beats_e_examples": [
+        {
+          "query_index": 20,
+          "question": "Who is Joanna, Duchess Of Durazzo's paternal grandmother?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Charles, Duke of Durazzo",
+          "gold_hop2_title": "Joanna, Duchess of Durazzo",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Joanna, Duchess of Durazzo",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 9,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 9 and Hop 2 at rank 1 (both in top 10). Method E missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 38,
+          "question": "Do both films My Father'S Happy Years and Hungarian Rhapsody (1979 Film) have the directors from the same country?",
+          "question_type": "comparison",
+          "gold_hop1_title": "Hungarian Rhapsody (1979 film)",
+          "gold_hop2_title": "My Father's Happy Years",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Hungarian Rhapsody (1979 film)",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 2
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 2
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 1 and Hop 2 at rank 2 (both in top 10). Method E missed Hop 2 (rank 2). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 69,
+          "question": "What is the place of birth of Joely Collins's father?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Phil Collins",
+          "gold_hop2_title": "Joely Collins",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Joely Collins",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 7,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 7 and Hop 2 at rank 1 (both in top 10). Method E missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 166,
+          "question": "Where was the place of burial of the director of film S\u00e9rie Noire (Film)?",
+          "question_type": "bridge",
+          "gold_hop1_title": "S\u00e9rie noire (film)",
+          "gold_hop2_title": "Alain Corneau",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "S\u00e9rie noire (film)",
+          "method_D": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 7
+          },
+          "method_E": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "verified_empirical_facts": "Method D placed Hop 1 at rank 1 and Hop 2 at rank 7 (both in top 10). Method E missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        }
+      ],
+      "e_beats_d_examples": [
+        {
+          "query_index": 6,
+          "question": "Where was the place of death of the director of film Write And Fight?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Wojciech Has",
+          "gold_hop2_title": "Write and Fight",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Write and Fight",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 3,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 3 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 15,
+          "question": "What is the place of birth of Pons, Count Of Toulouse's wife?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Pons, Count of Toulouse",
+          "gold_hop2_title": "Almodis de la Marche",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "Alphonse, Count of Poitiers",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 9
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 9 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        },
+        {
+          "query_index": 19,
+          "question": "Where was the director of film The Visitors (1972 Film) born?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Elia Kazan",
+          "gold_hop2_title": "The Visitors (1972 film)",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "The Visitors (1972 film)",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 9,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 9 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 32,
+          "question": "Who lived longer, Lydia Knott or Maria Dul\u0119bianka?",
+          "question_type": "comparison",
+          "gold_hop1_title": "Lydia Knott",
+          "gold_hop2_title": "Maria Dul\u0119bianka",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Lydia Knott",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 10
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 10 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 34,
+          "question": "Are both La Noche De Walpurgis and Foul Play (1977 Film) from the same country?",
+          "question_type": "comparison",
+          "gold_hop1_title": "Foul Play (1977 film)",
+          "gold_hop2_title": "La Noche de Walpurgis",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Foul Play (1977 film)",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 2,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 10
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 10 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 41,
+          "question": "Which country William Of Savoy's mother is from?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Margaret of Geneva",
+          "gold_hop2_title": "William of Savoy",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "William of Savoy",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 7,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 7 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 125,
+          "question": "Did Cooper K. Watson and Jimmy Van Ostrand have the same nationality?",
+          "question_type": "comparison",
+          "gold_hop1_title": "Cooper K. Watson",
+          "gold_hop2_title": "Jimmy Van Ostrand",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Jimmy Van Ostrand",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 2
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 5,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 5 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 2). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 127,
+          "question": "Who is the father of the performer of song Soch Na Sake?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Soch Na Sake",
+          "gold_hop2_title": "Amaal Mallik",
+          "bridge_named_in_hop1_text": true,
+          "step1_top1_retrieved_title": "Soch Na Sake",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 1,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 1,
+            "hop2_rank": 9
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 1 and Hop 2 at rank 9 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: True."
+        },
+        {
+          "query_index": 137,
+          "question": "Which country the director of film The Invisible Eye is from?",
+          "question_type": "bridge",
+          "gold_hop1_title": "Diego Lerman",
+          "gold_hop2_title": "The Invisible Eye",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "The Invisible Eye",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 999,
+            "hop2_rank": 1
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 5,
+            "hop2_rank": 1
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 5 and Hop 2 at rank 1 (both in top 10). Method D missed Hop 2 (rank 1). Bridge named in hop 1 text: False."
+        },
+        {
+          "query_index": 144,
+          "question": "Who died first, Paul Gleason or Huneric?",
+          "question_type": "comparison",
+          "gold_hop1_title": "Paul Gleason",
+          "gold_hop2_title": "Huneric",
+          "bridge_named_in_hop1_text": false,
+          "step1_top1_retrieved_title": "Joe Gleason",
+          "method_D": {
+            "all_in_10": false,
+            "hop1_rank": 9,
+            "hop2_rank": 999
+          },
+          "method_E": {
+            "all_in_10": true,
+            "hop1_rank": 9,
+            "hop2_rank": 10
+          },
+          "verified_empirical_facts": "Method E placed Hop 1 at rank 9 and Hop 2 at rank 10 (both in top 10). Method D missed Hop 2 (rank 999). Bridge named in hop 1 text: False."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "benchmark": "100k Real Passage Scaling Benchmark",
+  "num_corpus": 100000,
+  "num_queries": 1000,
+  "dimension": 384,
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "backends": {
+    "FlatCosine-GPU": {
+      "build_time_s": 0.14423970000007102,
+      "p50_latency_ms": 1.3069500000710832,
+      "p95_latency_ms": 1.459495000381139,
+      "overlap@10_exact_cosine": 1.0,
+      "gold_recall@10": 0.806,
+      "peak_vram_mb": 301.52099609375
+    },
+    "FaissHNSW-CPU": {
+      "build_time_s": 11.157120200000463,
+      "p50_latency_ms": 0.2853999999388179,
+      "p95_latency_ms": 0.6042999999863238,
+      "overlap@10_exact_cosine": 0.9765,
+      "gold_recall@10": 0.789,
+      "peak_vram_mb": 301.09375
+    },
+    "FaissIVF-CPU": {
+      "build_time_s": 1.212433599999713,
+      "p50_latency_ms": 0.6164500005070295,
+      "p95_latency_ms": 1.009399999929883,
+      "overlap@10_exact_cosine": 0.9422,
+      "gold_recall@10": 0.741,
+      "peak_vram_mb": 154.609375
+    },
+    "Hopfield-GPU (n_iter=1, residual)": {
+      "build_time_s": 0.22965260000000853,
+      "p50_latency_ms": 2.929699999640434,
+      "p95_latency_ms": 3.911995000180466,
+      "overlap@10_exact_cosine": 1.0,
+      "gold_recall@10": 0.806,
+      "peak_vram_mb": 303.00830078125
+    },
+    "Hopfield-GPU (n_iter=3, residual)": {
+      "build_time_s": 0.17180629999984376,
+      "p50_latency_ms": 6.845699999757926,
+      "p95_latency_ms": 8.256384999776856,
+      "overlap@10_exact_cosine": 0.7123999999999999,
+      "gold_recall@10": 0.725,
+      "peak_vram_mb": 303.009765625
+    },
+    "Hopfield-GPU (n_iter=3, anchored_l0.3)": {
+      "build_time_s": 0.14167080000061105,
+      "p50_latency_ms": 6.875950000448938,
+      "p95_latency_ms": 7.800425000459653,
+      "overlap@10_exact_cosine": 0.9322000000000001,
+      "gold_recall@10": 0.791,
+      "peak_vram_mb": 303.009765625
+    }
+  }
+}

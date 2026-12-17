@@ -1,0 +1,32 @@
+{
+  "dataset": "squad_validation",
+  "num_questions": 50,
+  "num_unique_contexts": 2,
+  "top_k": 3,
+  "repeats": 2,
+  "noise_levels": [
+    0.0,
+    0.1,
+    0.3,
+    0.5
+  ],
+  "base_seed": 42,
+  "metrics_by_noise_level": {
+    "0.0": {
+      "dense_recall": 1.0,
+      "hopfield_recall": 1.0
+    },
+    "0.1": {
+      "dense_recall": 1.0,
+      "hopfield_recall": 1.0
+    },
+    "0.3": {
+      "dense_recall": 1.0,
+      "hopfield_recall": 1.0
+    },
+    "0.5": {
+      "dense_recall": 1.0,
+      "hopfield_recall": 0.99
+    }
+  }
+}

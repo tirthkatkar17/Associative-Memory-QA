@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "num_patterns": 5000,
+    "num_queries": 1000,
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "dimension": 384,
+    "betas": [
+      1.0,
+      8.0,
+      30.0,
+      100.0,
+      300.0,
+      1000.0
+    ],
+    "device": "cuda"
+  },
+  "beta_metrics": {
+    "1.0": {
+      "beta": 1.0,
+      "top1_mass_mean": 0.00036216495209373534,
+      "top1_mass_std": 3.373302024556324e-05,
+      "top1_mass_p50": 0.00036610651295632124,
+      "entropy_mean": 8.512917518615723,
+      "entropy_std": 0.0007885845261625946,
+      "normalized_entropy_mean": 0.9994979500770569,
+      "effective_patterns_mean": 4978.6650390625,
+      "effective_patterns_p50": 4979.14697265625,
+      "regime": "Diffuse / Soft Temperature"
+    },
+    "8.0": {
+      "beta": 8.0,
+      "top1_mass_mean": 0.019578849896788597,
+      "top1_mass_std": 0.01239540334790945,
+      "top1_mass_p50": 0.017688779160380363,
+      "entropy_mean": 7.910550117492676,
+      "entropy_std": 0.21175777912139893,
+      "normalized_entropy_mean": 0.9287744164466858,
+      "effective_patterns_mean": 2786.43701171875,
+      "effective_patterns_p50": 2723.891357421875,
+      "regime": "Diffuse / Soft Temperature"
+    },
+    "30.0": {
+      "beta": 30.0,
+      "top1_mass_mean": 0.6001651883125305,
+      "top1_mass_std": 0.26267796754837036,
+      "top1_mass_p50": 0.5784152150154114,
+      "entropy_mean": 1.5000747442245483,
+      "entropy_std": 1.0648499727249146,
+      "normalized_entropy_mean": 0.17612314224243164,
+      "effective_patterns_mean": 10.00128173828125,
+      "effective_patterns_p50": 4.136667251586914,
+      "regime": "Sharp Attractor Basin"
+    },
+    "100.0": {
+      "beta": 100.0,
+      "top1_mass_mean": 0.8833702206611633,
+      "top1_mass_std": 0.17249052226543427,
+      "top1_mass_p50": 0.9829734563827515,
+      "entropy_mean": 0.3104560077190399,
+      "entropy_std": 0.40364697575569153,
+      "normalized_entropy_mean": 0.03645050898194313,
+      "effective_patterns_mean": 1.5046225786209106,
+      "effective_patterns_p50": 1.097543716430664,
+      "regime": "Sharp Attractor Basin"
+    },
+    "300.0": {
+      "beta": 300.0,
+      "top1_mass_mean": 0.9600273370742798,
+      "top1_mass_std": 0.10415127128362656,
+      "top1_mass_p50": 0.9999972581863403,
+      "entropy_mean": 0.09692855924367905,
+      "entropy_std": 0.2172176092863083,
+      "normalized_entropy_mean": 0.011380340903997421,
+      "effective_patterns_mean": 1.1334002017974854,
+      "effective_patterns_p50": 1.000036597251892,
+      "regime": "Extremely Sharp / Delta Function"
+    },
+    "1000.0": {
+      "beta": 1000.0,
+      "top1_mass_mean": 0.9880823493003845,
+      "top1_mass_std": 0.05521382391452789,
+      "top1_mass_p50": 1.0,
+      "entropy_mean": 0.029417138546705246,
+      "entropy_std": 0.11527921259403229,
+      "normalized_entropy_mean": 0.00345385423861444,
+      "effective_patterns_mean": 1.0381027460098267,
+      "effective_patterns_p50": 1.0,
+      "regime": "Extremely Sharp / Delta Function"
+    }
+  }
+}
