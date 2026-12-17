@@ -1,0 +1,216 @@
+{
+  "benchmark_dataset": "SQuAD (10k real passages, 1,000 real labeled validation queries)",
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimension": 384,
+  "num_corpus": 10000,
+  "num_queries": 1000,
+  "seed": 42,
+  "empirical_results_10k": {
+    "FlatCosine-CPU": {
+      "device": "cpu",
+      "beta": null,
+      "residual_rule": null,
+      "use_projection": false,
+      "parameters": {
+        "beta": null,
+        "n_iter": null,
+        "update_rule": null,
+        "use_projection": false
+      },
+      "build_time_s": 0.01217850000011822,
+      "p50_latency_ms": 1.6811499999676016,
+      "p95_latency_ms": 3.014060000032259,
+      "peak_vram_mb": 0.0,
+      "overlap@10_exact_cosine": 1.0,
+      "gold_recall@10": 0.917
+    },
+    "FlatCosine-GPU": {
+      "device": "cuda",
+      "beta": null,
+      "residual_rule": null,
+      "use_projection": false,
+      "parameters": {
+        "beta": null,
+        "n_iter": null,
+        "update_rule": null,
+        "use_projection": false
+      },
+      "build_time_s": 0.09109619999981078,
+      "p50_latency_ms": 0.5595000000084838,
+      "p95_latency_ms": 2.85811500014006,
+      "peak_vram_mb": 52.111328125,
+      "overlap@10_exact_cosine": 1.0,
+      "gold_recall@10": 0.917
+    },
+    "FaissHNSW-CPU": {
+      "device": "cpu",
+      "beta": null,
+      "residual_rule": null,
+      "use_projection": false,
+      "parameters": {
+        "beta": null,
+        "n_iter": null,
+        "update_rule": null,
+        "m": 32,
+        "ef_search": 64,
+        "use_projection": false
+      },
+      "build_time_s": 0.348949299999731,
+      "p50_latency_ms": 0.16110000024127658,
+      "p95_latency_ms": 0.3269749995979508,
+      "peak_vram_mb": 0.0,
+      "overlap@10_exact_cosine": 0.9952,
+      "gold_recall@10": 0.911
+    },
+    "FaissIVF-CPU": {
+      "device": "cpu",
+      "beta": null,
+      "residual_rule": null,
+      "use_projection": false,
+      "parameters": {
+        "beta": null,
+        "n_iter": null,
+        "update_rule": null,
+        "nlist": 100,
+        "nprobe": 10,
+        "use_projection": false
+      },
+      "build_time_s": 0.13630970000031084,
+      "p50_latency_ms": 0.14435000002777088,
+      "p95_latency_ms": 0.25577000023986324,
+      "peak_vram_mb": 0.0,
+      "overlap@10_exact_cosine": 0.9518000000000001,
+      "gold_recall@10": 0.861
+    },
+    "Hopfield-CPU (n_iter=1)": {
+      "device": "cpu",
+      "beta": 8.0,
+      "residual_rule": "residual",
+      "use_projection": false,
+      "parameters": {
+        "beta": 8.0,
+        "n_iter": 1,
+        "update_rule": "residual",
+        "residual_weight": 1.0,
+        "use_projection": false
+      },
+      "build_time_s": 0.013381400000071153,
+      "p50_latency_ms": 3.7245500000153697,
+      "p95_latency_ms": 5.845719999842912,
+      "peak_vram_mb": 0.0,
+      "overlap@10_exact_cosine": 1.0,
+      "gold_recall@10": 0.917
+    },
+    "Hopfield-CPU (n_iter=3)": {
+      "device": "cpu",
+      "beta": 8.0,
+      "residual_rule": "legacy_momentum",
+      "use_projection": false,
+      "parameters": {
+        "beta": 8.0,
+        "n_iter": 3,
+        "update_rule": "legacy_momentum",
+        "momentum_alpha": 0.7,
+        "use_projection": false
+      },
+      "build_time_s": 0.01392519999990327,
+      "p50_latency_ms": 9.931800000003932,
+      "p95_latency_ms": 12.615114999994145,
+      "peak_vram_mb": 0.0,
+      "overlap@10_exact_cosine": 0.7583000000000001,
+      "gold_recall@10": 0.825
+    },
+    "Hopfield-GPU (n_iter=1)": {
+      "device": "cuda",
+      "beta": 8.0,
+      "residual_rule": "residual",
+      "use_projection": false,
+      "parameters": {
+        "beta": 8.0,
+        "n_iter": 1,
+        "update_rule": "residual",
+        "residual_weight": 1.0,
+        "use_projection": false
+      },
+      "build_time_s": 0.018859999999676802,
+      "p50_latency_ms": 5.514000000175656,
+      "p95_latency_ms": 6.525324999938675,
+      "peak_vram_mb": 52.26708984375,
+      "overlap@10_exact_cosine": 1.0,
+      "gold_recall@10": 0.917
+    },
+    "Hopfield-GPU (n_iter=3)": {
+      "device": "cuda",
+      "beta": 8.0,
+      "residual_rule": "legacy_momentum",
+      "use_projection": false,
+      "parameters": {
+        "beta": 8.0,
+        "n_iter": 3,
+        "update_rule": "legacy_momentum",
+        "momentum_alpha": 0.7,
+        "use_projection": false
+      },
+      "build_time_s": 0.017176399999698333,
+      "p50_latency_ms": 8.613149999973757,
+      "p95_latency_ms": 10.298470000020643,
+      "peak_vram_mb": 52.2685546875,
+      "overlap@10_exact_cosine": 0.7583000000000001,
+      "gold_recall@10": 0.825
+    }
+  },
+  "extrapolation_1m": {
+    "_note": "EXPLICIT PROJECTION: Mathematical extrapolation and hardware bandwidth estimates for N = 1,000,000 chunks (not an empirical execution).",
+    "n_chunks": 1000000,
+    "dimension": 384,
+    "raw_vectors_mb": 1464.84375,
+    "FlatCosine-GPU": {
+      "beta": null,
+      "residual_rule": null,
+      "use_projection": false,
+      "estimated_build_time_s": 0.5,
+      "estimated_vram_mb": 1564.84375,
+      "fits_in_gpu_vram": true,
+      "estimated_p50_latency_ms": 55.95000000084838
+    },
+    "FaissHNSW-CPU": {
+      "beta": null,
+      "residual_rule": null,
+      "use_projection": false,
+      "estimated_build_time_s": 288.0,
+      "estimated_build_time_min": 4.8,
+      "estimated_ram_mb": 1828.984375,
+      "estimated_p50_latency_ms": 0.24165000036191486
+    },
+    "FaissIVF-CPU": {
+      "beta": null,
+      "residual_rule": null,
+      "use_projection": false,
+      "estimated_build_time_s": 15.0,
+      "estimated_ram_mb": 1691.3281250000002,
+      "estimated_p50_latency_ms": 0.2598300000499876
+    },
+    "Hopfield-GPU (n_iter=1)": {
+      "beta": 8.0,
+      "residual_rule": "residual",
+      "use_projection": false,
+      "matmuls_per_iteration": 1,
+      "estimated_build_time_s": 0.5,
+      "estimated_vram_mb": 1564.84375,
+      "fits_in_gpu_vram": true,
+      "estimated_p50_latency_ms": 14.2,
+      "bandwidth_analysis": "Single projection matmul S = X z streams 1.465 GB from VRAM at 128 GB/s -> ~11.45 ms + top-k overhead = ~14.2 ms."
+    },
+    "Hopfield-GPU (n_iter=3)": {
+      "beta": 8.0,
+      "residual_rule": "legacy_momentum",
+      "use_projection": false,
+      "matmuls_per_iteration": 2,
+      "estimated_build_time_s": 1.9,
+      "estimated_vram_mb": 1614.84375,
+      "fits_in_gpu_vram": true,
+      "estimated_p50_latency_ms": 72.0,
+      "bandwidth_analysis": "Counting BOTH matmuls per iteration: (1) scores projection p = X z (1.465 GB) and (2) readout u = X^T a (1.465 GB). Total memory bandwidth traffic is 2 * 1.465 GB = 2.93 GB per iteration. At 128 GB/s (GTX 1650), streaming 2.93 GB takes 22.89 ms per iteration. For 3 iterations: 3 * 22.89 ms = 68.67 ms pure streaming time + softmax/overhead = ~72 ms."
+    }
+  }
+}

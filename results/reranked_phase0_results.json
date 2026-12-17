@@ -1,0 +1,654 @@
+{
+  "study": "reranked_first_hop",
+  "phase": 0,
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "reranker_training_corpus": "MS MARCO (frozen, zero-shot evaluation on multi-hop benchmarks)",
+  "datasets": {
+    "HotpotQA (Distractor)": {
+      "corpus_size": 4922,
+      "test_queries_count": 300,
+      "replication": {
+        "Method A": {
+          "test_all10": 0.6933333333333334,
+          "expected": 0.6933,
+          "delta_pt": 0.0033333333333329662,
+          "wilson_ci": [
+            0.6389838112035251,
+            0.7427942399229839
+          ]
+        },
+        "Method G2": {
+          "test_all10": 0.75,
+          "wilson_ci": [
+            0.6980484035459826,
+            0.7956301108417443
+          ]
+        },
+        "Method E": {
+          "test_all10": 0.74,
+          "expected": 0.74,
+          "delta_pt": 0.0,
+          "wilson_ci": [
+            0.6875519770721528,
+            0.7863793967400652
+          ]
+        },
+        "Method E'": {
+          "test_all10": 0.7466666666666667,
+          "expected": 0.7467,
+          "delta_pt": -0.0033333333333329662,
+          "wilson_ci": [
+            0.6945458844004171,
+            0.7925502497954735
+          ]
+        },
+        "Baseline G2->E": {
+          "test_all10": 0.7966666666666666,
+          "expected": 0.7967,
+          "delta_pt": -0.0033333333333329662,
+          "wilson_ci": [
+            0.7475056887150938,
+            0.8383261483583421
+          ]
+        }
+      },
+      "headroom_controls": {
+        "H1_cosine_plus_true_h1": {
+          "test_all10": 0.8466666666666667,
+          "wilson_ci": [
+            0.8015339429418983,
+            0.8830335970090831
+          ]
+        },
+        "H2_g2_plus_true_h1": {
+          "test_all10": 0.8833333333333333,
+          "wilson_ci": [
+            0.8420668566758442,
+            0.9149068653853369
+          ]
+        },
+        "H3_e_oracle_max": {
+          "test_all10": 0.8,
+          "wilson_ci": [
+            0.7510710762322137,
+            0.8413431410330587
+          ]
+        },
+        "H3_e_oracle_rrf": {
+          "test_all10": 0.8933333333333333,
+          "wilson_ci": [
+            0.8532967116826325,
+            0.9234241509540578
+          ]
+        },
+        "precision_at_1": {
+          "Method A": {
+            "order_free": 0.7633333333333333,
+            "ordered": 0.41,
+            "wilson_ci_order_free": [
+              0.7120967390716028,
+              0.8079112960834695
+            ]
+          },
+          "Method G2": {
+            "order_free": 0.7766666666666666,
+            "ordered": 0.43666666666666665,
+            "wilson_ci_order_free": [
+              0.7262089140024802,
+              0.8201286419199375
+            ]
+          }
+        },
+        "headroom_gaps": {
+          "plain_cosine_path": {
+            "first_hop_headroom_pts": 15.333333333333332,
+            "second_hop_headroom_pts": 4.666666666666663,
+            "baseline_all10": 69.33333333333334,
+            "h1_all10": 84.66666666666667,
+            "e_oracle_all10": 89.33333333333333
+          },
+          "g2_hybrid_path": {
+            "first_hop_headroom_pts": 13.33333333333333,
+            "second_hop_headroom_pts": 1.0000000000000009,
+            "baseline_all10": 75.0,
+            "h2_all10": 88.33333333333333,
+            "e_oracle_all10": 89.33333333333333
+          }
+        }
+      },
+      "candidate_recall_g2": {
+        "1": {
+          "h1_recall": 0.43666666666666665,
+          "h1_recall_count": 131,
+          "both_gold_recall": 0.0,
+          "both_gold_recall_count": 0,
+          "wilson_ci_h1": [
+            0.3816939930978369,
+            0.49324078325727216
+          ],
+          "wilson_ci_both": [
+            0.0,
+            0.012642971224546036
+          ]
+        },
+        "3": {
+          "h1_recall": 0.6566666666666666,
+          "h1_recall_count": 197,
+          "both_gold_recall": 0.38666666666666666,
+          "both_gold_recall_count": 116,
+          "wilson_ci_h1": [
+            0.6012598041861229,
+            0.7081120648301859
+          ],
+          "wilson_ci_both": [
+            0.3333235932848012,
+            0.44287548019276246
+          ]
+        },
+        "5": {
+          "h1_recall": 0.7533333333333333,
+          "h1_recall_count": 226,
+          "both_gold_recall": 0.56,
+          "both_gold_recall_count": 168,
+          "wilson_ci_h1": [
+            0.7015546972961404,
+            0.7987061972834228
+          ],
+          "wilson_ci_both": [
+            0.503422038437878,
+            0.6150608050151765
+          ]
+        },
+        "10": {
+          "h1_recall": 0.8633333333333333,
+          "h1_recall_count": 259,
+          "both_gold_recall": 0.75,
+          "both_gold_recall_count": 225,
+          "wilson_ci_h1": [
+            0.8198445870022494,
+            0.8976348539079136
+          ],
+          "wilson_ci_both": [
+            0.6980484035459826,
+            0.7956301108417443
+          ]
+        },
+        "20": {
+          "h1_recall": 0.93,
+          "h1_recall_count": 279,
+          "both_gold_recall": 0.8466666666666667,
+          "both_gold_recall_count": 254,
+          "wilson_ci_h1": [
+            0.8953639895740667,
+            0.9537630551728237
+          ],
+          "wilson_ci_both": [
+            0.8015339429418983,
+            0.8830335970090831
+          ]
+        },
+        "50": {
+          "h1_recall": 0.9533333333333334,
+          "h1_recall_count": 286,
+          "both_gold_recall": 0.8966666666666666,
+          "both_gold_recall_count": 269,
+          "wilson_ci_h1": [
+            0.923202639772079,
+            0.9720010663176659
+          ],
+          "wilson_ci_both": [
+            0.8570598275670679,
+            0.9262434152614588
+          ]
+        }
+      }
+    },
+    "MuSiQue": {
+      "corpus_size": 6950,
+      "test_queries_count": 300,
+      "replication": {
+        "Method A": {
+          "test_all10": 0.23666666666666666,
+          "expected": 0.2367,
+          "delta_pt": -0.0033333333333329662,
+          "wilson_ci": [
+            0.19208870391653038,
+            0.28790326092839713
+          ]
+        },
+        "Method G2": {
+          "test_all10": 0.22666666666666666,
+          "wilson_ci": [
+            0.18291950380328575,
+            0.2773253204661327
+          ]
+        },
+        "Method E": {
+          "test_all10": 0.2733333333333333,
+          "expected": 0.2733,
+          "delta_pt": 0.0033333333333329662,
+          "wilson_ci": [
+            0.22600557283569578,
+            0.3263925741194317
+          ]
+        },
+        "Method E'": {
+          "test_all10": 0.2833333333333333,
+          "expected": 0.2833,
+          "delta_pt": 0.0033333333333329662,
+          "wilson_ci": [
+            0.2353308526310286,
+            0.33681443489960794
+          ]
+        },
+        "Baseline G2->E": {
+          "test_all10": 0.30333333333333334,
+          "expected": 0.3033,
+          "delta_pt": 0.0033333333333329662,
+          "wilson_ci": [
+            0.2540711301237818,
+            0.3575684385578729
+          ]
+        }
+      },
+      "headroom_controls": {
+        "H1_cosine_plus_true_h1": {
+          "test_all10": 0.2866666666666667,
+          "wilson_ci": [
+            0.23844603884969776,
+            0.3402816288727752
+          ]
+        },
+        "H2_g2_plus_true_h1": {
+          "test_all10": 0.26666666666666666,
+          "wilson_ci": [
+            0.21980599244000376,
+            0.31942739413145094
+          ]
+        },
+        "H3_e_oracle_max": {
+          "test_all10": 0.29333333333333333,
+          "wilson_ci": [
+            0.24468634082804494,
+            0.34720608727810065
+          ]
+        },
+        "H3_e_oracle_rrf": {
+          "test_all10": 0.35333333333333333,
+          "wilson_ci": [
+            0.30140830066923496,
+            0.40896697088996514
+          ]
+        },
+        "precision_at_1": {
+          "Method A": {
+            "order_free": 0.6,
+            "ordered": 0.4266666666666667,
+            "wilson_ci_order_free": [
+              0.5436365963411878,
+              0.653834809413903
+            ]
+          },
+          "Method G2": {
+            "order_free": 0.5733333333333334,
+            "ordered": 0.45,
+            "wilson_ci_order_free": [
+              0.5167859400590311,
+              0.6280264241613689
+            ]
+          }
+        },
+        "headroom_gaps": {
+          "plain_cosine_path": {
+            "first_hop_headroom_pts": 5.000000000000002,
+            "second_hop_headroom_pts": 6.666666666666665,
+            "baseline_all10": 23.666666666666668,
+            "h1_all10": 28.666666666666668,
+            "e_oracle_all10": 35.333333333333336
+          },
+          "g2_hybrid_path": {
+            "first_hop_headroom_pts": 4.000000000000001,
+            "second_hop_headroom_pts": 8.666666666666668,
+            "baseline_all10": 22.666666666666664,
+            "h2_all10": 26.666666666666668,
+            "e_oracle_all10": 35.333333333333336
+          }
+        }
+      },
+      "candidate_recall_g2": {
+        "1": {
+          "h1_recall": 0.45,
+          "h1_recall_count": 135,
+          "both_gold_recall": 0.0,
+          "both_gold_recall_count": 0,
+          "wilson_ci_h1": [
+            0.394689901646408,
+            0.5065743954760465
+          ],
+          "wilson_ci_both": [
+            0.0,
+            0.012642971224546036
+          ]
+        },
+        "3": {
+          "h1_recall": 0.63,
+          "h1_recall_count": 189,
+          "both_gold_recall": 0.08666666666666667,
+          "both_gold_recall_count": 26,
+          "wilson_ci_h1": [
+            0.5740445552913591,
+            0.6826682721902588
+          ],
+          "wilson_ci_both": [
+            0.05982889751804311,
+            0.12395595869424827
+          ]
+        },
+        "5": {
+          "h1_recall": 0.73,
+          "h1_recall_count": 219,
+          "both_gold_recall": 0.14,
+          "both_gold_recall_count": 42,
+          "wilson_ci_h1": [
+            0.6770882626256942,
+            0.7770959706110145
+          ],
+          "wilson_ci_both": [
+            0.10527132693072412,
+            0.18383161235094903
+          ]
+        },
+        "10": {
+          "h1_recall": 0.8166666666666667,
+          "h1_recall_count": 245,
+          "both_gold_recall": 0.22666666666666666,
+          "both_gold_recall_count": 68,
+          "wilson_ci_h1": [
+            0.7689713823226987,
+            0.8563547359017554
+          ],
+          "wilson_ci_both": [
+            0.18291950380328575,
+            0.2773253204661327
+          ]
+        },
+        "20": {
+          "h1_recall": 0.92,
+          "h1_recall_count": 276,
+          "both_gold_recall": 0.36333333333333334,
+          "both_gold_recall_count": 109,
+          "wilson_ci_h1": [
+            0.8837267595665261,
+            0.9456531446048553
+          ],
+          "wilson_ci_both": [
+            0.3109540370105783,
+            0.4191683751241309
+          ]
+        },
+        "50": {
+          "h1_recall": 0.9733333333333334,
+          "h1_recall_count": 292,
+          "both_gold_recall": 0.5,
+          "both_gold_recall_count": 150,
+          "wilson_ci_h1": [
+            0.9482710570494102,
+            0.9864269301913529
+          ],
+          "wilson_ci_both": [
+            0.4437795161339169,
+            0.5562204838660831
+          ]
+        }
+      }
+    },
+    "2WikiMultiHopQA": {
+      "corpus_size": 3196,
+      "test_queries_count": 300,
+      "replication": {
+        "Method A": {
+          "test_all10": 0.4266666666666667,
+          "expected": 0.4267,
+          "delta_pt": -0.0033333333333329662,
+          "wilson_ci": [
+            0.3719735758386311,
+            0.4832140599409689
+          ]
+        },
+        "Method G2": {
+          "test_all10": 0.5066666666666667,
+          "wilson_ci": [
+            0.45036683073695566,
+            0.5627979296467172
+          ]
+        },
+        "Method E": {
+          "test_all10": 0.55,
+          "expected": 0.55,
+          "delta_pt": 0.0,
+          "wilson_ci": [
+            0.4934256045239535,
+            0.6053100983535921
+          ]
+        },
+        "Method E'": {
+          "test_all10": 0.55,
+          "expected": 0.55,
+          "delta_pt": 0.0,
+          "wilson_ci": [
+            0.4934256045239535,
+            0.6053100983535921
+          ]
+        },
+        "Baseline G2->E": {
+          "test_all10": 0.6066666666666667,
+          "expected": 0.6067,
+          "delta_pt": -0.0033333333333329662,
+          "wilson_ci": [
+            0.5503752712846574,
+            0.6602608948541061
+          ]
+        }
+      },
+      "headroom_controls": {
+        "H1_cosine_plus_true_h1": {
+          "test_all10": 0.6433333333333333,
+          "wilson_ci": [
+            0.5876297656515226,
+            0.6954125825974409
+          ]
+        },
+        "H2_g2_plus_true_h1": {
+          "test_all10": 0.68,
+          "wilson_ci": [
+            0.6252238889196531,
+            0.7302246414395104
+          ]
+        },
+        "H3_e_oracle_max": {
+          "test_all10": 0.6033333333333334,
+          "wilson_ci": [
+            0.5470046178899679,
+            0.6570491680569592
+          ]
+        },
+        "H3_e_oracle_rrf": {
+          "test_all10": 0.7,
+          "wilson_ci": [
+            0.6458824752950584,
+            0.749060336215123
+          ]
+        },
+        "precision_at_1": {
+          "Method A": {
+            "order_free": 0.9,
+            "ordered": 0.44666666666666666,
+            "wilson_ci_order_free": [
+              0.8608335376153785,
+              0.9290520854049847
+            ]
+          },
+          "Method G2": {
+            "order_free": 0.94,
+            "ordered": 0.49333333333333335,
+            "wilson_ci_order_free": [
+              0.9071605548470915,
+              0.9617136304753079
+            ]
+          }
+        },
+        "headroom_gaps": {
+          "plain_cosine_path": {
+            "first_hop_headroom_pts": 21.66666666666666,
+            "second_hop_headroom_pts": 5.666666666666664,
+            "baseline_all10": 42.66666666666667,
+            "h1_all10": 64.33333333333333,
+            "e_oracle_all10": 70.0
+          },
+          "g2_hybrid_path": {
+            "first_hop_headroom_pts": 17.333333333333336,
+            "second_hop_headroom_pts": 1.9999999999999907,
+            "baseline_all10": 50.66666666666667,
+            "h2_all10": 68.0,
+            "e_oracle_all10": 70.0
+          }
+        }
+      },
+      "candidate_recall_g2": {
+        "1": {
+          "h1_recall": 0.49333333333333335,
+          "h1_recall_count": 148,
+          "both_gold_recall": 0.0,
+          "both_gold_recall_count": 0,
+          "wilson_ci_h1": [
+            0.43720207035328285,
+            0.5496331692630444
+          ],
+          "wilson_ci_both": [
+            0.0,
+            0.012642971224546036
+          ]
+        },
+        "3": {
+          "h1_recall": 0.6566666666666666,
+          "h1_recall_count": 197,
+          "both_gold_recall": 0.33,
+          "both_gold_recall_count": 99,
+          "wilson_ci_h1": [
+            0.6012598041861229,
+            0.7081120648301859
+          ],
+          "wilson_ci_both": [
+            0.2792344636154957,
+            0.3850641466008499
+          ]
+        },
+        "5": {
+          "h1_recall": 0.69,
+          "h1_recall_count": 207,
+          "both_gold_recall": 0.4033333333333333,
+          "both_gold_recall_count": 121,
+          "wilson_ci_h1": [
+            0.6355391960366674,
+            0.739656474898005
+          ],
+          "wilson_ci_both": [
+            0.3493821700801514,
+            0.459728804356594
+          ]
+        },
+        "10": {
+          "h1_recall": 0.75,
+          "h1_recall_count": 225,
+          "both_gold_recall": 0.5066666666666667,
+          "both_gold_recall_count": 152,
+          "wilson_ci_h1": [
+            0.6980484035459826,
+            0.7956301108417443
+          ],
+          "wilson_ci_both": [
+            0.45036683073695566,
+            0.5627979296467172
+          ]
+        },
+        "20": {
+          "h1_recall": 0.7733333333333333,
+          "h1_recall_count": 232,
+          "both_gold_recall": 0.5566666666666666,
+          "both_gold_recall_count": 167,
+          "wilson_ci_h1": [
+            0.7226746795338672,
+            0.8170804961967142
+          ],
+          "wilson_ci_both": [
+            0.5000873808268701,
+            0.6118130824343481
+          ]
+        },
+        "50": {
+          "h1_recall": 0.7866666666666666,
+          "h1_recall_count": 236,
+          "both_gold_recall": 0.5866666666666667,
+          "both_gold_recall_count": 176,
+          "wilson_ci_h1": [
+            0.7368372921361543,
+            0.8292474043617724
+          ],
+          "wilson_ci_both": [
+            0.5301906151568371,
+            0.6409512698309082
+          ]
+        }
+      }
+    }
+  },
+  "pre_registered_families": {
+    "family_1": {
+      "name": "Family 1 (vs Strongest Baseline)",
+      "family_size": 9,
+      "description": "R1, R3-best, R4 at the dev-chosen operating point vs Baseline G2->E across 3 datasets.",
+      "tests": [
+        "R1 vs Baseline G2->E (HotpotQA)",
+        "R3-best vs Baseline G2->E (HotpotQA)",
+        "R4 vs Baseline G2->E (HotpotQA)",
+        "R1 vs Baseline G2->E (MuSiQue)",
+        "R3-best vs Baseline G2->E (MuSiQue)",
+        "R4 vs Baseline G2->E (MuSiQue)",
+        "R1 vs Baseline G2->E (2WikiMultiHopQA)",
+        "R3-best vs Baseline G2->E (2WikiMultiHopQA)",
+        "R4 vs Baseline G2->E (2WikiMultiHopQA)"
+      ]
+    },
+    "family_2": {
+      "name": "Family 2 (Hopfield-Attributable Gain)",
+      "family_size": 9,
+      "description": "R3 vs hard argmax (C1), R3 vs uniform weights beta=0 (C2), R3 vs E-beam (C3) across 3 datasets.",
+      "rule": "R3 gives a Hopfield-attributable gain ONLY if paired CI > 0 vs C1, C2 AND C3 on >= 2 of 3 datasets with Holm p < 0.05. Otherwise report 'no gain from the soft readout'.",
+      "tests": [
+        "R3 vs Hard Argmax C1 (HotpotQA)",
+        "R3 vs Uniform Weights C2 (HotpotQA)",
+        "R3 vs E-beam C3 (HotpotQA)",
+        "R3 vs Hard Argmax C1 (MuSiQue)",
+        "R3 vs Uniform Weights C2 (MuSiQue)",
+        "R3 vs E-beam C3 (MuSiQue)",
+        "R3 vs Hard Argmax C1 (2WikiMultiHopQA)",
+        "R3 vs Uniform Weights C2 (2WikiMultiHopQA)",
+        "R3 vs E-beam C3 (2WikiMultiHopQA)"
+      ]
+    },
+    "family_3": {
+      "name": "Family 3 (Confidence Gating)",
+      "family_size": 6,
+      "description": "R4 vs full iteration (non-inferiority margin -1.0 pt), R4 vs random gating at same skip rate across 3 datasets.",
+      "rule": "R4 passes if All@10 is non-inferior to full iteration within -1.0 pt at >= 30% skip on >= 2 datasets AND beats random gating (CI > 0).",
+      "tests": [
+        "R4 vs Full Iteration Non-Inferiority (-1.0 pt) (HotpotQA)",
+        "R4 vs Random Gating (HotpotQA)",
+        "R4 vs Full Iteration Non-Inferiority (-1.0 pt) (MuSiQue)",
+        "R4 vs Random Gating (MuSiQue)",
+        "R4 vs Full Iteration Non-Inferiority (-1.0 pt) (2WikiMultiHopQA)",
+        "R4 vs Random Gating (2WikiMultiHopQA)"
+      ]
+    }
+  }
+}

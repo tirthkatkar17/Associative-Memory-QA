@@ -1,0 +1,1036 @@
+{
+  "timestamp": "2026-11-11T11:36:57Z",
+  "environment": {
+    "python_version": "3.14.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch_version": "2.11.0+cpu",
+    "device": "cpu",
+    "faiss_version": "1.15.1",
+    "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+    "batch_size_text_encoding": 64
+  },
+  "datasets": {
+    "HotpotQA (Distractor)": {
+      "corpus_size": 4922,
+      "avg_vectors_per_passage": 5.517066233238521,
+      "bm25_bytes_per_passage": 762,
+      "dev_grids": {
+        "whitening": {
+          "num_configs": 5,
+          "grid_scores": {
+            "none": 0.635,
+            "mean_center": 0.63,
+            "remove_pc1": 0.615,
+            "remove_pc2": 0.62,
+            "pca_whitening": 0.57
+          },
+          "selected": "none",
+          "is_dev_none": true
+        },
+        "single_vector_hybrid": {
+          "num_configs": 16,
+          "grid_scores": {
+            "g=0.2_a=0.1": 0.755,
+            "g=0.2_a=0.3": 0.725,
+            "g=0.2_a=0.5": 0.715,
+            "g=0.2_a=1.0": 0.63,
+            "g=0.5_a=0.1": 0.81,
+            "g=0.5_a=0.3": 0.795,
+            "g=0.5_a=0.5": 0.8,
+            "g=0.5_a=1.0": 0.725,
+            "g=1.0_a=0.1": 0.815,
+            "g=1.0_a=0.3": 0.82,
+            "g=1.0_a=0.5": 0.805,
+            "g=1.0_a=1.0": 0.79,
+            "g=2.0_a=0.1": 0.785,
+            "g=2.0_a=0.3": 0.8,
+            "g=2.0_a=0.5": 0.81,
+            "g=2.0_a=1.0": 0.8
+          },
+          "selected": "g=1.0_a=0.3",
+          "opt_gamma": 1.0,
+          "opt_alpha": 0.3,
+          "landscape_flat": false
+        },
+        "multi_vector_lme": {
+          "num_configs": 3,
+          "grid_scores": {
+            "beta=8": 0.815,
+            "beta=30": 0.8,
+            "beta=100": 0.8
+          },
+          "selected": "beta=8",
+          "opt_beta": 8.0
+        }
+      },
+      "baselines": {
+        "Baseline G2->E": {
+          "test_all10": 0.7966666666666666,
+          "order_free_prec": 0.7766666666666666,
+          "bytes_per_passage": 2298,
+          "retrieval_latency_ms": 8.439848333334037,
+          "total_latency_ms": 30.98146666666556
+        },
+        "Method E'": {
+          "test_all10": 0.7466666666666667,
+          "order_free_prec": 0.7633333333333333,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 0.4350096666682172,
+          "total_latency_ms": 21.24007300000206
+        }
+      },
+      "pre_phase3_fix1": {
+        "whitening": {
+          "selected": "none",
+          "is_dev_none": true,
+          "test_all10": 0.7466666666666667,
+          "order_free_prec": 0.7633333333333333,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 0.6953740000002047,
+          "total_latency_ms": 21.500437333334048,
+          "paired_diff_vs_e_prime": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "paired_diff_vs_g2e": {
+            "mean": -0.05,
+            "ci_low": -0.08333333333333333,
+            "ci_high": -0.02
+          }
+        },
+        "single_vector_hybrid": {
+          "selected": "g=1.0_a=0.3",
+          "test_all10": 0.7833333333333333,
+          "order_free_prec": 0.8166666666666667,
+          "bytes_per_passage": 3834,
+          "retrieval_latency_ms": 0.8229889999984152,
+          "total_latency_ms": 21.77634999999706,
+          "paired_diff_vs_g2e": {
+            "mean": -0.013333333333333334,
+            "ci_low": -0.043333333333333335,
+            "ci_high": 0.016666666666666666
+          },
+          "title_ablation_diff": {
+            "mean": 0.016666666666666666,
+            "ci_low": -0.0033333333333333335,
+            "ci_high": 0.03666666666666667
+          },
+          "bm25_ablation_diff": {
+            "mean": -0.023333333333333334,
+            "ci_low": -0.056666666666666664,
+            "ci_high": 0.01
+          }
+        }
+      },
+      "phase3_composite_and_loo": {
+        "Composite (Cosine+BM25+Title -> Iter Text RRF)": {
+          "test_all10": 0.7833333333333333,
+          "order_free_prec": 0.8166666666666667,
+          "bytes_per_passage": 3834,
+          "retrieval_latency_ms": 0.8229889999984152,
+          "total_latency_ms": 21.77634999999706,
+          "diff_vs_g2e": {
+            "mean": -0.013333333333333334,
+            "ci_low": -0.043333333333333335,
+            "ci_high": 0.016666666666666666
+          },
+          "diff_vs_comp": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "LOO: Remove Title": {
+          "test_all10": 0.8,
+          "order_free_prec": 0.8266666666666667,
+          "bytes_per_passage": 2298,
+          "retrieval_latency_ms": 0.4134880000007494,
+          "total_latency_ms": 21.028029666667862,
+          "diff_vs_g2e": {
+            "mean": 0.0033333333333333335,
+            "ci_low": -0.023333333333333334,
+            "ci_high": 0.03
+          },
+          "diff_vs_comp": {
+            "mean": 0.016666666666666666,
+            "ci_low": -0.0033333333333333335,
+            "ci_high": 0.03666666666666667
+          }
+        },
+        "LOO: Remove BM25": {
+          "test_all10": 0.76,
+          "order_free_prec": 0.79,
+          "bytes_per_passage": 3072,
+          "retrieval_latency_ms": 0.40893133333459747,
+          "total_latency_ms": 20.4668736666675,
+          "diff_vs_g2e": {
+            "mean": -0.03666666666666667,
+            "ci_low": -0.07,
+            "ci_high": -0.006666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": -0.023333333333333334,
+            "ci_low": -0.056666666666666664,
+            "ci_high": 0.01
+          }
+        },
+        "LOO: Replace RRF by Max Fusion": {
+          "test_all10": 0.74,
+          "order_free_prec": 0.8166666666666667,
+          "bytes_per_passage": 3834,
+          "retrieval_latency_ms": 0.7070380000004661,
+          "total_latency_ms": 21.660398999999114,
+          "diff_vs_g2e": {
+            "mean": -0.056666666666666664,
+            "ci_low": -0.09,
+            "ci_high": -0.023333333333333334
+          },
+          "diff_vs_comp": {
+            "mean": -0.043333333333333335,
+            "ci_low": -0.08,
+            "ci_high": -0.006666666666666667
+          }
+        },
+        "LOO: Replace Iterative Text by Single-Shot": {
+          "test_all10": 0.7766666666666666,
+          "order_free_prec": 0.8166666666666667,
+          "bytes_per_passage": 3834,
+          "retrieval_latency_ms": 0.4465783333337943,
+          "total_latency_ms": 0.4465783333337943,
+          "diff_vs_g2e": {
+            "mean": -0.02,
+            "ci_low": -0.06333333333333334,
+            "ci_high": 0.02666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": -0.006666666666666667,
+            "ci_low": -0.05,
+            "ci_high": 0.03666666666666667
+          }
+        },
+        "Add-One-In: +BM25 (G2 Single-Shot)": {
+          "test_all10": 0.75,
+          "order_free_prec": 0.7766666666666666,
+          "bytes_per_passage": 2298,
+          "retrieval_latency_ms": 8.040745999999976,
+          "total_latency_ms": 8.040745999999976,
+          "diff_vs_g2e": {
+            "mean": -0.04666666666666667,
+            "ci_low": -0.09,
+            "ci_high": -0.006666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": -0.03333333333333333,
+            "ci_low": -0.07666666666666666,
+            "ci_high": 0.01
+          }
+        },
+        "Add-One-In: +Title (Single-Shot)": {
+          "test_all10": 0.68,
+          "order_free_prec": 0.79,
+          "bytes_per_passage": 3072,
+          "retrieval_latency_ms": 0.40893133333459747,
+          "total_latency_ms": 0.40893133333459747,
+          "diff_vs_g2e": {
+            "mean": -0.11666666666666667,
+            "ci_low": -0.16333333333333333,
+            "ci_high": -0.07333333333333333
+          },
+          "diff_vs_comp": {
+            "mean": -0.10333333333333333,
+            "ci_low": -0.14666666666666667,
+            "ci_high": -0.06
+          }
+        },
+        "Add-One-In: +Iteration (Method E')": {
+          "test_all10": 0.7466666666666667,
+          "order_free_prec": 0.7633333333333333,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 0.4350096666682172,
+          "total_latency_ms": 21.24007300000206,
+          "diff_vs_g2e": {
+            "mean": -0.05,
+            "ci_low": -0.08333333333333333,
+            "ci_high": -0.02
+          },
+          "diff_vs_comp": {
+            "mean": -0.03666666666666667,
+            "ci_low": -0.07666666666666666,
+            "ci_high": 0.0033333333333333335
+          }
+        },
+        "Add-One-In: +Both (Single-Shot Hybrid)": {
+          "test_all10": 0.7766666666666666,
+          "order_free_prec": 0.8166666666666667,
+          "bytes_per_passage": 3834,
+          "retrieval_latency_ms": 0.4465783333337943,
+          "total_latency_ms": 0.4465783333337943,
+          "diff_vs_g2e": {
+            "mean": -0.02,
+            "ci_low": -0.06333333333333334,
+            "ci_high": 0.02666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": -0.006666666666666667,
+            "ci_low": -0.05,
+            "ci_high": 0.03666666666666667
+          }
+        },
+        "Optional: Multi-Vector V2 LME": {
+          "test_all10": 0.7966666666666666,
+          "order_free_prec": 0.8266666666666667,
+          "bytes_per_passage": 10772,
+          "retrieval_latency_ms": 0.8626470000005309,
+          "total_latency_ms": 21.37737733333476,
+          "diff_vs_g2e": {
+            "mean": 0.0,
+            "ci_low": -0.03333333333333333,
+            "ci_high": 0.03333333333333333
+          },
+          "diff_vs_comp": {
+            "mean": 0.013333333333333334,
+            "ci_low": -0.006666666666666667,
+            "ci_high": 0.03333333333333333
+          }
+        }
+      }
+    },
+    "MuSiQue": {
+      "corpus_size": 6950,
+      "avg_vectors_per_passage": 4.734676258992806,
+      "bm25_bytes_per_passage": 680,
+      "dev_grids": {
+        "whitening": {
+          "num_configs": 5,
+          "grid_scores": {
+            "none": 0.2,
+            "mean_center": 0.195,
+            "remove_pc1": 0.205,
+            "remove_pc2": 0.17,
+            "pca_whitening": 0.175
+          },
+          "selected": "remove_pc1",
+          "is_dev_none": false
+        },
+        "single_vector_hybrid": {
+          "num_configs": 16,
+          "grid_scores": {
+            "g=0.2_a=0.1": 0.225,
+            "g=0.2_a=0.3": 0.19,
+            "g=0.2_a=0.5": 0.2,
+            "g=0.2_a=1.0": 0.17,
+            "g=0.5_a=0.1": 0.235,
+            "g=0.5_a=0.3": 0.245,
+            "g=0.5_a=0.5": 0.235,
+            "g=0.5_a=1.0": 0.19,
+            "g=1.0_a=0.1": 0.24,
+            "g=1.0_a=0.3": 0.235,
+            "g=1.0_a=0.5": 0.235,
+            "g=1.0_a=1.0": 0.23,
+            "g=2.0_a=0.1": 0.215,
+            "g=2.0_a=0.3": 0.215,
+            "g=2.0_a=0.5": 0.22,
+            "g=2.0_a=1.0": 0.225
+          },
+          "selected": "g=0.5_a=0.3",
+          "opt_gamma": 0.5,
+          "opt_alpha": 0.3,
+          "landscape_flat": false
+        },
+        "multi_vector_lme": {
+          "num_configs": 3,
+          "grid_scores": {
+            "beta=8": 0.23,
+            "beta=30": 0.245,
+            "beta=100": 0.225
+          },
+          "selected": "beta=30",
+          "opt_beta": 30.0
+        }
+      },
+      "baselines": {
+        "Baseline G2->E": {
+          "test_all10": 0.30333333333333334,
+          "order_free_prec": 0.5733333333333334,
+          "bytes_per_passage": 2216,
+          "retrieval_latency_ms": 14.959990666666272,
+          "total_latency_ms": 42.8578379999999
+        },
+        "Method E'": {
+          "test_all10": 0.2833333333333333,
+          "order_free_prec": 0.6,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 0.627558333332369,
+          "total_latency_ms": 23.185712333333868
+        }
+      },
+      "pre_phase3_fix1": {
+        "whitening": {
+          "selected": "remove_pc1",
+          "is_dev_none": false,
+          "test_all10": 0.2866666666666667,
+          "order_free_prec": 0.6166666666666667,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 1.2535819999993691,
+          "total_latency_ms": 23.683785666665546,
+          "paired_diff_vs_e_prime": {
+            "mean": 0.0033333333333333335,
+            "ci_low": -0.016666666666666666,
+            "ci_high": 0.023333333333333334
+          },
+          "paired_diff_vs_g2e": {
+            "mean": -0.016666666666666666,
+            "ci_low": -0.05333333333333334,
+            "ci_high": 0.02
+          }
+        },
+        "single_vector_hybrid": {
+          "selected": "g=0.5_a=0.3",
+          "test_all10": 0.32,
+          "order_free_prec": 0.6633333333333333,
+          "bytes_per_passage": 3752,
+          "retrieval_latency_ms": 1.291940666666657,
+          "total_latency_ms": 24.15601666666589,
+          "paired_diff_vs_g2e": {
+            "mean": 0.016666666666666666,
+            "ci_low": -0.016666666666666666,
+            "ci_high": 0.05333333333333334
+          },
+          "title_ablation_diff": {
+            "mean": -0.013333333333333334,
+            "ci_low": -0.03666666666666667,
+            "ci_high": 0.01
+          },
+          "bm25_ablation_diff": {
+            "mean": -0.03666666666666667,
+            "ci_low": -0.07333333333333333,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "phase3_composite_and_loo": {
+        "Composite (Cosine+BM25+Title -> Iter Text RRF)": {
+          "test_all10": 0.32,
+          "order_free_prec": 0.6633333333333333,
+          "bytes_per_passage": 3752,
+          "retrieval_latency_ms": 1.291940666666657,
+          "total_latency_ms": 24.15601666666589,
+          "diff_vs_g2e": {
+            "mean": 0.016666666666666666,
+            "ci_low": -0.016666666666666666,
+            "ci_high": 0.05333333333333334
+          },
+          "diff_vs_comp": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "LOO: Remove Title": {
+          "test_all10": 0.30666666666666664,
+          "order_free_prec": 0.6333333333333333,
+          "bytes_per_passage": 2216,
+          "retrieval_latency_ms": 0.6697359999998298,
+          "total_latency_ms": 23.231693999999457,
+          "diff_vs_g2e": {
+            "mean": 0.0033333333333333335,
+            "ci_low": -0.02666666666666667,
+            "ci_high": 0.03333333333333333
+          },
+          "diff_vs_comp": {
+            "mean": -0.013333333333333334,
+            "ci_low": -0.03666666666666667,
+            "ci_high": 0.01
+          }
+        },
+        "LOO: Remove BM25": {
+          "test_all10": 0.2833333333333333,
+          "order_free_prec": 0.65,
+          "bytes_per_passage": 3072,
+          "retrieval_latency_ms": 0.5953533333346664,
+          "total_latency_ms": 22.286569666669795,
+          "diff_vs_g2e": {
+            "mean": -0.02,
+            "ci_low": -0.06,
+            "ci_high": 0.02
+          },
+          "diff_vs_comp": {
+            "mean": -0.03666666666666667,
+            "ci_low": -0.07333333333333333,
+            "ci_high": 0.0
+          }
+        },
+        "LOO: Replace RRF by Max Fusion": {
+          "test_all10": 0.26666666666666666,
+          "order_free_prec": 0.6633333333333333,
+          "bytes_per_passage": 3752,
+          "retrieval_latency_ms": 1.036050666665081,
+          "total_latency_ms": 23.900126666664313,
+          "diff_vs_g2e": {
+            "mean": -0.03666666666666667,
+            "ci_low": -0.07333333333333333,
+            "ci_high": 0.0
+          },
+          "diff_vs_comp": {
+            "mean": -0.05333333333333334,
+            "ci_low": -0.08666666666666667,
+            "ci_high": -0.02
+          }
+        },
+        "LOO: Replace Iterative Text by Single-Shot": {
+          "test_all10": 0.26,
+          "order_free_prec": 0.6633333333333333,
+          "bytes_per_passage": 3752,
+          "retrieval_latency_ms": 0.7032573333344772,
+          "total_latency_ms": 0.7032573333344772,
+          "diff_vs_g2e": {
+            "mean": -0.043333333333333335,
+            "ci_low": -0.08666666666666667,
+            "ci_high": 0.0
+          },
+          "diff_vs_comp": {
+            "mean": -0.06,
+            "ci_low": -0.10333333333333333,
+            "ci_high": -0.016666666666666666
+          }
+        },
+        "Add-One-In: +BM25 (G2 Single-Shot)": {
+          "test_all10": 0.22666666666666666,
+          "order_free_prec": 0.5733333333333334,
+          "bytes_per_passage": 2216,
+          "retrieval_latency_ms": 14.26621733333377,
+          "total_latency_ms": 14.26621733333377,
+          "diff_vs_g2e": {
+            "mean": -0.07666666666666666,
+            "ci_low": -0.12,
+            "ci_high": -0.03666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": -0.09333333333333334,
+            "ci_low": -0.14333333333333334,
+            "ci_high": -0.04666666666666667
+          }
+        },
+        "Add-One-In: +Title (Single-Shot)": {
+          "test_all10": 0.21,
+          "order_free_prec": 0.65,
+          "bytes_per_passage": 3072,
+          "retrieval_latency_ms": 0.5953533333346664,
+          "total_latency_ms": 0.5953533333346664,
+          "diff_vs_g2e": {
+            "mean": -0.09333333333333334,
+            "ci_low": -0.14,
+            "ci_high": -0.04666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": -0.11,
+            "ci_low": -0.15333333333333332,
+            "ci_high": -0.06666666666666667
+          }
+        },
+        "Add-One-In: +Iteration (Method E')": {
+          "test_all10": 0.2833333333333333,
+          "order_free_prec": 0.6,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 0.627558333332369,
+          "total_latency_ms": 23.185712333333868,
+          "diff_vs_g2e": {
+            "mean": -0.02,
+            "ci_low": -0.056666666666666664,
+            "ci_high": 0.016666666666666666
+          },
+          "diff_vs_comp": {
+            "mean": -0.03666666666666667,
+            "ci_low": -0.07333333333333333,
+            "ci_high": 0.0
+          }
+        },
+        "Add-One-In: +Both (Single-Shot Hybrid)": {
+          "test_all10": 0.26,
+          "order_free_prec": 0.6633333333333333,
+          "bytes_per_passage": 3752,
+          "retrieval_latency_ms": 0.7032573333344772,
+          "total_latency_ms": 0.7032573333344772,
+          "diff_vs_g2e": {
+            "mean": -0.043333333333333335,
+            "ci_low": -0.08666666666666667,
+            "ci_high": 0.0
+          },
+          "diff_vs_comp": {
+            "mean": -0.06,
+            "ci_low": -0.10333333333333333,
+            "ci_high": -0.016666666666666666
+          }
+        },
+        "Optional: Multi-Vector V2 LME": {
+          "test_all10": 0.31,
+          "order_free_prec": 0.6866666666666666,
+          "bytes_per_passage": 9488,
+          "retrieval_latency_ms": 1.3565413333344623,
+          "total_latency_ms": 23.34096800000225,
+          "diff_vs_g2e": {
+            "mean": 0.006666666666666667,
+            "ci_low": -0.03,
+            "ci_high": 0.043333333333333335
+          },
+          "diff_vs_comp": {
+            "mean": -0.01,
+            "ci_low": -0.03666666666666667,
+            "ci_high": 0.016666666666666666
+          }
+        }
+      }
+    },
+    "2WikiMultiHopQA": {
+      "corpus_size": 3196,
+      "avg_vectors_per_passage": 4.673967459324155,
+      "bm25_bytes_per_passage": 618,
+      "dev_grids": {
+        "whitening": {
+          "num_configs": 5,
+          "grid_scores": {
+            "none": 0.39,
+            "mean_center": 0.42,
+            "remove_pc1": 0.425,
+            "remove_pc2": 0.405,
+            "pca_whitening": 0.34
+          },
+          "selected": "remove_pc1",
+          "is_dev_none": false
+        },
+        "single_vector_hybrid": {
+          "num_configs": 16,
+          "grid_scores": {
+            "g=0.2_a=0.1": 0.46,
+            "g=0.2_a=0.3": 0.44,
+            "g=0.2_a=0.5": 0.435,
+            "g=0.2_a=1.0": 0.405,
+            "g=0.5_a=0.1": 0.44,
+            "g=0.5_a=0.3": 0.46,
+            "g=0.5_a=0.5": 0.465,
+            "g=0.5_a=1.0": 0.445,
+            "g=1.0_a=0.1": 0.455,
+            "g=1.0_a=0.3": 0.45,
+            "g=1.0_a=0.5": 0.45,
+            "g=1.0_a=1.0": 0.445,
+            "g=2.0_a=0.1": 0.44,
+            "g=2.0_a=0.3": 0.445,
+            "g=2.0_a=0.5": 0.45,
+            "g=2.0_a=1.0": 0.445
+          },
+          "selected": "g=0.5_a=0.5",
+          "opt_gamma": 0.5,
+          "opt_alpha": 0.5,
+          "landscape_flat": false
+        },
+        "multi_vector_lme": {
+          "num_configs": 3,
+          "grid_scores": {
+            "beta=8": 0.435,
+            "beta=30": 0.45,
+            "beta=100": 0.46
+          },
+          "selected": "beta=100",
+          "opt_beta": 100.0
+        }
+      },
+      "baselines": {
+        "Baseline G2->E": {
+          "test_all10": 0.6066666666666667,
+          "order_free_prec": 0.94,
+          "bytes_per_passage": 2154,
+          "retrieval_latency_ms": 5.890900333333775,
+          "total_latency_ms": 30.733306333334745
+        },
+        "Method E'": {
+          "test_all10": 0.55,
+          "order_free_prec": 0.9,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 0.28195466666754027,
+          "total_latency_ms": 24.583723333335
+        }
+      },
+      "pre_phase3_fix1": {
+        "whitening": {
+          "selected": "remove_pc1",
+          "is_dev_none": false,
+          "test_all10": 0.5733333333333334,
+          "order_free_prec": 0.92,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 0.6699783333351661,
+          "total_latency_ms": 21.790079333338024,
+          "paired_diff_vs_e_prime": {
+            "mean": 0.023333333333333334,
+            "ci_low": 0.0033333333333333335,
+            "ci_high": 0.04666666666666667
+          },
+          "paired_diff_vs_g2e": {
+            "mean": -0.03333333333333333,
+            "ci_low": -0.06,
+            "ci_high": -0.01
+          }
+        },
+        "single_vector_hybrid": {
+          "selected": "g=0.5_a=0.5",
+          "test_all10": 0.63,
+          "order_free_prec": 0.9733333333333334,
+          "bytes_per_passage": 3690,
+          "retrieval_latency_ms": 0.7402076666645978,
+          "total_latency_ms": 20.571863333331446,
+          "paired_diff_vs_g2e": {
+            "mean": 0.023333333333333334,
+            "ci_low": 0.0,
+            "ci_high": 0.04666666666666667
+          },
+          "title_ablation_diff": {
+            "mean": 0.0033333333333333335,
+            "ci_low": -0.01,
+            "ci_high": 0.016666666666666666
+          },
+          "bm25_ablation_diff": {
+            "mean": -0.03666666666666667,
+            "ci_low": -0.06,
+            "ci_high": -0.013333333333333334
+          }
+        }
+      },
+      "phase3_composite_and_loo": {
+        "Composite (Cosine+BM25+Title -> Iter Text RRF)": {
+          "test_all10": 0.63,
+          "order_free_prec": 0.9733333333333334,
+          "bytes_per_passage": 3690,
+          "retrieval_latency_ms": 0.7402076666645978,
+          "total_latency_ms": 20.571863333331446,
+          "diff_vs_g2e": {
+            "mean": 0.023333333333333334,
+            "ci_low": 0.0,
+            "ci_high": 0.04666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        },
+        "LOO: Remove Title": {
+          "test_all10": 0.6333333333333333,
+          "order_free_prec": 0.9533333333333334,
+          "bytes_per_passage": 2154,
+          "retrieval_latency_ms": 0.25178833333484363,
+          "total_latency_ms": 24.745960333333034,
+          "diff_vs_g2e": {
+            "mean": 0.02666666666666667,
+            "ci_low": 0.006666666666666667,
+            "ci_high": 0.05
+          },
+          "diff_vs_comp": {
+            "mean": 0.0033333333333333335,
+            "ci_low": -0.01,
+            "ci_high": 0.016666666666666666
+          }
+        },
+        "LOO: Remove BM25": {
+          "test_all10": 0.5933333333333334,
+          "order_free_prec": 0.96,
+          "bytes_per_passage": 3072,
+          "retrieval_latency_ms": 0.37086100000124134,
+          "total_latency_ms": 19.586091000001034,
+          "diff_vs_g2e": {
+            "mean": -0.013333333333333334,
+            "ci_low": -0.03333333333333333,
+            "ci_high": 0.006666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": -0.03666666666666667,
+            "ci_low": -0.06,
+            "ci_high": -0.013333333333333334
+          }
+        },
+        "LOO: Replace RRF by Max Fusion": {
+          "test_all10": 0.55,
+          "order_free_prec": 0.9733333333333334,
+          "bytes_per_passage": 3690,
+          "retrieval_latency_ms": 0.5840373333345875,
+          "total_latency_ms": 20.415693000001436,
+          "diff_vs_g2e": {
+            "mean": -0.056666666666666664,
+            "ci_low": -0.09,
+            "ci_high": -0.02666666666666667
+          },
+          "diff_vs_comp": {
+            "mean": -0.08,
+            "ci_low": -0.11333333333333333,
+            "ci_high": -0.04666666666666667
+          }
+        },
+        "LOO: Replace Iterative Text by Single-Shot": {
+          "test_all10": 0.5066666666666667,
+          "order_free_prec": 0.9733333333333334,
+          "bytes_per_passage": 3690,
+          "retrieval_latency_ms": 0.2510709999993802,
+          "total_latency_ms": 0.2510709999993802,
+          "diff_vs_g2e": {
+            "mean": -0.1,
+            "ci_low": -0.14666666666666667,
+            "ci_high": -0.05333333333333334
+          },
+          "diff_vs_comp": {
+            "mean": -0.12333333333333334,
+            "ci_low": -0.16333333333333333,
+            "ci_high": -0.08333333333333333
+          }
+        },
+        "Add-One-In: +BM25 (G2 Single-Shot)": {
+          "test_all10": 0.5066666666666667,
+          "order_free_prec": 0.94,
+          "bytes_per_passage": 2154,
+          "retrieval_latency_ms": 5.650904000000689,
+          "total_latency_ms": 5.650904000000689,
+          "diff_vs_g2e": {
+            "mean": -0.1,
+            "ci_low": -0.14666666666666667,
+            "ci_high": -0.056666666666666664
+          },
+          "diff_vs_comp": {
+            "mean": -0.12333333333333334,
+            "ci_low": -0.16666666666666666,
+            "ci_high": -0.08333333333333333
+          }
+        },
+        "Add-One-In: +Title (Single-Shot)": {
+          "test_all10": 0.45,
+          "order_free_prec": 0.96,
+          "bytes_per_passage": 3072,
+          "retrieval_latency_ms": 0.37086100000124134,
+          "total_latency_ms": 0.37086100000124134,
+          "diff_vs_g2e": {
+            "mean": -0.15666666666666668,
+            "ci_low": -0.2,
+            "ci_high": -0.11333333333333333
+          },
+          "diff_vs_comp": {
+            "mean": -0.18,
+            "ci_low": -0.22333333333333333,
+            "ci_high": -0.13666666666666666
+          }
+        },
+        "Add-One-In: +Iteration (Method E')": {
+          "test_all10": 0.55,
+          "order_free_prec": 0.9,
+          "bytes_per_passage": 1536,
+          "retrieval_latency_ms": 0.28195466666754027,
+          "total_latency_ms": 24.583723333335,
+          "diff_vs_g2e": {
+            "mean": -0.056666666666666664,
+            "ci_low": -0.08666666666666667,
+            "ci_high": -0.03
+          },
+          "diff_vs_comp": {
+            "mean": -0.08,
+            "ci_low": -0.11,
+            "ci_high": -0.05
+          }
+        },
+        "Add-One-In: +Both (Single-Shot Hybrid)": {
+          "test_all10": 0.5066666666666667,
+          "order_free_prec": 0.9733333333333334,
+          "bytes_per_passage": 3690,
+          "retrieval_latency_ms": 0.2510709999993802,
+          "total_latency_ms": 0.2510709999993802,
+          "diff_vs_g2e": {
+            "mean": -0.1,
+            "ci_low": -0.14666666666666667,
+            "ci_high": -0.05333333333333334
+          },
+          "diff_vs_comp": {
+            "mean": -0.12333333333333334,
+            "ci_low": -0.16333333333333333,
+            "ci_high": -0.08333333333333333
+          }
+        },
+        "Optional: Multi-Vector V2 LME": {
+          "test_all10": 0.6366666666666667,
+          "order_free_prec": 0.97,
+          "bytes_per_passage": 9333,
+          "retrieval_latency_ms": 0.6676599999991595,
+          "total_latency_ms": 19.44601900000028,
+          "diff_vs_g2e": {
+            "mean": 0.03,
+            "ci_low": 0.0033333333333333335,
+            "ci_high": 0.056666666666666664
+          },
+          "diff_vs_comp": {
+            "mean": 0.006666666666666667,
+            "ci_low": -0.006666666666666667,
+            "ci_high": 0.02
+          }
+        }
+      }
+    }
+  },
+  "confirmatory_family": {
+    "family_size": 8,
+    "records": [
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "candidate": "Composite Single-Vector Hybrid",
+        "mean_diff": -0.013333333333333334,
+        "ci_low": -0.043333333333333335,
+        "ci_high": 0.016666666666666666,
+        "unadjusted_p": 0.38369348787607405,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "verdict": "NOT SIGNIFICANT (CI spans 0)"
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "candidate": "Multi-Vector V2 LME",
+        "mean_diff": 0.0,
+        "ci_low": -0.03333333333333333,
+        "ci_high": 0.03333333333333333,
+        "unadjusted_p": 1.0,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "verdict": "NOT SIGNIFICANT (CI spans 0)"
+      },
+      {
+        "dataset": "MuSiQue",
+        "candidate": "Whitened First Stage (remove_pc1)",
+        "mean_diff": -0.016666666666666666,
+        "ci_low": -0.05333333333333334,
+        "ci_high": 0.02,
+        "unadjusted_p": 0.37297794283286745,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "verdict": "NOT SIGNIFICANT (CI spans 0)"
+      },
+      {
+        "dataset": "MuSiQue",
+        "candidate": "Composite Single-Vector Hybrid",
+        "mean_diff": 0.016666666666666666,
+        "ci_low": -0.016666666666666666,
+        "ci_high": 0.05333333333333334,
+        "unadjusted_p": 0.3506478897044589,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "verdict": "NOT SIGNIFICANT (CI spans 0)"
+      },
+      {
+        "dataset": "MuSiQue",
+        "candidate": "Multi-Vector V2 LME",
+        "mean_diff": 0.006666666666666667,
+        "ci_low": -0.03,
+        "ci_high": 0.043333333333333335,
+        "unadjusted_p": 0.7215682581373868,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "verdict": "NOT SIGNIFICANT (CI spans 0)"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "candidate": "Whitened First Stage (remove_pc1)",
+        "mean_diff": -0.03333333333333333,
+        "ci_low": -0.06,
+        "ci_high": -0.01,
+        "unadjusted_p": 0.008966380416107755,
+        "holm_p": 0.07173104332886204,
+        "bonferroni_p": 0.07173104332886204,
+        "verdict": "NOMINAL (Unadjusted CI excludes 0, not Holm-sig)"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "candidate": "Composite Single-Vector Hybrid",
+        "mean_diff": 0.023333333333333334,
+        "ci_low": 0.0,
+        "ci_high": 0.04666666666666667,
+        "unadjusted_p": 0.04999579029644097,
+        "holm_p": 0.2999747417786458,
+        "bonferroni_p": 0.39996632237152774,
+        "verdict": "INCONCLUSIVE (CI bound touches 0.00 or p ~ 0.05)"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "candidate": "Multi-Vector V2 LME",
+        "mean_diff": 0.03,
+        "ci_low": 0.0033333333333333335,
+        "ci_high": 0.056666666666666664,
+        "unadjusted_p": 0.027454094532690654,
+        "holm_p": 0.19217866172883458,
+        "bonferroni_p": 0.21963275626152523,
+        "verdict": "NOMINAL (Unadjusted CI excludes 0, not Holm-sig)"
+      }
+    ]
+  },
+  "fusion_scale_check": {
+    "HotpotQA (Distractor)": {
+      "all10_rrf": 0.7833333333333333,
+      "all10_raw_max": 0.7766666666666666,
+      "all10_zscore_max": 0.83,
+      "all10_g2e": 0.7966666666666666,
+      "diff_z_vs_rrf": {
+        "mean": 0.04666666666666667,
+        "ci_low": 0.013333333333333334,
+        "ci_high": 0.08
+      },
+      "diff_raw_vs_rrf": {
+        "mean": -0.006666666666666667,
+        "ci_low": -0.05,
+        "ci_high": 0.03666666666666667
+      },
+      "diff_z_vs_g2e": {
+        "mean": 0.03333333333333333,
+        "ci_low": -0.0033333333333333335,
+        "ci_high": 0.07
+      },
+      "retrieval_latency_ms": 1.2288696666655596,
+      "encoding_latency_ms": 19.00527933333251
+    },
+    "MuSiQue": {
+      "all10_rrf": 0.32,
+      "all10_raw_max": 0.26,
+      "all10_zscore_max": 0.32666666666666666,
+      "all10_g2e": 0.30333333333333334,
+      "diff_z_vs_rrf": {
+        "mean": 0.006666666666666667,
+        "ci_low": -0.023333333333333334,
+        "ci_high": 0.03666666666666667
+      },
+      "diff_raw_vs_rrf": {
+        "mean": -0.06,
+        "ci_low": -0.10333333333333333,
+        "ci_high": -0.016666666666666666
+      },
+      "diff_z_vs_g2e": {
+        "mean": 0.023333333333333334,
+        "ci_low": -0.006666666666666667,
+        "ci_high": 0.056666666666666664
+      },
+      "retrieval_latency_ms": 1.7585343333333487,
+      "encoding_latency_ms": 20.078225666666185
+    },
+    "2WikiMultiHopQA": {
+      "all10_rrf": 0.63,
+      "all10_raw_max": 0.5066666666666667,
+      "all10_zscore_max": 0.6233333333333333,
+      "all10_g2e": 0.6066666666666667,
+      "diff_z_vs_rrf": {
+        "mean": -0.006666666666666667,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.01
+      },
+      "diff_raw_vs_rrf": {
+        "mean": -0.12333333333333334,
+        "ci_low": -0.16333333333333333,
+        "ci_high": -0.08333333333333333
+      },
+      "diff_z_vs_g2e": {
+        "mean": 0.016666666666666666,
+        "ci_low": -0.01,
+        "ci_high": 0.043333333333333335
+      },
+      "retrieval_latency_ms": 0.8290536666663684,
+      "encoding_latency_ms": 19.66551266666708
+    }
+  }
+}

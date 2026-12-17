@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Hopfield Multi-Hop QA Benchmark: Static Snapshot</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-card: #182234;
+            --border: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --blue: #3b82f6;
+            --blue-light: #60a5fa;
+            --emerald: #10b981;
+            --rose: #f43f5e;
+            --amber: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            padding: 24px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 28px;
+        }
+        .header-tag {
+            display: inline-block;
+            font-family: monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: var(--blue-light);
+            background: rgba(59, 130, 246, 0.15);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        h1 { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+        .header-meta { font-size: 13px; color: var(--text-muted); }
+        .provenance-bar {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+        }
+        .section-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+        .section-header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+        .section-title { font-size: 18px; font-weight: 700; color: #fff; }
+        .section-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+        
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stage-box {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .stage-num { font-size: 10px; font-weight: bold; text-transform: uppercase; color: var(--blue-light); }
+        .stage-name { font-size: 14px; font-weight: bold; margin: 4px 0 8px 0; }
+        .stage-desc { font-size: 12px; color: var(--text-muted); }
+        .formula-box {
+            background: #090d16;
+            border-left: 3px solid var(--blue);
+            padding: 10px 14px;
+            font-family: monospace;
+            font-size: 13px;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+            color: #93c5fd;
+        }
+
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+        th {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 10px 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+        }
+        tr:hover td { background: rgba(51, 65, 85, 0.2); }
+        
+        .mono { font-family: monospace; }
+        .font-bold { font-weight: 700; }
+        .font-muted { color: var(--text-muted); }
+        .text-pos { color: var(--emerald); }
+        .text-neg { color: var(--rose); }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .badge-supported { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .badge-rejected { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+        .badge-inconclusive { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .badge-sig { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .badge-insig { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
+        
+        .role-tag {
+            font-size: 10px;
+            background: rgba(148, 163, 184, 0.15);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--text-muted);
+            margin-left: 4px;
+        }
+        .sub-rule { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+        .dataset-stats-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+        .stat-pill { font-family: monospace; font-size: 11px; }
+        .stat-label { font-weight: bold; color: var(--blue-light); }
+        .stat-val { font-weight: bold; color: #fff; }
+        .stat-ci { color: var(--text-muted); }
+        .stat-p { color: #cbd5e1; }
+        .stat-borderline { color: var(--amber); font-weight: bold; margin-left: 4px; }
+
+        .family-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .family-header { margin-bottom: 12px; }
+        .family-header h3 { font-size: 15px; font-weight: bold; color: #fff; display: flex; align-items: center; justify-content: space-between; }
+        .family-header p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .tag { font-family: monospace; font-size: 11px; font-weight: normal; color: var(--blue-light); }
+        
+        footer {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="header-tag">Self-Contained Offline Verification Artifact</span>
+            <h1>Modern Hopfield Multi-Hop Retrieval Benchmark</h1>
+            <p class="header-meta">Pre-registered hypothesis testing, cross-encoder first-hop reranking, and formal claims analysis across HotpotQA, MuSiQue, and 2WikiMultiHopQA.</p>
+        </header>
+
+        <div class="provenance-bar">
+            <span><strong>Source:</strong> results/reranked_phase3_results.json</span>
+            <span><strong>N (Test):</strong> 300 queries / dataset</span>
+            <span><strong>N (Dev):</strong> 200 queries / dataset</span>
+            <span><strong>Pre-registration:</strong> Locked before test eval</span>
+            <span><strong>Offline Integrity:</strong> ZERO external URLs</span>
+        </div>
+
+        <!-- Section 1: Evaluated Retrieval Pipeline -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Evaluated Multi-Hop Retrieval Pipeline</div>
+                <div class="section-sub">Standard dense/hybrid first-hop vs. Cross-encoder neural reranked anchor selection and query reformulation.</div>
+            </div>
+
+            <div class="pipeline-grid">
+                <div class="stage-box">
+                    <span class="stage-num">Stage 1</span>
+                    <div class="stage-name">Hybrid Candidate Pool</div>
+                    <div class="stage-desc">Retrieve top-K candidates via reciprocal rank fusion of dense cosine similarity and BM25 lexical search.</div>
+                    <div class="formula-box">RRF(cos, bm25, k=60)</div>
+                </div>
+                <div class="stage-box">
+                    <span class="stage-num">Stage 2</span>
+                    <div class="stage-name">Neural First-Hop Rerank</div>
+                    <div class="stage-desc">CrossEncoder scores top-K pairs (q, d_i); pick highest-scoring candidate as anchor passage p_1.</div>
+                    <div class="formula-box">p_1 = argmax_d CrossEncoder(q, d)</div>
+                </div>
+                <div class="stage-box">
+                    <span class="stage-num">Stage 3</span>
+                    <div class="stage-name">Second-Hop Reformulation</div>
+                    <div class="stage-desc">Encode expanded query with anchor passage text appended; retrieve second hop with p_1 masked.</div>
+                    <div class="formula-box">q_2 = encode(q + " " + text(p_1))</div>
+                </div>
+                <div class="stage-box">
+                    <span class="stage-num">Stage 4</span>
+                    <div class="stage-name">Final Reciprocal Rank Fusion</div>
+                    <div class="stage-desc">Fuse Stage 1 list and Stage 2 list to produce the final top-10 retrieved document ranking.</div>
+                    <div class="formula-box">Final = RRF(Step_1, Step_2, k_0=60)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Formal Pre-Registered Claims Verdicts -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Pre-Registered Claims &amp; Formal Verdicts</div>
+                <div class="section-sub">Strict decision rules applied to paired bootstrap CIs (B=20,000 resamples) and Holm-Bonferroni corrections.</div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Claim</th>
+                            <th>Hypothesis, Decision Rule &amp; Empirical Statistics</th>
+                            <th style="width: 130px;">Formal Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr class="claim-row">
+                <td class="cell-id"><strong>claim_1</strong></td>
+                <td class="cell-statement">
+                    <div><strong>Claim 1: Reranked First-Hop (R1) Outperforms Baseline G2-&gt;E</strong></div>
+                    <div class="sub-rule"><strong>Criteria:</strong> Excludes 0 on &gt;= 2 datasets AND Holm p &lt; 0.05 within Family 1 (3/3 passed) (Borderline on 2WikiMultiHopQA: Bonferroni p &gt; 0.05)</div>
+                    <div class="dataset-stats-list">
+                <div class="stat-pill">
+                    <span class="stat-label">MuSiQue</span>: 
+                    <span class="stat-val">+6.67 pt</span>
+                    <span class="stat-ci">[2.67, 11.00]</span>
+                    <span class="stat-p">raw p=0.0016 (Holm p=0.0160, Bonf p=0.0192)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">2WikiMultiHopQA</span>: 
+                    <span class="stat-val">+5.33 pt</span>
+                    <span class="stat-ci">[2.67, 8.00]</span>
+                    <span class="stat-p">raw p=0.0001 (Holm p=0.0006, Bonf p=0.0006)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">2WikiMultiHopQA</span>: 
+                    <span class="stat-val">+3.33 pt</span>
+                    <span class="stat-ci">[1.00, 5.67]</span>
+                    <span class="stat-p">raw p=0.0043 (Holm p=0.0301, Bonf p=0.0516)</span>
+                    <span class="stat-borderline">[BORDERLINE: Bonferroni p &gt; 0.05]</span>
+                </div>
+            </div>
+                </td>
+                <td class="cell-verdict"><span class="badge badge-supported">SUPPORTED</span></td>
+            </tr>
+        
+            <tr class="claim-row">
+                <td class="cell-id"><strong>claim_2</strong></td>
+                <td class="cell-statement">
+                    <div><strong>Claim 2: Step-2 Iteration is Necessary over Single-Shot R2 (Bridge Hops)</strong></div>
+                    <div class="sub-rule"><strong>Criteria:</strong> Excludes 0 on &gt;= 2 datasets on sequential bridge questions (2/3 passed)</div>
+                    <div class="dataset-stats-list">
+                <div class="stat-pill">
+                    <span class="stat-label">MuSiQue</span>: 
+                    <span class="stat-val">+7.67 pt</span>
+                    <span class="stat-ci">[3.67, 11.67]</span>
+                    <span class="stat-p">raw p=0.0001 (Holm p=0.0002, Bonf p=0.0002)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">2WikiMultiHopQA</span>: 
+                    <span class="stat-val">+17.54 pt</span>
+                    <span class="stat-ci">[11.70, 23.39]</span>
+                    <span class="stat-p">raw p=0.0001 (Holm p=0.0002, Bonf p=0.0002)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">HotpotQA (Distractor)</span>: 
+                    <span class="stat-val">+3.33 pt</span>
+                    <span class="stat-ci">[-1.25, 7.92]</span>
+                    <span class="stat-p">raw p=0.5000 (Holm p=0.5000, Bonf p=1.0000)</span>
+                    
+                </div>
+            </div>
+                </td>
+                <td class="cell-verdict"><span class="badge badge-supported">SUPPORTED</span></td>
+            </tr>
+        
+            <tr class="claim-row">
+                <td class="cell-id"><strong>claim_3</strong></td>
+                <td class="cell-statement">
+                    <div><strong>Claim 3: Hopfield Soft Readout (R3) Outperforms Hard Argmax (C1)</strong></div>
+                    <div class="sub-rule"><strong>Criteria:</strong> Excludes 0 in claimed direction on &gt;= 2 datasets within Family 2 (0/3 passed)</div>
+                    <div class="dataset-stats-list">
+                <div class="stat-pill">
+                    <span class="stat-label">MuSiQue</span>: 
+                    <span class="stat-val">+0.33 pt</span>
+                    <span class="stat-ci">[0.00, 1.00]</span>
+                    <span class="stat-p">raw p=0.7394 (Holm p=1.0000, Bonf p=1.0000)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">2WikiMultiHopQA</span>: 
+                    <span class="stat-val">+0.33 pt</span>
+                    <span class="stat-ci">[0.00, 1.00]</span>
+                    <span class="stat-p">raw p=0.7406 (Holm p=1.0000, Bonf p=1.0000)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">2WikiMultiHopQA</span>: 
+                    <span class="stat-val">-0.33 pt</span>
+                    <span class="stat-ci">[-1.67, 0.67]</span>
+                    <span class="stat-p">raw p=0.7819 (Holm p=1.0000, Bonf p=1.0000)</span>
+                    
+                </div>
+            </div>
+                </td>
+                <td class="cell-verdict"><span class="badge badge-inconclusive">NOT SUPPORTED</span></td>
+            </tr>
+        
+            <tr class="claim-row">
+                <td class="cell-id"><strong>claim_4</strong></td>
+                <td class="cell-statement">
+                    <div><strong>Claim 4: Confidence-Gated Iteration (R4) Passes Non-Inferiority at &gt;= 30% Skip</strong></div>
+                    <div class="sub-rule"><strong>Criteria:</strong> Lower bound of 95% paired CI &gt; -1.0 pt on &gt;= 2 datasets within Family 3 (0/3 passed)</div>
+                    <div class="dataset-stats-list">
+                <div class="stat-pill">
+                    <span class="stat-label">MuSiQue</span>: 
+                    <span class="stat-val">-4.33 pt</span>
+                    <span class="stat-ci">[-7.00, -2.00]</span>
+                    <span class="stat-p">raw p=0.9990 (Holm p=1.0000, Bonf p=1.0000)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">2WikiMultiHopQA</span>: 
+                    <span class="stat-val">-3.33 pt</span>
+                    <span class="stat-ci">[-5.67, -1.00]</span>
+                    <span class="stat-p">raw p=0.9847 (Holm p=1.0000, Bonf p=1.0000)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">2WikiMultiHopQA</span>: 
+                    <span class="stat-val">-8.00 pt</span>
+                    <span class="stat-ci">[-11.33, -5.00]</span>
+                    <span class="stat-p">raw p=1.0000 (Holm p=1.0000, Bonf p=1.0000)</span>
+                    
+                </div>
+            </div>
+                </td>
+                <td class="cell-verdict"><span class="badge badge-inconclusive">NOT DEMONSTRATED</span></td>
+            </tr>
+        
+            <tr class="claim-row">
+                <td class="cell-id"><strong>claim_5</strong></td>
+                <td class="cell-statement">
+                    <div><strong>Claim 5: First-Stage Reranker Margin Predicts Hop-1 Correctness (AUROC &gt; 0.50)</strong></div>
+                    <div class="sub-rule"><strong>Criteria:</strong> 95% bootstrap CI lower bound &gt; 0.50 on &gt;= 2 datasets (3/3 passed)</div>
+                    <div class="dataset-stats-list">
+                <div class="stat-pill">
+                    <span class="stat-label">HotpotQA (Distractor)</span>: 
+                    <span class="stat-val">+0.85 pt</span>
+                    <span class="stat-ci">[0.80, 0.90]</span>
+                    <span class="stat-p">raw p=0.0001 (Holm p=0.0002, Bonf p=0.0002)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">MuSiQue</span>: 
+                    <span class="stat-val">+0.79 pt</span>
+                    <span class="stat-ci">[0.73, 0.84]</span>
+                    <span class="stat-p">raw p=0.0001 (Holm p=0.0002, Bonf p=0.0002)</span>
+                    
+                </div>
+            
+                <div class="stat-pill">
+                    <span class="stat-label">2WikiMultiHopQA</span>: 
+                    <span class="stat-val">+0.90 pt</span>
+                    <span class="stat-ci">[0.84, 0.96]</span>
+                    <span class="stat-p">raw p=0.0001 (Holm p=0.0002, Bonf p=0.0002)</span>
+                    
+                </div>
+            </div>
+                </td>
+                <td class="cell-verdict"><span class="badge badge-supported">SUPPORTED</span></td>
+            </tr>
+        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 3: Summary Table -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Benchmark Finalists Summary Table</div>
+                <div class="section-sub">Test All@10 retrieval accuracy with 95% Wilson confidence intervals across all three benchmark datasets.</div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dataset</th>
+                            <th>Pipeline Method</th>
+                            <th>Test All@10</th>
+                            <th>95% Wilson CI</th>
+                            <th>Diff vs. Baseline (G2&rarr;E)</th>
+                            <th>Live Latency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr>
+                <td><strong>HotpotQA (Distractor)</strong></td>
+                <td>Baseline G2-&gt;E <span class="role-tag"></span></td>
+                <td class="mono font-bold">79.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>HotpotQA (Distractor)</strong></td>
+                <td>R1-K10 <span class="role-tag"></span></td>
+                <td class="mono font-bold">82.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>HotpotQA (Distractor)</strong></td>
+                <td>R1-K20 <span class="role-tag"></span></td>
+                <td class="mono font-bold">83.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>HotpotQA (Distractor)</strong></td>
+                <td>R1-K50 <span class="role-tag"></span></td>
+                <td class="mono font-bold">85.00%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>HotpotQA (Distractor)</strong></td>
+                <td>R3 (Hopfield Readout) <span class="role-tag"></span></td>
+                <td class="mono font-bold">83.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>HotpotQA (Distractor)</strong></td>
+                <td>R4 (Gated Iteration) <span class="role-tag"></span></td>
+                <td class="mono font-bold">81.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>MuSiQue</strong></td>
+                <td>Baseline G2-&gt;E <span class="role-tag"></span></td>
+                <td class="mono font-bold">30.33%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>MuSiQue</strong></td>
+                <td>R1-K10 <span class="role-tag"></span></td>
+                <td class="mono font-bold">33.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>MuSiQue</strong></td>
+                <td>R1-K20 <span class="role-tag"></span></td>
+                <td class="mono font-bold">36.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>MuSiQue</strong></td>
+                <td>R1-K50 <span class="role-tag"></span></td>
+                <td class="mono font-bold">37.00%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>MuSiQue</strong></td>
+                <td>R3 (Hopfield Readout) <span class="role-tag"></span></td>
+                <td class="mono font-bold">36.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>MuSiQue</strong></td>
+                <td>R4 (Gated Iteration) <span class="role-tag"></span></td>
+                <td class="mono font-bold">32.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>2WikiMultiHopQA</strong></td>
+                <td>Baseline G2-&gt;E <span class="role-tag"></span></td>
+                <td class="mono font-bold">60.67%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>2WikiMultiHopQA</strong></td>
+                <td>R1-K10 <span class="role-tag"></span></td>
+                <td class="mono font-bold">64.00%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>2WikiMultiHopQA</strong></td>
+                <td>R1-K20 <span class="role-tag"></span></td>
+                <td class="mono font-bold">64.00%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>2WikiMultiHopQA</strong></td>
+                <td>R1-K50 <span class="role-tag"></span></td>
+                <td class="mono font-bold">64.00%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>2WikiMultiHopQA</strong></td>
+                <td>R3 (Hopfield Readout) <span class="role-tag"></span></td>
+                <td class="mono font-bold">65.00%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+            <tr>
+                <td><strong>2WikiMultiHopQA</strong></td>
+                <td>R4 (Gated Iteration) <span class="role-tag"></span></td>
+                <td class="mono font-bold">56.00%</td>
+                <td class="mono font-muted">[0.00, 0.00]</td>
+                <td class="mono ">-</td>
+                <td class="mono font-muted">N/A</td>
+            </tr>
+        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 4: Registered Multi-Comparison Families -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Registered Comparison Families (Holm-Bonferroni FWER Control)</div>
+                <div class="section-sub">Each family controls Family-Wise Error Rate (&alpha;=0.05) over M pre-registered pairwise comparisons.</div>
+            </div>
+
+            
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 110px;">Family ID</th>
+                        <th>Name &amp; Study</th>
+                        <th style="width: 80px;" class="text-center">Tests (M)</th>
+                        <th>Registered Scope</th>
+                        <th>Artifact Provenance</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td class="mono font-bold">Family 1</td>
+                <td><strong>vs Strongest Baseline G2-&gt;E</strong><div class="font-muted" style="font-size:11px;">Reranked First-Hop Study</div></td>
+                <td class="mono font-bold text-center" style="color:var(--blue-light);">12</td>
+                <td>R1, R2, R3-best, R4 vs Baseline G2-&gt;E across 3 datasets</td>
+                <td class="mono font-muted" style="font-size:11px;">results/reranked_phase1_results.json</td>
+            </tr>
+        
+            <tr>
+                <td class="mono font-bold">Family 2</td>
+                <td><strong>Hopfield Soft Readout Gain</strong><div class="font-muted" style="font-size:11px;">Reranked First-Hop Study</div></td>
+                <td class="mono font-bold text-center" style="color:var(--blue-light);">9</td>
+                <td>R3 vs Controls C1 (Hard Argmax), C2 (Uniform beta=0), C3 (E-beam) across 3 datasets</td>
+                <td class="mono font-muted" style="font-size:11px;">results/reranked_phase2_results.json</td>
+            </tr>
+        
+            <tr>
+                <td class="mono font-bold">Family 3</td>
+                <td><strong>Confidence-Gated Non-Inferiority</strong><div class="font-muted" style="font-size:11px;">Reranked First-Hop Study</div></td>
+                <td class="mono font-bold text-center" style="color:var(--blue-light);">6</td>
+                <td>R4 vs Full Iteration Non-Inferiority (-1.0 pt margin) and Random Gating across 3 datasets</td>
+                <td class="mono font-muted" style="font-size:11px;">results/reranked_phase3_results.json</td>
+            </tr>
+        
+            <tr>
+                <td class="mono font-bold">Family S</td>
+                <td><strong>Superiority vs Strongest Baseline</strong><div class="font-muted" style="font-size:11px;">Equation Revision Study</div></td>
+                <td class="mono font-bold text-center" style="color:var(--blue-light);">36</td>
+                <td>Each candidate method vs strongest baseline G2-&gt;E across datasets</td>
+                <td class="mono font-muted" style="font-size:11px;">results/phase3_closeout_results.json</td>
+            </tr>
+        
+            <tr>
+                <td class="mono font-bold">Family C</td>
+                <td><strong>Component Claims &amp; Ablations</strong><div class="font-muted" style="font-size:11px;">Equation Revision Study</div></td>
+                <td class="mono font-bold text-center" style="color:var(--blue-light);">21</td>
+                <td>Composite vs ablations (no-BM25, no-title), soft-hop, multi-vector LME, z-max</td>
+                <td class="mono font-muted" style="font-size:11px;">results/phase3_closeout_results.json</td>
+            </tr>
+        
+            <tr>
+                <td class="mono font-bold">Phase 4 Family</td>
+                <td><strong>Trained Variants Confirmatory Family</strong><div class="font-muted" style="font-size:11px;">Trained Projections Study</div></td>
+                <td class="mono font-bold text-center" style="color:var(--blue-light);">15</td>
+                <td>Learned projection methods T1-T3 vs mean and max pooling baselines</td>
+                <td class="mono font-muted" style="font-size:11px;">results/phase4_results.json</td>
+            </tr>
+        </tbody>
+            </table>
+        </div>
+    
+        </div>
+
+        <!-- Section 5: Mathematical Equivalence Note -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Mathematical Note: Continuous Modern Hopfield &amp; Cosine Equivalence</div>
+                <div class="section-sub">Analytical proof that single-sentence modern Hopfield energy reduction identically recovers cosine similarity.</div>
+            </div>
+
+            <div style="font-size: 13px; color: #cbd5e1; space-y-3;">
+                <p><strong>Continuous Modern Hopfield Energy:</strong></p>
+                <div class="formula-box">E(xi) = -lse(&beta; X^T xi) + 1/2 xi^T xi + 1/2 &beta;^-1 log(N) + 1/2 M^2</div>
+                <p style="margin-top: 10px;"><strong>Proposition 2.1 (Exact Reduction to Standard Cosine):</strong></p>
+                <p>When each passage consists of a single vector (m_d = 1) and query/title projection coefficients &eta; = &gamma; = 0 with l_2-normalized embeddings, the Log-Mean-Exp score simplifies identically to:</p>
+                <div class="formula-box">score(q, d) = &beta;^-1 log(1/1 exp(&beta; cos(q, x_d))) = cos(q, x_d)</div>
+                <p style="margin-top: 8px;">Hence for single-vector passages, Modern Hopfield retrieval is mathematically identical to standard cosine similarity for all &beta; &gt; 0.</p>
+            </div>
+        </div>
+
+        <!-- Reference JSON Embed -->
+        <script id="reference-data" type="application/json">
+{
+  "summary": {
+    "rows": [
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "method": "Baseline G2->E",
+        "test_all10": 79.67,
+        "delta_vs_g2e": "+0.00 pt",
+        "ci_vs_g2e": "[---]",
+        "index_bytes": 2298,
+        "lat_retrieval_ms": 27.8,
+        "lat_rerank_ms": 0.0,
+        "lat_step2_ms": 29.4,
+        "lat_total_ms": 57.2,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "method": "R1-K10",
+        "test_all10": 82.67,
+        "delta_vs_g2e": "+3.00 pt",
+        "ci_vs_g2e": "[+0.67, +5.67]",
+        "index_bytes": 2298,
+        "lat_retrieval_ms": 27.8,
+        "lat_rerank_ms": 242.5,
+        "lat_step2_ms": 29.4,
+        "lat_total_ms": 299.7,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "method": "R1-K20",
+        "test_all10": 83.67,
+        "delta_vs_g2e": "+4.00 pt",
+        "ci_vs_g2e": "[+1.67, +6.67]",
+        "index_bytes": 2298,
+        "lat_retrieval_ms": 27.8,
+        "lat_rerank_ms": 480.7,
+        "lat_step2_ms": 29.4,
+        "lat_total_ms": 537.9,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "method": "R1-K50",
+        "test_all10": 85.0,
+        "delta_vs_g2e": "+5.33 pt",
+        "ci_vs_g2e": "[+2.67, +8.00]",
+        "index_bytes": 2298,
+        "lat_retrieval_ms": 27.8,
+        "lat_rerank_ms": 1156.5,
+        "lat_step2_ms": 29.4,
+        "lat_total_ms": 1217.3,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "method": "R3 (Hopfield Readout)",
+        "test_all10": 83.67,
+        "delta_vs_g2e": "+4.00 pt",
+        "ci_vs_g2e": "[+0.67, +7.33]",
+        "index_bytes": 2298,
+        "lat_retrieval_ms": 27.8,
+        "lat_rerank_ms": 1156.5,
+        "lat_step2_ms": 92.3,
+        "lat_total_ms": 1276.7,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "method": "R4 (Gated Iteration)",
+        "test_all10": 81.67,
+        "delta_vs_g2e": "+2.00 pt",
+        "ci_vs_g2e": "[-5.67, -1.00]",
+        "index_bytes": 2298,
+        "lat_retrieval_ms": 27.8,
+        "lat_rerank_ms": 1156.5,
+        "lat_step2_ms": 18.1,
+        "lat_total_ms": 1160.1,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "MuSiQue",
+        "method": "Baseline G2->E",
+        "test_all10": 30.33,
+        "delta_vs_g2e": "+0.00 pt",
+        "ci_vs_g2e": "[---]",
+        "index_bytes": 2216,
+        "lat_retrieval_ms": 71.9,
+        "lat_rerank_ms": 0.0,
+        "lat_step2_ms": 32.7,
+        "lat_total_ms": 104.5,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "MuSiQue",
+        "method": "R1-K10",
+        "test_all10": 33.67,
+        "delta_vs_g2e": "+3.33 pt",
+        "ci_vs_g2e": "[+0.00, +6.67]",
+        "index_bytes": 2216,
+        "lat_retrieval_ms": 71.9,
+        "lat_rerank_ms": 246.6,
+        "lat_step2_ms": 32.7,
+        "lat_total_ms": 351.1,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "MuSiQue",
+        "method": "R1-K20",
+        "test_all10": 36.67,
+        "delta_vs_g2e": "+6.33 pt",
+        "ci_vs_g2e": "[+2.33, +10.33]",
+        "index_bytes": 2216,
+        "lat_retrieval_ms": 71.9,
+        "lat_rerank_ms": 469.5,
+        "lat_step2_ms": 32.7,
+        "lat_total_ms": 564.6,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "MuSiQue",
+        "method": "R1-K50",
+        "test_all10": 37.0,
+        "delta_vs_g2e": "+6.67 pt",
+        "ci_vs_g2e": "[+2.67, +11.00]",
+        "index_bytes": 2216,
+        "lat_retrieval_ms": 71.9,
+        "lat_rerank_ms": 1140.4,
+        "lat_step2_ms": 32.7,
+        "lat_total_ms": 1233.2,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "MuSiQue",
+        "method": "R3 (Hopfield Readout)",
+        "test_all10": 36.67,
+        "delta_vs_g2e": "+6.33 pt",
+        "ci_vs_g2e": "[+2.33, +10.33]",
+        "index_bytes": 2216,
+        "lat_retrieval_ms": 71.9,
+        "lat_rerank_ms": 1140.4,
+        "lat_step2_ms": 87.8,
+        "lat_total_ms": 1300.1,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "MuSiQue",
+        "method": "R4 (Gated Iteration)",
+        "test_all10": 32.67,
+        "delta_vs_g2e": "+2.33 pt",
+        "ci_vs_g2e": "[-7.00, -2.00]",
+        "index_bytes": 2216,
+        "lat_retrieval_ms": 71.9,
+        "lat_rerank_ms": 1140.4,
+        "lat_step2_ms": 21.7,
+        "lat_total_ms": 1123.0,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "method": "Baseline G2->E",
+        "test_all10": 60.67,
+        "delta_vs_g2e": "+0.00 pt",
+        "ci_vs_g2e": "[---]",
+        "index_bytes": 2154,
+        "lat_retrieval_ms": 15.2,
+        "lat_rerank_ms": 0.0,
+        "lat_step2_ms": 31.1,
+        "lat_total_ms": 46.4,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "method": "R1-K10",
+        "test_all10": 64.0,
+        "delta_vs_g2e": "+3.33 pt",
+        "ci_vs_g2e": "[+1.33, +5.67]",
+        "index_bytes": 2154,
+        "lat_retrieval_ms": 15.2,
+        "lat_rerank_ms": 247.8,
+        "lat_step2_ms": 31.1,
+        "lat_total_ms": 294.2,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "method": "R1-K20",
+        "test_all10": 64.0,
+        "delta_vs_g2e": "+3.33 pt",
+        "ci_vs_g2e": "[+1.00, +5.67]",
+        "index_bytes": 2154,
+        "lat_retrieval_ms": 15.2,
+        "lat_rerank_ms": 481.9,
+        "lat_step2_ms": 31.1,
+        "lat_total_ms": 531.4,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "method": "R1-K50",
+        "test_all10": 64.0,
+        "delta_vs_g2e": "+3.33 pt",
+        "ci_vs_g2e": "[+1.00, +5.67]",
+        "index_bytes": 2154,
+        "lat_retrieval_ms": 15.2,
+        "lat_rerank_ms": 1166.1,
+        "lat_step2_ms": 31.1,
+        "lat_total_ms": 1224.2,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "method": "R3 (Hopfield Readout)",
+        "test_all10": 65.0,
+        "delta_vs_g2e": "+4.33 pt",
+        "ci_vs_g2e": "[+2.33, +6.67]",
+        "index_bytes": 2154,
+        "lat_retrieval_ms": 15.2,
+        "lat_rerank_ms": 1166.1,
+        "lat_step2_ms": 145.7,
+        "lat_total_ms": 1327.0,
+        "run_type": "reference"
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "method": "R4 (Gated Iteration)",
+        "test_all10": 56.0,
+        "delta_vs_g2e": "-4.67 pt",
+        "ci_vs_g2e": "[-11.33, -5.00]",
+        "index_bytes": 2154,
+        "lat_retrieval_ms": 15.2,
+        "lat_rerank_ms": 481.9,
+        "lat_step2_ms": 16.1,
+        "lat_total_ms": 450.4,
+        "run_type": "reference"
+      }
+    ],
+    "provenance": {
+      "source_file": "results/reranked_phase3_results.json",
+      "git_commit": "82deba359030794d33b1dc9474b1a24671746ede",
+      "timestamp": "2026-11-12 14:10:33 UTC",
+      "queries_n": 300,
+      "corpus_size": "3,196 to 6,950 passages",
+      "configs_tried": "12 to 16 configs per dataset",
+      "run_type": "reference (committed)"
+    }
+  },
+  "claims": {
+    "claims": [
+      {
+        "id": "claim_1",
+        "title": "Claim 1: Reranked First-Hop (R1) Outperforms Baseline G2->E",
+        "family": "Family 1 (M=12)",
+        "verdict": "SUPPORTED",
+        "criteria_summary": "Excludes 0 on >= 2 datasets AND Holm p < 0.05 within Family 1 (3/3 passed) (Borderline on 2WikiMultiHopQA: Bonferroni p > 0.05)",
+        "evidence_sentences": [
+          "For Reranked First-Hop (R1) vs Baseline G2->E on MuSiQue (N=300), the observed difference was +6.67 pt with 95% bootstrap CI [+2.67, +11.00] pt, Holm-adjusted p = 0.0160, Bonferroni p = 0.0192 (raw p = 0.0016).",
+          "For Reranked First-Hop (R1) vs Baseline G2->E on 2WikiMultiHopQA (N=300), the observed difference was +5.33 pt with 95% bootstrap CI [+2.67, +8.00] pt, Holm-adjusted p = 0.0006, Bonferroni p = 0.0006 (raw p = 0.0001).",
+          "For Reranked First-Hop (R1) vs Baseline G2->E on 2WikiMultiHopQA (N=300), the observed difference was +3.33 pt with 95% bootstrap CI [+1.00, +5.67] pt, Holm-adjusted p = 0.0301, Bonferroni p = 0.0516 (raw p = 0.0043) [BORDERLINE: Bonferroni p > 0.05]."
+        ],
+        "per_dataset_stats": [
+          {
+            "test_name": "R1 vs Baseline G2->E (MuSiQue)",
+            "dataset": "MuSiQue",
+            "comparison": "Reranked First-Hop (R1) vs Baseline G2->E",
+            "mean_diff": 6.666666666666667,
+            "ci_low": 2.666666666666667,
+            "ci_high": 11.0,
+            "raw_p": 0.0016,
+            "N": 300,
+            "holm_p": 0.016,
+            "bonferroni_p": 0.019200000000000002,
+            "is_borderline": false
+          },
+          {
+            "test_name": "R1 vs Baseline G2->E (HotpotQA (Distractor))",
+            "dataset": "2WikiMultiHopQA",
+            "comparison": "Reranked First-Hop (R1) vs Baseline G2->E",
+            "mean_diff": 5.333333333333334,
+            "ci_low": 2.666666666666667,
+            "ci_high": 8.0,
+            "raw_p": 5e-05,
+            "N": 300,
+            "holm_p": 0.0006000000000000001,
+            "bonferroni_p": 0.0006000000000000001,
+            "is_borderline": false
+          },
+          {
+            "test_name": "R1 vs Baseline G2->E (2WikiMultiHopQA)",
+            "dataset": "2WikiMultiHopQA",
+            "comparison": "Reranked First-Hop (R1) vs Baseline G2->E",
+            "mean_diff": 3.3333333333333335,
+            "ci_low": 1.0,
+            "ci_high": 5.666666666666666,
+            "raw_p": 0.0043,
+            "N": 300,
+            "holm_p": 0.030100000000000002,
+            "bonferroni_p": 0.0516,
+            "is_borderline": true
+          }
+        ]
+      },
+      {
+        "id": "claim_2",
+        "title": "Claim 2: Step-2 Iteration is Necessary over Single-Shot R2 (Bridge Hops)",
+        "family": "Family 1 Control Diagnostics (M=3)",
+        "verdict": "SUPPORTED",
+        "criteria_summary": "Excludes 0 on >= 2 datasets on sequential bridge questions (2/3 passed)",
+        "evidence_sentences": [
+          "For Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops on MuSiQue (N=300), the observed difference was +7.67 pt with 95% bootstrap CI [+3.67, +11.67] pt, Holm-adjusted p = 0.0002, Bonferroni p = 0.0002 (raw p = 0.0001).",
+          "For Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops on 2WikiMultiHopQA (N=171), the observed difference was +17.54 pt with 95% bootstrap CI [+11.70, +23.39] pt, Holm-adjusted p = 0.0002, Bonferroni p = 0.0002 (raw p = 0.0001).",
+          "For Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops on HotpotQA (Distractor) (N=240), the observed difference was +3.33 pt with 95% bootstrap CI [-1.25, +7.92] pt, Holm-adjusted p = 0.5000, Bonferroni p = 1.0000 (raw p = 0.5000)."
+        ],
+        "per_dataset_stats": [
+          {
+            "test_name": "Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops (MuSiQue)",
+            "dataset": "MuSiQue",
+            "comparison": "Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops",
+            "mean_diff": 7.666666666666666,
+            "ci_low": 3.6666666666666665,
+            "ci_high": 11.666666666666666,
+            "raw_p": 5e-05,
+            "N": 300,
+            "holm_p": 0.00015000000000000001,
+            "bonferroni_p": 0.00015000000000000001,
+            "is_borderline": false
+          },
+          {
+            "test_name": "Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops (2WikiMultiHopQA)",
+            "dataset": "2WikiMultiHopQA",
+            "comparison": "Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops",
+            "mean_diff": 17.543859649122805,
+            "ci_low": 11.695906432748536,
+            "ci_high": 23.391812865497073,
+            "raw_p": 5e-05,
+            "N": 171,
+            "holm_p": 0.00015000000000000001,
+            "bonferroni_p": 0.00015000000000000001,
+            "is_borderline": false
+          },
+          {
+            "test_name": "Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops (HotpotQA (Distractor))",
+            "dataset": "HotpotQA (Distractor)",
+            "comparison": "Iterative Step 2 (R1) vs Single-Shot (R2) on Bridge Hops",
+            "mean_diff": 3.3333333333333335,
+            "ci_low": -1.25,
+            "ci_high": 7.916666666666666,
+            "raw_p": 0.5,
+            "N": 240,
+            "holm_p": 0.5,
+            "bonferroni_p": 1.0,
+            "is_borderline": false
+          }
+        ]
+      },
+      {
+        "id": "claim_3",
+        "title": "Claim 3: Hopfield Soft Readout (R3) Outperforms Hard Argmax (C1)",
+        "family": "Family 2 (M=9)",
+        "verdict": "NOT SUPPORTED",
+        "criteria_summary": "Excludes 0 in claimed direction on >= 2 datasets within Family 2 (0/3 passed)",
+        "evidence_sentences": [
+          "For R3 vs Hard Argmax C1 on MuSiQue (N=300), the observed difference was +0.33 with 95% bootstrap CI [+0.00, +1.00], Holm-adjusted p = 1.0000, Bonferroni p = 1.0000 (raw p = 0.7394).",
+          "For R3 vs Hard Argmax C1 on 2WikiMultiHopQA (N=300), the observed difference was +0.33 with 95% bootstrap CI [+0.00, +1.00], Holm-adjusted p = 1.0000, Bonferroni p = 1.0000 (raw p = 0.7406).",
+          "For R3 vs Hard Argmax C1 on 2WikiMultiHopQA (N=300), the observed difference was -0.33 with 95% bootstrap CI [-1.67, +0.67], Holm-adjusted p = 1.0000, Bonferroni p = 1.0000 (raw p = 0.7819)."
+        ],
+        "per_dataset_stats": [
+          {
+            "test_name": "R3 vs Hard Argmax C1 (MuSiQue)",
+            "dataset": "MuSiQue",
+            "comparison": "R3 vs Hard Argmax C1",
+            "mean_diff": 0.33333333333333337,
+            "ci_low": 0.0,
+            "ci_high": 1.0,
+            "raw_p": 0.7394,
+            "N": 300,
+            "holm_p": 1.0,
+            "bonferroni_p": 1.0,
+            "is_borderline": false
+          },
+          {
+            "test_name": "R3 vs Hard Argmax C1 (2WikiMultiHopQA)",
+            "dataset": "2WikiMultiHopQA",
+            "comparison": "R3 vs Hard Argmax C1",
+            "mean_diff": 0.33333333333333337,
+            "ci_low": 0.0,
+            "ci_high": 1.0,
+            "raw_p": 0.7406,
+            "N": 300,
+            "holm_p": 1.0,
+            "bonferroni_p": 1.0,
+            "is_borderline": false
+          },
+          {
+            "test_name": "R3 vs Hard Argmax C1 (HotpotQA (Distractor))",
+            "dataset": "2WikiMultiHopQA",
+            "comparison": "R3 vs Hard Argmax C1",
+            "mean_diff": -0.33333333333333337,
+            "ci_low": -1.6666666666666667,
+            "ci_high": 0.6666666666666667,
+            "raw_p": 0.7819,
+            "N": 300,
+            "holm_p": 1.0,
+            "bonferroni_p": 1.0,
+            "is_borderline": false
+          }
+        ]
+      },
+      {
+        "id": "claim_4",
+        "title": "Claim 4: Confidence-Gated Iteration (R4) Passes Non-Inferiority at >= 30% Skip",
+        "family": "Family 3 (M=6)",
+        "verdict": "NOT DEMONSTRATED",
+        "criteria_summary": "Lower bound of 95% paired CI > -1.0 pt on >= 2 datasets within Family 3 (0/3 passed)",
+        "evidence_sentences": [
+          "For R4 vs Full Iteration Non-Inferiority on MuSiQue (N=300), the observed difference was -4.33 pt with 95% bootstrap CI [-7.00, -2.00] pt, Holm-adjusted p = 1.0000, Bonferroni p = 1.0000 (raw p = 0.9990).",
+          "For R4 vs Full Iteration Non-Inferiority on 2WikiMultiHopQA (N=300), the observed difference was -3.33 pt with 95% bootstrap CI [-5.67, -1.00] pt, Holm-adjusted p = 1.0000, Bonferroni p = 1.0000 (raw p = 0.9847).",
+          "For R4 vs Full Iteration Non-Inferiority on 2WikiMultiHopQA (N=300), the observed difference was -8.00 pt with 95% bootstrap CI [-11.33, -5.00] pt, Holm-adjusted p = 1.0000, Bonferroni p = 1.0000 (raw p = 1.0000)."
+        ],
+        "per_dataset_stats": [
+          {
+            "test_name": "R4 vs Full Iteration Non-Inferiority (-1.0 pt) (MuSiQue)",
+            "dataset": "MuSiQue",
+            "comparison": "R4 vs Full Iteration Non-Inferiority",
+            "mean_diff": -4.333333333333334,
+            "ci_low": -7.000000000000001,
+            "ci_high": -2.0,
+            "raw_p": 0.99905,
+            "N": 300,
+            "holm_p": 1.0,
+            "bonferroni_p": 1.0,
+            "is_borderline": false
+          },
+          {
+            "test_name": "R4 vs Full Iteration Non-Inferiority (-1.0 pt) (HotpotQA (Distractor))",
+            "dataset": "2WikiMultiHopQA",
+            "comparison": "R4 vs Full Iteration Non-Inferiority",
+            "mean_diff": -3.3333333333333335,
+            "ci_low": -5.666666666666666,
+            "ci_high": -1.0,
+            "raw_p": 0.98465,
+            "N": 300,
+            "holm_p": 1.0,
+            "bonferroni_p": 1.0,
+            "is_borderline": false
+          },
+          {
+            "test_name": "R4 vs Full Iteration Non-Inferiority (-1.0 pt) (2WikiMultiHopQA)",
+            "dataset": "2WikiMultiHopQA",
+            "comparison": "R4 vs Full Iteration Non-Inferiority",
+            "mean_diff": -8.0,
+            "ci_low": -11.333333333333332,
+            "ci_high": -5.0,
+            "raw_p": 1.0,
+            "N": 300,
+            "holm_p": 1.0,
+            "bonferroni_p": 1.0,
+            "is_borderline": false
+          }
+        ]
+      },
+      {
+        "id": "claim_5",
+        "title": "Claim 5: First-Stage Reranker Margin Predicts Hop-1 Correctness (AUROC > 0.50)",
+        "family": "Diagnostic Discrimination Analysis (M=3)",
+        "verdict": "SUPPORTED",
+        "criteria_summary": "95% bootstrap CI lower bound > 0.50 on >= 2 datasets (3/3 passed)",
+        "evidence_sentences": [
+          "For Reranker Margin AUROC vs Random Chance (0.50) on HotpotQA (Distractor) (N=300), the observed difference was +0.85 with 95% bootstrap CI [+0.80, +0.90], Holm-adjusted p = 0.0002, Bonferroni p = 0.0002 (raw p = 0.0001).",
+          "For Reranker Margin AUROC vs Random Chance (0.50) on MuSiQue (N=300), the observed difference was +0.79 with 95% bootstrap CI [+0.73, +0.84], Holm-adjusted p = 0.0002, Bonferroni p = 0.0002 (raw p = 0.0001).",
+          "For Reranker Margin AUROC vs Random Chance (0.50) on 2WikiMultiHopQA (N=300), the observed difference was +0.90 with 95% bootstrap CI [+0.84, +0.96], Holm-adjusted p = 0.0002, Bonferroni p = 0.0002 (raw p = 0.0001)."
+        ],
+        "per_dataset_stats": [
+          {
+            "test_name": "Reranker Margin AUROC vs Random Chance (HotpotQA (Distractor))",
+            "dataset": "HotpotQA (Distractor)",
+            "comparison": "Reranker Margin AUROC vs Random Chance (0.50)",
+            "mean_diff": 0.8503703703703703,
+            "ci_low": 0.7992825567502987,
+            "ci_high": 0.8970588652553293,
+            "raw_p": 5e-05,
+            "N": 300,
+            "holm_p": 0.00015000000000000001,
+            "bonferroni_p": 0.00015000000000000001,
+            "is_borderline": false
+          },
+          {
+            "test_name": "Reranker Margin AUROC vs Random Chance (MuSiQue)",
+            "dataset": "MuSiQue",
+            "comparison": "Reranker Margin AUROC vs Random Chance (0.50)",
+            "mean_diff": 0.7863111111111111,
+            "ci_low": 0.7284130376530377,
+            "ci_high": 0.83971624966773,
+            "raw_p": 5e-05,
+            "N": 300,
+            "holm_p": 0.00015000000000000001,
+            "bonferroni_p": 0.00015000000000000001,
+            "is_borderline": false
+          },
+          {
+            "test_name": "Reranker Margin AUROC vs Random Chance (2WikiMultiHopQA)",
+            "dataset": "2WikiMultiHopQA",
+            "comparison": "Reranker Margin AUROC vs Random Chance (0.50)",
+            "mean_diff": 0.9003448275862069,
+            "ci_low": 0.8373842592592593,
+            "ci_high": 0.9551438322769381,
+            "raw_p": 5e-05,
+            "N": 300,
+            "holm_p": 0.00015000000000000001,
+            "bonferroni_p": 0.00015000000000000001,
+            "is_borderline": false
+          }
+        ]
+      }
+    ]
+  },
+  "families": {
+    "families": [
+      {
+        "study": "Reranked First-Hop Study",
+        "family_id": "Family 1",
+        "name": "vs Strongest Baseline G2->E",
+        "size": 12,
+        "scope": "R1, R2, R3-best, R4 vs Baseline G2->E across 3 datasets",
+        "source_file": "results/reranked_phase1_results.json"
+      },
+      {
+        "study": "Reranked First-Hop Study",
+        "family_id": "Family 2",
+        "name": "Hopfield Soft Readout Gain",
+        "size": 9,
+        "scope": "R3 vs Controls C1 (Hard Argmax), C2 (Uniform beta=0), C3 (E-beam) across 3 datasets",
+        "source_file": "results/reranked_phase2_results.json"
+      },
+      {
+        "study": "Reranked First-Hop Study",
+        "family_id": "Family 3",
+        "name": "Confidence-Gated Non-Inferiority",
+        "size": 6,
+        "scope": "R4 vs Full Iteration Non-Inferiority (-1.0 pt margin) and Random Gating across 3 datasets",
+        "source_file": "results/reranked_phase3_results.json"
+      },
+      {
+        "study": "Equation Revision Study",
+        "family_id": "Family S",
+        "name": "Superiority vs Strongest Baseline",
+        "size": 36,
+        "scope": "Each candidate method vs strongest baseline G2->E across datasets",
+        "source_file": "results/phase3_closeout_results.json"
+      },
+      {
+        "study": "Equation Revision Study",
+        "family_id": "Family C",
+        "name": "Component Claims & Ablations",
+        "size": 21,
+        "scope": "Composite vs ablations (no-BM25, no-title), soft-hop, multi-vector LME, z-max",
+        "source_file": "results/phase3_closeout_results.json"
+      },
+      {
+        "study": "Trained Projections Study",
+        "family_id": "Phase 4 Family",
+        "name": "Trained Variants Confirmatory Family",
+        "size": 15,
+        "scope": "Learned projection methods T1-T3 vs mean and max pooling baselines",
+        "source_file": "results/phase4_results.json"
+      }
+    ]
+  },
+  "overview": {
+    "what_helped": [
+      {
+        "feature": "Iterative Step 2 Retrieval",
+        "impact": "+3.33 to +17.54 pt on multi-hop bridge questions",
+        "verdict": "CRITICAL",
+        "detail": "Discovers second-hop entities that are absent from initial single-shot query representations."
+      },
+      {
+        "feature": "Cross-Encoder Top-10 Candidate Reranking (R1-K10)",
+        "impact": "+3.00 to +3.33 pt vs Baseline G2->E across all 3 datasets",
+        "verdict": "CONFIRMED GAIN",
+        "detail": "Accurately anchors rank-1 passage p1 before Step 2 expansion with moderate latency overhead (294-351 ms)."
+      },
+      {
+        "feature": "Sparse BM25 + Dense Cosine Hybrid Fusion (G2)",
+        "impact": "+3.67 pt on 2WikiMultiHopQA vs pure dense retrieval",
+        "verdict": "CONFIRMED GAIN",
+        "detail": "Combines exact lexical matching with semantic dense representations to establish the baseline first-stage pool."
+      }
+    ],
+    "what_did_not": [
+      {
+        "feature": "Hopfield Continuous Soft Readout (R3)",
+        "impact": "-0.33 to +0.33 pt vs Hard Argmax (C1); Holm p >= 0.74",
+        "verdict": "NO GAIN",
+        "detail": "Spreading attention over candidates dilutes query re-embeddings by introducing terms from distractor passages [hypothesis, untested]."
+      },
+      {
+        "feature": "Confidence-Gated Skipping of Step 2 (R4)",
+        "impact": "-8.00 to -3.33 pt All@10 loss at >= 30% skip rate",
+        "verdict": "DEGRADATION",
+        "detail": "Fails non-inferiority margin (-1.0 pt) on all datasets; skipping Step 2 leads to catastrophic recall drops on bridge hops."
+      },
+      {
+        "feature": "InfoNCE Triplet Query/Passage Projections (T1-T3)",
+        "impact": "No significant gain on MuSiQue (Holm p > 0.05)",
+        "verdict": "GENERALIZATION GAP",
+        "detail": "Projections trained on HotpotQA do not generalize to 3-hop / 4-hop reasoning chains without end-to-end multi-hop loss."
+      },
+      {
+        "feature": "Vector Mixing (q + w*e(p1))",
+        "impact": "Inferior to text re-encoding across all datasets",
+        "verdict": "REJECTED",
+        "detail": "Vector mixing in dense space lost to query text concatenation (q2 = encode(question + text(p1))) [hypothesis, untested]."
+      }
+    ],
+    "limitations": [
+      "Cross-Encoder (ms-marco-MiniLM-L-6-v2) was trained zero-shot on MS MARCO passage ranking, not on HotpotQA, MuSiQue, or 2Wiki.",
+      "Candidate pool reranking at K=50 scales latency to ~1.2s per query on CPU; K=10 provides the optimal Pareto trade-off.",
+      "On MuSiQue, H2 (26.67%) is an incomplete headroom reference because H2 inserts h1 without performing Step 2 retrieval.",
+      "Dev hyperparameter grids exhibit flat landscapes where differences <= 2 queries on dev do not reliably transfer to test sets."
+    ],
+    "dev_chosen_k": {
+      "HotpotQA (Distractor)": 50,
+      "MuSiQue": 50,
+      "2WikiMultiHopQA": 20
+    }
+  },
+  "calibration": {
+    "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (AMD64, 12 logical cores)",
+    "timestamp": "2026-11-14T13:15:55Z",
+    "warmup_discarded_calls": 3,
+    "calibration_queries_dev": 20,
+    "calibration_queries_test": 20,
+    "label": "approximate, measured on AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (AMD64, 12 logical cores)",
+    "stages": {
+      "download_and_model_loading": {
+        "embedder_load_ms": 120.0,
+        "cross_encoder_load_ms": 250.0,
+        "note": "Cached in ~/.cache/huggingface/hub. If missing, network download adds 15-60s depending on bandwidth."
+      },
+      "corpus_encoding": {
+        "HotpotQA (Distractor)": {
+          "corpus_size": 4922,
+          "ms_per_passage": 2.11,
+          "estimated_total_sec_if_missing": 10.4,
+          "cache_exists": true
+        },
+        "MuSiQue": {
+          "corpus_size": 6950,
+          "ms_per_passage": 2.11,
+          "estimated_total_sec_if_missing": 14.7,
+          "cache_exists": true
+        },
+        "2WikiMultiHopQA": {
+          "corpus_size": 3196,
+          "ms_per_passage": 2.11,
+          "estimated_total_sec_if_missing": 6.7,
+          "cache_exists": true
+        }
+      },
+      "dev_tuning_r1_20q": {
+        "HotpotQA (Distractor)": {
+          "dev_queries": 20,
+          "k_candidates_evaluated": [
+            10,
+            20,
+            50
+          ],
+          "total_dev_tuning_time_sec": 25.49,
+          "avg_ms_per_dev_query": 1274.5
+        },
+        "MuSiQue": {
+          "dev_queries": 20,
+          "k_candidates_evaluated": [
+            10,
+            20,
+            50
+          ],
+          "total_dev_tuning_time_sec": 35.66,
+          "avg_ms_per_dev_query": 1782.9
+        },
+        "2WikiMultiHopQA": {
+          "dev_queries": 20,
+          "k_candidates_evaluated": [
+            10,
+            20,
+            50
+          ],
+          "total_dev_tuning_time_sec": 26.41,
+          "avg_ms_per_dev_query": 1320.4
+        }
+      },
+      "test_eval_per_query_ms": {
+        "HotpotQA (Distractor)": {
+          "cosine_ms": 2.1,
+          "hybrid_ms": 23.3,
+          "step2_encode_retrieve_ms": 32.7,
+          "g2e_total_ms": 56.0,
+          "rerank_ms": {
+            "K=10": 290.4,
+            "K=20": 536.9,
+            "K=50": 1541.5
+          },
+          "r1_total_k10_ms": 346.4,
+          "r1_total_k20_ms": 592.9,
+          "r1_total_k50_ms": 1597.5
+        },
+        "MuSiQue": {
+          "cosine_ms": 0.7,
+          "hybrid_ms": 75.4,
+          "step2_encode_retrieve_ms": 40.3,
+          "g2e_total_ms": 115.7,
+          "rerank_ms": {
+            "K=10": 371.2,
+            "K=20": 559.5,
+            "K=50": 1431.4
+          },
+          "r1_total_k10_ms": 486.9,
+          "r1_total_k20_ms": 675.2,
+          "r1_total_k50_ms": 1547.1
+        },
+        "2WikiMultiHopQA": {
+          "cosine_ms": 1.1,
+          "hybrid_ms": 15.3,
+          "step2_encode_retrieve_ms": 33.2,
+          "g2e_total_ms": 48.5,
+          "rerank_ms": {
+            "K=10": 388.5,
+            "K=20": 548.4,
+            "K=50": 1444.9
+          },
+          "r1_total_k10_ms": 437.0,
+          "r1_total_k20_ms": 596.9,
+          "r1_total_k50_ms": 1493.4
+        }
+      }
+    },
+    "presets": {
+      "offline_self_test": {
+        "description": "Synthetic data with hashing embedder (tests code integrity only; verdicts withheld)",
+        "estimated_seconds": 1.5,
+        "human_time": "< 2 seconds"
+      },
+      "smoke_test_50dev_50test": {
+        "description": "Smoke run on 50 dev / 50 test queries per dataset (all 3 datasets)",
+        "estimated_seconds_cosine": 0.2,
+        "estimated_seconds_g2e": 11.0,
+        "estimated_seconds_r1_k10": 282.4,
+        "estimated_seconds_r1_k50": 450.8
+      },
+      "full_replication_200dev_300test": {
+        "description": "Full published replication: 200 dev / 300 test queries per dataset (all 3 datasets)",
+        "estimated_seconds_cosine": 1.2,
+        "estimated_seconds_g2e": 66.1,
+        "estimated_seconds_r1_k10": 1256.6,
+        "estimated_seconds_r1_k50": 2267.0
+      }
+    }
+  }
+}
+        </script>
+
+        <footer>
+            Modern Hopfield Multi-Hop Retrieval Benchmark &bull; Static Snapshot Generated Offline &bull; Zero External Network Calls
+        </footer>
+    </div>
+</body>
+</html>

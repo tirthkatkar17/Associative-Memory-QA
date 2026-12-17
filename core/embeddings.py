@@ -71,6 +71,8 @@ class DocumentChunker:
         text = re.sub(r'\s+', ' ', text).strip()
 
         if len(text) <= self.chunk_size:
+            if len(text) < self.min_chunk_size:
+                return []
             chunk_id = self._create_chunk_id(source, 0, text)
             return [Chunk(
                 chunk_id=chunk_id,
@@ -197,7 +199,14 @@ class EmbeddingEngine:
     def model(self):
         if self._model is None:
             from sentence_transformers import SentenceTransformer
-            self._model = SentenceTransformer(self.model_name)
+            try:
+                self._model = SentenceTransformer(self.model_name, local_files_only=True)
+            except Exception:
+                try:
+                    self._model = SentenceTransformer(self.model_name)
+                except Exception:
+                    # In case of network errors during adapter check, retry with local files or default
+                    self._model = SentenceTransformer(self.model_name, local_files_only=True)
         return self._model
 
     @property
@@ -238,6 +247,8 @@ class EmbeddingEngine:
                 self._cache[cache_key] = embeddings[i]
                 results[orig_idx] = embeddings[i]
 
+        if not results:
+            return np.empty((0, self.embedding_dim))
         return np.vstack(results)
 
     def embed_chunks(

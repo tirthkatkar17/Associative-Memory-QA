@@ -1,0 +1,907 @@
+{
+  "datasets": {},
+  "dev_pipeline_selection": {
+    "per_dataset": {
+      "Baseline G2->E": {
+        "HotpotQA (Distractor)": 0.79,
+        "MuSiQue": 0.315,
+        "2WikiMultiHopQA": 0.565
+      },
+      "Composite-without-title (RRF)": {
+        "HotpotQA (Distractor)": 0.81,
+        "MuSiQue": 0.335,
+        "2WikiMultiHopQA": 0.565
+      },
+      "Composite-without-title (Z-Score Max)": {
+        "HotpotQA (Distractor)": 0.85,
+        "MuSiQue": 0.315,
+        "2WikiMultiHopQA": 0.565
+      }
+    },
+    "mean_across_datasets": {
+      "Baseline G2->E": 0.5566666666666666,
+      "Composite-without-title (RRF)": 0.57,
+      "Composite-without-title (Z-Score Max)": 0.5766666666666667
+    },
+    "selected_winner": "Composite-without-title (Z-Score Max)",
+    "test_results": {
+      "Composite-without-title (Z-Score Max)": {
+        "label": "exploratory (introduced after test results)",
+        "per_dataset": {
+          "HotpotQA (Distractor)": {
+            "all_in_10": 0.8333333333333334,
+            "wilson_ci": [
+              0.787,
+              0.8712
+            ]
+          },
+          "MuSiQue": {
+            "all_in_10": 0.32333333333333336,
+            "wilson_ci": [
+              0.2729,
+              0.3782
+            ]
+          },
+          "2WikiMultiHopQA": {
+            "all_in_10": 0.6333333333333333,
+            "wilson_ci": [
+              0.5774,
+              0.6859
+            ]
+          }
+        },
+        "mean_across_datasets": 0.5966666666666667
+      }
+    }
+  },
+  "flatness_analysis": {
+    "HotpotQA (Distractor)": {
+      "whitening": {
+        "total_configs": 5,
+        "configs_within_2q": 2,
+        "best_vs_worst_spread_q": 13,
+        "best_vs_worst_spread_pct": 6.500000000000005
+      },
+      "single_vector_hybrid": {
+        "total_configs": 16,
+        "configs_within_2q": 4,
+        "best_vs_worst_spread_q": 38,
+        "best_vs_worst_spread_pct": 18.999999999999993
+      },
+      "multi_vector_lme": {
+        "total_configs": 3,
+        "configs_within_2q": 1,
+        "best_vs_worst_spread_q": 3,
+        "best_vs_worst_spread_pct": 1.4999999999999902
+      }
+    },
+    "MuSiQue": {
+      "whitening": {
+        "total_configs": 5,
+        "configs_within_2q": 3,
+        "best_vs_worst_spread_q": 7,
+        "best_vs_worst_spread_pct": 3.4999999999999973
+      },
+      "single_vector_hybrid": {
+        "total_configs": 16,
+        "configs_within_2q": 6,
+        "best_vs_worst_spread_q": 15,
+        "best_vs_worst_spread_pct": 7.499999999999998
+      },
+      "multi_vector_lme": {
+        "total_configs": 3,
+        "configs_within_2q": 1,
+        "best_vs_worst_spread_q": 4,
+        "best_vs_worst_spread_pct": 1.9999999999999991
+      }
+    },
+    "2WikiMultiHopQA": {
+      "whitening": {
+        "total_configs": 5,
+        "configs_within_2q": 2,
+        "best_vs_worst_spread_q": 17,
+        "best_vs_worst_spread_pct": 8.499999999999996
+      },
+      "single_vector_hybrid": {
+        "total_configs": 16,
+        "configs_within_2q": 4,
+        "best_vs_worst_spread_q": 12,
+        "best_vs_worst_spread_pct": 6.0
+      },
+      "multi_vector_lme": {
+        "total_configs": 3,
+        "configs_within_2q": 2,
+        "best_vs_worst_spread_q": 5,
+        "best_vs_worst_spread_pct": 2.500000000000002
+      }
+    }
+  },
+  "latency_live_vs_cached": {
+    "HotpotQA (Distractor)": {
+      "corpus_size": 4922,
+      "bm25_full_scan_ms": 28.266884666669892,
+      "bm25_inverted_index_ms": 26.252544333334903,
+      "Baseline G2->E": {
+        "retrieval_cached_ms": 7.4,
+        "retrieval_live_full_scan_ms": 35.666884666669894,
+        "retrieval_live_inverted_ms": 33.6525443333349,
+        "encoding_ms": 21.8,
+        "total_live_full_scan_ms": 57.4668846666699,
+        "total_live_inverted_ms": 55.4525443333349
+      },
+      "Composite": {
+        "retrieval_cached_ms": 0.8,
+        "retrieval_live_full_scan_ms": 29.066884666669893,
+        "retrieval_live_inverted_ms": 27.052544333334904,
+        "encoding_ms": 21.0,
+        "total_live_full_scan_ms": 50.06688466666989,
+        "total_live_inverted_ms": 48.05254433333491
+      },
+      "Composite without title": {
+        "retrieval_cached_ms": 0.4,
+        "retrieval_live_full_scan_ms": 28.66688466666989,
+        "retrieval_live_inverted_ms": 26.6525443333349,
+        "encoding_ms": 20.6,
+        "total_live_full_scan_ms": 49.266884666669895,
+        "total_live_inverted_ms": 47.2525443333349
+      }
+    },
+    "MuSiQue": {
+      "corpus_size": 6950,
+      "bm25_full_scan_ms": 54.97216133333495,
+      "bm25_inverted_index_ms": 50.19332466666431,
+      "Baseline G2->E": {
+        "retrieval_cached_ms": 7.4,
+        "retrieval_live_full_scan_ms": 62.37216133333495,
+        "retrieval_live_inverted_ms": 57.59332466666431,
+        "encoding_ms": 21.8,
+        "total_live_full_scan_ms": 84.17216133333496,
+        "total_live_inverted_ms": 79.39332466666431
+      },
+      "Composite": {
+        "retrieval_cached_ms": 0.8,
+        "retrieval_live_full_scan_ms": 55.77216133333495,
+        "retrieval_live_inverted_ms": 50.99332466666431,
+        "encoding_ms": 21.0,
+        "total_live_full_scan_ms": 76.77216133333495,
+        "total_live_inverted_ms": 71.99332466666431
+      },
+      "Composite without title": {
+        "retrieval_cached_ms": 0.4,
+        "retrieval_live_full_scan_ms": 55.37216133333495,
+        "retrieval_live_inverted_ms": 50.59332466666431,
+        "encoding_ms": 20.6,
+        "total_live_full_scan_ms": 75.97216133333495,
+        "total_live_inverted_ms": 71.19332466666431
+      }
+    },
+    "2WikiMultiHopQA": {
+      "corpus_size": 3196,
+      "bm25_full_scan_ms": 13.264349666666629,
+      "bm25_inverted_index_ms": 12.780146333334415,
+      "Baseline G2->E": {
+        "retrieval_cached_ms": 7.4,
+        "retrieval_live_full_scan_ms": 20.66434966666663,
+        "retrieval_live_inverted_ms": 20.180146333334413,
+        "encoding_ms": 21.8,
+        "total_live_full_scan_ms": 42.464349666666635,
+        "total_live_inverted_ms": 41.98014633333442
+      },
+      "Composite": {
+        "retrieval_cached_ms": 0.8,
+        "retrieval_live_full_scan_ms": 14.06434966666663,
+        "retrieval_live_inverted_ms": 13.580146333334415,
+        "encoding_ms": 21.0,
+        "total_live_full_scan_ms": 35.06434966666663,
+        "total_live_inverted_ms": 34.58014633333441
+      },
+      "Composite without title": {
+        "retrieval_cached_ms": 0.4,
+        "retrieval_live_full_scan_ms": 13.664349666666629,
+        "retrieval_live_inverted_ms": 13.180146333334415,
+        "encoding_ms": 20.6,
+        "total_live_full_scan_ms": 34.26434966666663,
+        "total_live_inverted_ms": 33.780146333334415
+      }
+    }
+  },
+  "fusion_population_check": {
+    "HotpotQA (Distractor)": {
+      "all10_rrf": 0.7833333333333333,
+      "all10_zscore_full": 0.83,
+      "all10_zscore_topk": 0.8033333333333333,
+      "diff_full_vs_rrf": {
+        "mean": 0.04666666666666667,
+        "ci_low": 0.013333333333333334,
+        "ci_high": 0.08
+      },
+      "diff_topk_vs_rrf": {
+        "mean": 0.02,
+        "ci_low": 0.0,
+        "ci_high": 0.04
+      },
+      "diff_topk_vs_full": {
+        "mean": -0.02666666666666667,
+        "ci_low": -0.056666666666666664,
+        "ci_high": 0.0033333333333333335
+      }
+    },
+    "MuSiQue": {
+      "all10_rrf": 0.32,
+      "all10_zscore_full": 0.32666666666666666,
+      "all10_zscore_topk": 0.32,
+      "diff_full_vs_rrf": {
+        "mean": 0.006666666666666667,
+        "ci_low": -0.023333333333333334,
+        "ci_high": 0.03666666666666667
+      },
+      "diff_topk_vs_rrf": {
+        "mean": 0.0,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.02666666666666667
+      },
+      "diff_topk_vs_full": {
+        "mean": -0.006666666666666667,
+        "ci_low": -0.03,
+        "ci_high": 0.016666666666666666
+      }
+    },
+    "2WikiMultiHopQA": {
+      "all10_rrf": 0.63,
+      "all10_zscore_full": 0.6233333333333333,
+      "all10_zscore_topk": 0.6366666666666667,
+      "diff_full_vs_rrf": {
+        "mean": -0.006666666666666667,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.01
+      },
+      "diff_topk_vs_rrf": {
+        "mean": 0.006666666666666667,
+        "ci_low": 0.0,
+        "ci_high": 0.016666666666666666
+      },
+      "diff_topk_vs_full": {
+        "mean": 0.013333333333333334,
+        "ci_low": -0.006666666666666667,
+        "ci_high": 0.03333333333333333
+      }
+    }
+  },
+  "family_s": {
+    "family_size": 36,
+    "records": [
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Composite Single-Vector Hybrid",
+        "mean": -0.013333333333333334,
+        "ci_low": -0.043333333333333335,
+        "ci_high": 0.016666666666666666,
+        "unadjusted_p": 0.808153256061963,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Composite Without Title",
+        "mean": 0.0033333333333333335,
+        "ci_low": -0.023333333333333334,
+        "ci_high": 0.03,
+        "unadjusted_p": 0.40322821567947553,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Composite Without BM25",
+        "mean": -0.03666666666666667,
+        "ci_low": -0.07,
+        "ci_high": -0.006666666666666667,
+        "unadjusted_p": 0.9883802321163125,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Composite Z-Score Max (Full-Corpus)",
+        "mean": 0.03333333333333333,
+        "ci_low": -0.0033333333333333335,
+        "ci_high": 0.07,
+        "unadjusted_p": 0.03738944314574022,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Multi-Vector V2 LME",
+        "mean": 0.0,
+        "ci_low": -0.03333333333333333,
+        "ci_high": 0.03333333333333333,
+        "unadjusted_p": 0.5,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Method E'",
+        "mean": -0.05,
+        "ci_low": -0.08333333333333333,
+        "ci_high": -0.02,
+        "unadjusted_p": 0.999015062051582,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Single-Shot Composite",
+        "mean": -0.02,
+        "ci_low": -0.06333333333333334,
+        "ci_high": 0.02666666666666667,
+        "unadjusted_p": 0.808153256061963,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "G2 Single-Shot",
+        "mean": -0.04666666666666667,
+        "ci_low": -0.09,
+        "ci_high": -0.006666666666666667,
+        "unadjusted_p": 0.9859253728587322,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Single-Shot Cosine + Title",
+        "mean": -0.11666666666666667,
+        "ci_low": -0.16333333333333333,
+        "ci_high": -0.07333333333333333,
+        "unadjusted_p": 0.999999812748736,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Rung R9 (Soft-Hop)",
+        "mean": -0.13,
+        "ci_low": -0.17666666666666667,
+        "ci_high": -0.08666666666666667,
+        "unadjusted_p": 0.999999992528743,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "V2 Size-Matched 1536 B",
+        "mean": 0.0033333333333333335,
+        "ci_low": -0.03,
+        "ci_high": 0.03666666666666667,
+        "unadjusted_p": 0.4223050829983719,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "V2 Size-Matched 3072 B",
+        "mean": 0.0,
+        "ci_low": -0.03333333333333333,
+        "ci_high": 0.03333333333333333,
+        "unadjusted_p": 0.5,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Composite Single-Vector Hybrid",
+        "mean": 0.016666666666666666,
+        "ci_low": -0.016666666666666666,
+        "ci_high": 0.05333333333333334,
+        "unadjusted_p": 0.17532394485222946,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Composite Without Title",
+        "mean": 0.0033333333333333335,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.03333333333333333,
+        "unadjusted_p": 0.41380112988804985,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Composite Without BM25",
+        "mean": -0.02,
+        "ci_low": -0.06,
+        "ci_high": 0.02,
+        "unadjusted_p": 0.8364569406723077,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Composite Z-Score Max (Full-Corpus)",
+        "mean": 0.023333333333333334,
+        "ci_low": -0.006666666666666667,
+        "ci_high": 0.056666666666666664,
+        "unadjusted_p": 0.07433988240801004,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Multi-Vector V2 LME",
+        "mean": 0.006666666666666667,
+        "ci_low": -0.03,
+        "ci_high": 0.043333333333333335,
+        "unadjusted_p": 0.3607841290686934,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Method E'",
+        "mean": -0.02,
+        "ci_low": -0.056666666666666664,
+        "ci_high": 0.016666666666666666,
+        "unadjusted_p": 0.85748564618885,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Single-Shot Composite",
+        "mean": -0.043333333333333335,
+        "ci_low": -0.08666666666666667,
+        "ci_high": 0.0,
+        "unadjusted_p": 0.9750021048517795,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "G2 Single-Shot",
+        "mean": -0.07666666666666666,
+        "ci_low": -0.12,
+        "ci_high": -0.03666666666666667,
+        "unadjusted_p": 0.9998447627861045,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Single-Shot Cosine + Title",
+        "mean": -0.09333333333333334,
+        "ci_low": -0.14,
+        "ci_high": -0.04666666666666667,
+        "unadjusted_p": 0.9999557255156879,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Rung R9 (Soft-Hop)",
+        "mean": -0.05,
+        "ci_low": -0.09333333333333334,
+        "ci_high": -0.006666666666666667,
+        "unadjusted_p": 0.9881370330963063,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "V2 Size-Matched 1536 B",
+        "mean": 0.01,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.04666666666666667,
+        "unadjusted_p": 0.29648210499563954,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "V2 Size-Matched 3072 B",
+        "mean": 0.006666666666666667,
+        "ci_low": -0.03,
+        "ci_high": 0.043333333333333335,
+        "unadjusted_p": 0.3607841290686934,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Composite Single-Vector Hybrid",
+        "mean": 0.023333333333333334,
+        "ci_low": 0.0,
+        "ci_high": 0.04666666666666667,
+        "unadjusted_p": 0.024997895148220484,
+        "holm_p": 0.7999326447430555,
+        "bonferroni_p": 0.8999242253359374,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Composite Without Title",
+        "mean": 0.02666666666666667,
+        "ci_low": 0.006666666666666667,
+        "ci_high": 0.05,
+        "unadjusted_p": 0.007925948724309073,
+        "holm_p": 0.28533415407512663,
+        "bonferroni_p": 0.28533415407512663,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Composite Without BM25",
+        "mean": -0.013333333333333334,
+        "ci_low": -0.03333333333333333,
+        "ci_high": 0.006666666666666667,
+        "unadjusted_p": 0.904337027909659,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Composite Z-Score Max (Full-Corpus)",
+        "mean": 0.016666666666666666,
+        "ci_low": -0.01,
+        "ci_high": 0.043333333333333335,
+        "unadjusted_p": 0.11028761025285128,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Multi-Vector V2 LME",
+        "mean": 0.03,
+        "ci_low": 0.0033333333333333335,
+        "ci_high": 0.056666666666666664,
+        "unadjusted_p": 0.013727047266345327,
+        "holm_p": 0.48044665432208644,
+        "bonferroni_p": 0.49417370158843177,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Method E'",
+        "mean": -0.056666666666666664,
+        "ci_low": -0.08666666666666667,
+        "ci_high": -0.03,
+        "unadjusted_p": 0.9999557255156879,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Single-Shot Composite",
+        "mean": -0.1,
+        "ci_low": -0.14666666666666667,
+        "ci_high": -0.05333333333333334,
+        "unadjusted_p": 0.9999866542509841,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "G2 Single-Shot",
+        "mean": -0.1,
+        "ci_low": -0.14666666666666667,
+        "ci_high": -0.056666666666666664,
+        "unadjusted_p": 0.999993363507678,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Single-Shot Cosine + Title",
+        "mean": -0.15666666666666668,
+        "ci_low": -0.2,
+        "ci_high": -0.11333333333333333,
+        "unadjusted_p": 0.9999999999993106,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Rung R9 (Soft-Hop)",
+        "mean": -0.09666666666666666,
+        "ci_low": -0.13333333333333333,
+        "ci_high": -0.06,
+        "unadjusted_p": 0.9999998812327328,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "V2 Size-Matched 1536 B",
+        "mean": 0.03,
+        "ci_low": 0.0033333333333333335,
+        "ci_high": 0.056666666666666664,
+        "unadjusted_p": 0.013727047266345327,
+        "holm_p": 0.48044665432208644,
+        "bonferroni_p": 0.49417370158843177,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "V2 Size-Matched 3072 B",
+        "mean": 0.03,
+        "ci_low": 0.0033333333333333335,
+        "ci_high": 0.056666666666666664,
+        "unadjusted_p": 0.013727047266345327,
+        "holm_p": 0.48044665432208644,
+        "bonferroni_p": 0.49417370158843177,
+        "is_sig": false
+      }
+    ]
+  },
+  "family_c": {
+    "family_size": 21,
+    "records": [
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Claim 1: Composite - Single-Shot",
+        "mean": 0.006666666666666667,
+        "ci_low": -0.03666666666666667,
+        "ci_high": 0.05,
+        "unadjusted_p": 0.7630039258804644,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Claim 2: Composite - No-BM25",
+        "mean": 0.023333333333333334,
+        "ci_low": -0.01,
+        "ci_high": 0.056666666666666664,
+        "unadjusted_p": 0.17006343781312738,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Claim 3: Composite - No-Title",
+        "mean": -0.016666666666666666,
+        "ci_low": -0.03666666666666667,
+        "ci_high": 0.0033333333333333335,
+        "unadjusted_p": 0.10239890983421573,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Claim 4: R9 Soft-Hop - Baseline G2->E",
+        "mean": -0.13,
+        "ci_low": -0.17666666666666667,
+        "ci_high": -0.08666666666666667,
+        "unadjusted_p": 1.4942513892890474e-08,
+        "holm_p": 2.988502778578095e-07,
+        "bonferroni_p": 3.1379279175069996e-07,
+        "is_sig": true
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Claim 5: Multi-Vector V2 LME - Matched Single-Vector",
+        "mean": 0.013333333333333334,
+        "ci_low": -0.006666666666666667,
+        "ci_high": 0.03333333333333333,
+        "unadjusted_p": 0.19132594418068205,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Claim 6: Whitened First Stage - Method E'",
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "unadjusted_p": 1.0,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "HotpotQA (Distractor)",
+        "comparison": "Claim 7: Z-Score Max Fusion - RRF Composite",
+        "mean": 0.04666666666666667,
+        "ci_low": 0.013333333333333334,
+        "ci_high": 0.08,
+        "unadjusted_p": 0.006069553791864024,
+        "holm_p": 0.10318241446168841,
+        "bonferroni_p": 0.1274606296291445,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Claim 1: Composite - Single-Shot",
+        "mean": 0.06,
+        "ci_low": 0.016666666666666666,
+        "ci_high": 0.10333333333333333,
+        "unadjusted_p": 0.0066507044631367584,
+        "holm_p": 0.10641127141018814,
+        "bonferroni_p": 0.13966479372587193,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Claim 2: Composite - No-BM25",
+        "mean": 0.03666666666666667,
+        "ci_low": -0.0,
+        "ci_high": 0.07333333333333333,
+        "unadjusted_p": 0.04999579029644097,
+        "holm_p": 0.6499452738537326,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Claim 3: Composite - No-Title",
+        "mean": 0.013333333333333334,
+        "ci_low": -0.01,
+        "ci_high": 0.03666666666666667,
+        "unadjusted_p": 0.2627137620854616,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Claim 4: R9 Soft-Hop - Baseline G2->E",
+        "mean": -0.05,
+        "ci_low": -0.09333333333333334,
+        "ci_high": -0.006666666666666667,
+        "unadjusted_p": 0.02372593380738741,
+        "holm_p": 0.3558890071108112,
+        "bonferroni_p": 0.49824460995513564,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Claim 5: Multi-Vector V2 LME - Matched Single-Vector",
+        "mean": -0.01,
+        "ci_low": -0.03666666666666667,
+        "ci_high": 0.016666666666666666,
+        "unadjusted_p": 0.4623394941213297,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Claim 6: Whitened First Stage - Method E'",
+        "mean": 0.0033333333333333335,
+        "ci_low": -0.016666666666666666,
+        "ci_high": 0.023333333333333334,
+        "unadjusted_p": 0.7439200144047367,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "MuSiQue",
+        "comparison": "Claim 7: Z-Score Max Fusion - RRF Composite",
+        "mean": 0.006666666666666667,
+        "ci_low": -0.023333333333333334,
+        "ci_high": 0.03666666666666667,
+        "unadjusted_p": 0.6631592229373571,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Claim 1: Composite - Single-Shot",
+        "mean": 0.12333333333333334,
+        "ci_low": 0.08333333333333333,
+        "ci_high": 0.16333333333333333,
+        "unadjusted_p": 1.5096230931987975e-09,
+        "holm_p": 3.170208495717475e-08,
+        "bonferroni_p": 3.170208495717475e-08,
+        "is_sig": true
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Claim 2: Composite - No-BM25",
+        "mean": 0.03666666666666667,
+        "ci_low": 0.013333333333333334,
+        "ci_high": 0.06,
+        "unadjusted_p": 0.0020700059496057133,
+        "holm_p": 0.03726010709290284,
+        "bonferroni_p": 0.04347012494171998,
+        "is_sig": true
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Claim 3: Composite - No-Title",
+        "mean": -0.0033333333333333335,
+        "ci_low": -0.016666666666666666,
+        "ci_high": 0.01,
+        "unadjusted_p": 0.6241338988347811,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Claim 4: R9 Soft-Hop - Baseline G2->E",
+        "mean": -0.09666666666666666,
+        "ci_low": -0.13333333333333333,
+        "ci_high": -0.06,
+        "unadjusted_p": 2.3753453448627226e-07,
+        "holm_p": 4.513156155239173e-06,
+        "bonferroni_p": 4.9882252242117175e-06,
+        "is_sig": true
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Claim 5: Multi-Vector V2 LME - Matched Single-Vector",
+        "mean": 0.006666666666666667,
+        "ci_low": -0.006666666666666667,
+        "ci_high": 0.02,
+        "unadjusted_p": 0.3270861186553846,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Claim 6: Whitened First Stage - Method E'",
+        "mean": 0.023333333333333334,
+        "ci_low": 0.0033333333333333335,
+        "ci_high": 0.04666666666666667,
+        "unadjusted_p": 0.03479215205734065,
+        "holm_p": 0.48709012880276914,
+        "bonferroni_p": 0.7306351932041537,
+        "is_sig": false
+      },
+      {
+        "dataset": "2WikiMultiHopQA",
+        "comparison": "Claim 7: Z-Score Max Fusion - RRF Composite",
+        "mean": -0.006666666666666667,
+        "ci_low": -0.02666666666666667,
+        "ci_high": 0.01,
+        "unadjusted_p": 0.4760145367256605,
+        "holm_p": 1.0,
+        "bonferroni_p": 1.0,
+        "is_sig": false
+      }
+    ]
+  }
+}
