@@ -1,48 +1,62 @@
-# 🧠 Associative Memory Retriever for Long-Context QA
-### Exploring Modern Hopfield Networks for Retrieval
+# 🧠 Hopfield Multimodal Intelligence & Associative Memory QA
+### Modern Hopfield Networks for Long-Context Retrieval, Grounded Synthesis & Empirical Benchmarking
 
-**The HAM Engine transitions document retrieval from isolated vector similarity lookup into continuous associative pattern completion over energy landscapes.**
+**The HAM (Hopfield Associative Memory) platform combines continuous energy-minimization retrieval with a FastAPI web workspace, multimodal document ingestion, pluggable LLM / offline grounded synthesis, and an interactive Scientific Benchmark Dashboard.**
 
-> An experimental QA system investigating energy-minimization-based associative memory retrieval — including when iterative attractor dynamics can overcome noise and when they collapse.
+> An experimental QA and retrieval research platform investigating continuous Modern Hopfield Network dynamics — including multi-hop associative recall, query-corruption robustness, and empirical comparisons against dense, sparse (BM25), hybrid RRF, and cross-encoder baselines.
 
 ---
 
 ## 🏗️ Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│  DOCUMENT INGESTION                                             │
-│  Text → DocumentChunker → EmbeddingEngine → HopfieldMemory     │
-└─────────────────────────────────────────────────────────────────┘
-                           ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  QUERY PROCESSING                                               │
-│  RawQuery → Clean → NoiseDetect → Expand → Variants           │
-└─────────────────────────────────────────────────────────────────┘
-                           ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  HOPFIELD RETRIEVAL                                             │
-│  QueryEmbedding → EnergyMinimization → SoftmaxAttention → Top-K│
-└─────────────────────────────────────────────────────────────────┘
-                           ↓
-┌─────────────────────────────────────────────────────────────────┐
-│  ANSWER GENERATION                                              │
-│  Chunks → Extractive QA Model (RoBERTa) → Span + Confidence     │
-└─────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────┐
+│  1. MULTIMODAL INGESTION & MEMORY STORAGE                                 │
+│  PDF / DOCX / PPTX / XLSX / CSV / TXT / MD / Images                      │
+│  → MultimodalDocumentReader & DocumentChunker → EmbeddingEngine           │
+│  → PyTorchHopfieldMemory / HierarchicalHopfieldMemory / BiTemporalGraph  │
+└───────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌───────────────────────────────────────────────────────────────────────────┐
+│  2. QUERY PROCESSING & SUFFICIENCY COORDINATION                           │
+│  RawQuery → Clean → NoiseDetect → Expand → QueryVariants                  │
+│  → RetrievalCoordinator (Local Hopfield/Dense/Hybrid + Optional Web)      │
+└───────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌───────────────────────────────────────────────────────────────────────────┐
+│  3. HOPFIELD RETRIEVAL & ITERATIVE DYNAMICS                               │
+│  Probe State ξ → Energy Minimization → Softmax/Sparsemax Attention → Top-K│
+│  (Residual / Momentum Relaxation, Multi-Hop Vector Mixing, RRF Fusion)    │
+└───────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌───────────────────────────────────────────────────────────────────────────┐
+│  4. GROUNDED SYNTHESIS, WORKSPACE & BENCHMARK AUDIT                       │
+│  EvidenceDeduplicator → GenerativeRAGSynthesizer (Ollama / OpenAI / Groq / │
+│  Gemini / Offline Deterministic) → CitationValidator → UI & Study Tools   │
+└───────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## 🔬 The Math: Modern Hopfield Networks
 
 ### Energy Function
 ```
-E = −lse(β, X^T ξ) + ½ξ^Tξ + (1/β)log N + ½M²
+E(ξ) = −lse(β, X^T ξ) + ½ξ^Tξ + (1/β)log N + ½M²
 ```
 
-### Update Rule
+### Update Rule (1-Step Convergence & Iterative Relaxation)
 ```
 ξ_new = X · softmax(β · X^T · ξ)
 ```
-*Note on equivalence: With `n_iter=1`, ranking chunks by the Hopfield attention weight and ranking them by raw cosine similarity (Dense retrieval) produce the exact same ordering, as softmax is a strictly monotonic transform of similarity scores for a fixed β.*
+*Note on equivalence: With `n_iter=1`, ranking chunks by the Hopfield attention weight and ranking them by raw cosine similarity (Dense retrieval) produce the exact same ordering, as softmax is a strictly monotonic transform of similarity scores for a fixed β. Multi-step relaxation (`residual` or `momentum` updates) and formal derivations are documented in [`docs/METHOD.md`](docs/METHOD.md).*
+
+### Capacity Comparison
+
+| Property | Classical Hopfield | Modern Hopfield |
+|---|---|---|
+| State Space | Binary `{-1, +1}` | Continuous `ℝ^d` |
+| Storage Capacity | `0.14 · N` patterns | `exp(d / 2)` patterns |
+| Convergence | Many steps | **1 step** (attention equivalence) |
+| Link to Transformer Attention | ❌ | ✅ Exact equivalence |
 
 ## 📊 Evaluation & Benchmarks
 
@@ -753,25 +767,68 @@ Empirical verification of the State-Drift Hypothesis: For 93 queries (9.3%) wher
 | Bridge Entity Not Named in Hop-1 Text | 89 | 55.06% | 56.18% | 61.80% | -6.74% [-13.48%, +0.00%] | -5.62% [-11.24%, +0.00%] |
 
 <!-- END BENCHMARK TABLES -->
+
+---
+
 ## 📁 Project Structure
 
 ```
-hopfield_qa/
-├── app.py                    # Streamlit UI
-├── requirements.txt
-├── benchmarks/               # SQuAD, HotpotQA, and ablation scripts
+Associative-Memory-QA/
+├── api.py                              # FastAPI server (QA, uploads, chats, visual studio, study decks)
+├── app.py                              # Standalone Streamlit UI
+├── train_projection.py                 # Query projection training script
+├── requirements.txt                    # Full dependencies (app + benchmarks + Streamlit)
+├── requirements-deploy.txt             # Production FastAPI container dependencies
+├── Dockerfile                          # Container image definition (Cloud Run / Docker)
+├── docker-compose.yml                  # Multi-service stack (FastAPI + Ollama)
+├── pytest.ini                          # Pytest configuration
+├── static/
+│   ├── index.html                      # Main Web Platform UI (Chat, Uploads, Knowledge Graph, Visual Studio)
+│   ├── benchmark_dashboard.js          # Interactive Scientific Benchmark Dashboard frontend
+│   └── vendor/                         # Vendored offline assets (KaTeX, Marked, Mermaid, Plotly)
 ├── core/
-│   ├── embeddings.py         # DocumentChunker + EmbeddingEngine
-│   ├── hopfield_torch.py     # PyTorch Hopfield Memory + QA Head
-│   ├── bitemporal_graph.py   # Experimental legal validity graph
-│   ├── hybrid_retriever.py   # Router between Hopfield and temporal graph
-│   ├── query_handler.py      # QueryProcessor (noise, expansion, variants)
-│   ├── answer_generator.py   # AnswerGenerator
-│   └── pipeline.py           # HopfieldQAPipeline (orchestrator)
+│   ├── pipeline.py                     # HopfieldQAPipeline & PipelineConfig orchestrator
+│   ├── hopfield_torch.py               # PyTorchHopfieldMemory, sparsemax & QueryProjectionLayer
+│   ├── associative_engine.py           # HopfieldAssociativeEngine (multi-hop attractor dynamics)
+│   ├── hopfield_hierarchical.py        # HierarchicalHopfieldMemory
+│   ├── embeddings.py                   # DocumentChunker + EmbeddingEngine (all-MiniLM-L6-v2)
+│   ├── query_handler.py                # QueryProcessor (cleaning, noise detection, variants)
+│   ├── llm_provider.py                 # Pluggable LLM providers (Ollama, OpenAI/Groq/Gemini, Offline, Mock)
+│   ├── generative_synthesizer.py       # GenerativeRAGSynthesizer (grounded synthesis & claims)
+│   ├── answer_generator.py             # Deterministic extractive/template answer generator
+│   ├── citation_validator.py           # Inline [E#] claim & citation verification
+│   ├── evidence_deduplicator.py        # Chunk deduplication diagnostics
+│   ├── format_detector.py              # Query intent & exam/format detection
+│   ├── format_guidance.py              # Structured answer format templates
+│   ├── multimodal_reader.py            # PDF, DOCX, PPTX, XLSX, CSV, TXT, MD & image extraction
+│   ├── vision_provider.py              # Page/diagram vision summaries
+│   ├── vqa.py                          # Visual question answering helpers
+│   ├── web_search.py                   # DuckDuckGo, Wikipedia, Composite & Mock web search
+│   ├── retrieval_coordinator.py        # SufficiencyEvaluator & hybrid local/web coordinator
+│   ├── knowledge_memory.py             # Persistent web knowledge memory store
+│   ├── knowledge_graph.py              # Entity & topic graph builder
+│   ├── visual_studio.py                # Diagram & concept visualization generator
+│   ├── study_assistant.py              # Flashcard & study deck generator
+│   ├── chat_manager.py                 # Persistent multi-chat session manager
+│   ├── bitemporal_graph.py             # Bitemporal legal validity graph
+│   ├── hybrid_retriever.py             # Router between Hopfield memory and temporal graph
+│   ├── benchmark_api.py                # FastAPI router (/api/benchmarks/*) & localhost runner
+│   ├── verdict_rules.py                # Pre-registered statistical verdict rules
+│   ├── demo_engine.py                  # Benchmark demo & explorer helpers
+│   └── memory/                         # Pluggable retrieval backends (FlatCosine, BM25, FAISS, Hopfield, RRF, Reranker)
+├── benchmarks/                         # Phase 0–5, BEIR, HotpotQA, MuSiQue, 2Wiki, eCFR & scaling scripts
+├── results/                            # Committed benchmark JSON outputs, registry.json & static snapshot
+├── scripts/                            # Table/snapshot generators, index builders & report printers
+├── docs/                               # METHOD.md, DASHBOARD.md, equation_notes.md, open_items.md
+├── models/                             # Trained projection weights (projection_squad.pt)
+├── notebooks/                          # Verification & benchmark replication notebooks
+├── tests/                              # 28 pytest suites covering retrieval, API, dashboard & synthesis
 └── utils/
-    ├── visualization.py      # Plotly charts
-    └── file_utils.py         # Document loading (txt, pdf, docx, md)
+    ├── file_utils.py                   # Multi-format document text extraction
+    └── visualization.py                # Plotly visualizations for Streamlit UI
 ```
+
+---
 
 ## 🚀 Quick Start
 
@@ -779,63 +836,130 @@ hopfield_qa/
 ```bash
 pip install -r requirements.txt
 ```
+*(For the FastAPI server container without benchmark/Streamlit extras, use `pip install -r requirements-deploy.txt`.)*
 
-### 2. Launch the App
+### 2. Launch the FastAPI Web Platform & Benchmark Dashboard (Recommended)
+```bash
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
+Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in your browser.
+- **Inference Mode:** By default, the server connects to local Ollama (`http://localhost:11434/v1` with `llama3.2`). If Ollama is not installed, open **Model & Inference Settings** in the UI and select **Offline (`100% Private`)** for deterministic grounded extraction, or configure **Groq**, **OpenAI**, **Gemini**, or a **Custom** OpenAI-compatible URL.
+- **Benchmark Runner (Optional):** To execute live benchmark presets (`self_test`, `smoke`, `full`) from the **Scientific Benchmarks** tab on localhost, set `BENCH_RUNNER_ENABLED=1` before launching Uvicorn (see [`docs/DASHBOARD.md`](docs/DASHBOARD.md)).
+
+```powershell
+# Windows PowerShell with Benchmark Runner + Offline Deterministic Default
+$env:BENCH_RUNNER_ENABLED = "1"
+$env:LLM_PROVIDER = "deterministic"
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+### 3. Alternative: Launch the Standalone Streamlit UI
 ```bash
 streamlit run app.py
 ```
 
-### 3. Programmatic Usage
+### 4. Programmatic Usage
 ```python
 from core.pipeline import HopfieldQAPipeline, PipelineConfig
 
 config = PipelineConfig(
     embedding_model="all-MiniLM-L6-v2",
+    chunk_size=512,
+    chunk_overlap=64,
     hopfield_beta=8.0,
     hopfield_n_iter=1,
+    top_k=5,
+    use_fusion=True,
+    llm_provider="deterministic",  # or "ollama", "openai", "mock"
 )
+
 pipeline = HopfieldQAPipeline(config)
+pipeline.add_document("Modern Hopfield networks store exponentially many continuous patterns.", source="notes.txt")
+
+result = pipeline.query("How many patterns can Modern Hopfield networks store?")
+print(result.answer.answer)
+print(f"Confidence: {result.answer.confidence:.2%}")
+print(f"Latency: {result.total_time_ms:.1f} ms")
 ```
+
+### 5. Run the Test Suite & Regenerate Benchmark Artifacts
+```bash
+# Run unit and integration tests
+pytest tests/
+
+# Regenerate README benchmark tables from results/*.json
+python scripts/generate_readme_tables.py --update-readme
+
+# Regenerate standalone offline benchmark HTML snapshot
+python scripts/generate_static_snapshot.py
+```
+
+---
+
+## ⚙️ Key Parameters & Environment Variables
+
+### `PipelineConfig` Defaults (`core/pipeline.py`)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `embedding_model` | `"all-MiniLM-L6-v2"` | SentenceTransformer backbone (`d = 384`) |
+| `hopfield_beta` | `8.0` | Inverse temperature controlling attractor sharpness |
+| `hopfield_n_iter` | `1` | Number of Hopfield relaxation iterations |
+| `chunk_size` / `chunk_overlap` | `512` / `64` | Document chunking window and overlap |
+| `top_k` | `5` | Number of retrieved evidence passages |
+| `use_fusion` | `True` | Multi-query variant Reciprocal Rank Fusion (RRF) |
+| `default_retriever` | `"hopfield"` | Retrieval mode: `"hopfield"`, `"dense"`, or `"hybrid"` |
+
+### Environment Variables (`api.py` & `core/llm_provider.py`)
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `LLM_PROVIDER` | `"ollama"` (or auto-detected from API keys) | `"ollama"`, `"openai"`, `"mock"`, or `"deterministic"` |
+| `LLM_BASE_URL` | `"http://localhost:11434/v1"` | OpenAI-compatible or Ollama endpoint URL |
+| `LLM_MODEL` | `"llama3.2"` | Model identifier for the active provider |
+| `LLM_FALLBACK_TO_DETERMINISTIC` | `"false"` | Fallback to grounded deterministic extraction if LLM is unreachable |
+| `WEB_SEARCH_ENABLED` | `"true"` (in `api.py`) | Enable sufficiency-gated web search fallback |
+| `BENCH_RUNNER_ENABLED` | `"0"` | Set to `"1"` to enable localhost benchmark execution in the dashboard |
+
+---
 
 ## 🧩 Key Features
 
-- **Modern Hopfield Retrieval** — PyTorch-backed continuous associative memory
-- **Experimental Legal Router** — Route "current law" queries to a temporal graph, and vague queries to Hopfield memory (see `benchmarks/run_legal_amendments.py`)
-- **Multi-Query Fusion** — Generate query variants + Reciprocal Rank Fusion
-- **Pre-trained Extraction** — End-to-end extractive QA using RoBERTa
-- **Rich Visualizations** — Attention heatmaps, energy landscape, PCA scatter
-- **Fully offline** — No external API calls required
+- **Modern Hopfield & Multi-Hop Retrieval** — PyTorch-backed continuous associative memory (`softmax` and `sparsemax` energies), iterative residual/momentum dynamics, multi-hop vector mixing, and optional trained query projection (`models/projection_squad.pt`).
+- **Interactive Web Workspace (`api.py` + `static/index.html`)** — Multi-chat session history, document management, Visual Studio diagram generation, Study Assistant flashcard decks, and entity/topic Knowledge Graph exploration.
+- **Scientific Benchmark Dashboard (`static/benchmark_dashboard.js`)** — Provenance-tracked audit UI backed by `results/registry.json` and `core/benchmark_api.py` with zero hardcoded metrics, vendored offline assets (`static/vendor/`), and an exportable static snapshot (`results/benchmark_snapshot.html`).
+- **Pluggable LLM & 100% Offline Grounded Mode** — Supports local Ollama, OpenAI, Groq, Gemini, custom OpenAI-compatible endpoints, and zero-network deterministic grounded extraction with inline `[E#]` citation validation.
+- **Multimodal Document Ingestion** — Extracts structured text, tables, and page metadata from PDF, DOCX, PPTX, XLSX, CSV, TXT, MD, and image files.
+- **Sufficiency-Gated Web Augmentation** — Evaluates local retrieval sufficiency before optionally querying DuckDuckGo/Wikipedia and caching verified snippets in persistent knowledge memory.
+- **Experimental Bitemporal Legal Router** — Evaluates valid-time and transaction-time amendment chains in `core/bitemporal_graph.py` and `core/hybrid_retriever.py` (see `benchmarks/run_legal_amendments.py`).
 
-## 📖 References
+---
 
-1. Ramsauer et al. (2021). "Hopfield Networks is All You Need." ICLR 2021.
-2. Hopfield, J.J. (1982). "Neural networks and physical systems with emergent collective computational abilities." PNAS.
-3. Lewis et al. (2020). "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks." NeurIPS 2020.
-## Docker Deployment
+## 🐳 Docker & Cloud Deployment
 
-You can easily package and run the entire Hopfield QA application using Docker. This ensures that all dependencies (like PyPDF and PyTorch) and models are correctly bundled.
+### Docker (Single Container — Offline Grounded Mode)
+`Dockerfile` pre-downloads `all-MiniLM-L6-v2` at build time and runs `api:app` with `LLM_PROVIDER=mock` and `LLM_FALLBACK_TO_DETERMINISTIC=true`:
 
-### 1. Build the Docker Image
-This process downloads the embedding model used by the API into the image, avoiding a model download at startup.
 ```bash
 docker build -t hopfield-qa .
-```
-
-### 2. Run the Container
-Run the container and map the internal port (8080) to your machine's port:
-```bash
 docker run -p 8080:8080 hopfield-qa
 ```
+Open **http://localhost:8080**.
 
-Once running, simply open your browser and go to:
-**http://localhost:8080**
+### Docker Compose (FastAPI + Local Ollama)
+`docker-compose.yml` launches both `ollama/ollama` (port `11434`) and `hopfield-qa` (port `8000`) configured with `LLM_MODEL=llama3.2:1b`:
 
-## Free-tier deployment on Google Cloud Run
+```bash
+docker compose up --build
+```
+Open **http://localhost:8000**.
 
-Cloud Run has a monthly free allowance for request-based services, which can cover a small demo; the allowance and eligible regions are described in the [Cloud Run pricing docs](https://cloud.google.com/run/pricing). A Google Cloud billing account is still required, and usage beyond the free allowance can be charged. Source deployments also use Cloud Build and Artifact Registry, which have separate pricing and free allowances. Set a budget alert in Google Cloud before deploying; budget alerts notify you but do not cap spending.
+### Free-Tier Deployment on Google Cloud Run
 
-1. Install the Google Cloud CLI, sign in with `gcloud auth login`, create/select a project, and enable billing for that project.
-2. From the repository root in PowerShell, select your project and deploy:
+Cloud Run has a monthly free allowance for request-based services, which can cover a small demo; see the [Cloud Run pricing docs](https://cloud.google.com/run/pricing). A Google Cloud billing account is required, and source deployments also use Cloud Build and Artifact Registry.
+
+1. Install the Google Cloud CLI, sign in with `gcloud auth login`, create/select a project, and enable billing.
+2. From the repository root in PowerShell, deploy:
 
    ```powershell
    gcloud config set project YOUR_PROJECT_ID
@@ -852,7 +976,21 @@ Cloud Run has a monthly free allowance for request-based services, which can cov
      --set-env-vars LLM_PROVIDER=mock,LLM_FALLBACK_TO_DETERMINISTIC=true,WEB_SEARCH_ENABLED=false
    ```
 
-3. Accept the one-time API enablement prompts. When deployment finishes, open the HTTPS service URL printed by `gcloud`.
+3. Open the HTTPS service URL printed by `gcloud`. Note that Cloud Run instances have an ephemeral filesystem and share one in-memory document index/chat store without per-user authentication; use only for public demo documents.
 
-The container listens on Cloud Run's injected `PORT` as required by the [container runtime contract](https://cloud.google.com/run/docs/container-contract) and uses the built-in grounded mock provider, so no Ollama server or API key is needed. Cloud Run instances can scale to zero and have an ephemeral filesystem: uploaded documents, conversations, and learned index state are lost when an instance stops. This application also keeps one shared in-memory document index and chat store, with no authentication or per-user isolation. Use it only for public demo documents until persistent storage and user isolation are implemented. Public Cloud Run access means anyone with the URL can use the app and its API.
+---
+
+## 📖 Documentation & References
+
+### Project Docs
+- [`docs/METHOD.md`](docs/METHOD.md) — Mathematical derivations, update-rule equivalence, and multi-hop analysis
+- [`docs/DASHBOARD.md`](docs/DASHBOARD.md) — Scientific Benchmark Dashboard user & security guide
+- [`docs/equation_notes.md`](docs/equation_notes.md) — Equation notes and formulation details
+- [`docs/open_items.md`](docs/open_items.md) — Tracked open items and empirical caveats
+
+### Academic References
+1. Ramsauer et al. (2021). *"Hopfield Networks is All You Need."* ICLR 2021.
+2. Hopfield, J.J. (1982). *"Neural networks and physical systems with emergent collective computational abilities."* PNAS.
+3. Lewis et al. (2020). *"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks."* NeurIPS 2020.
+4. Vaswani et al. (2017). *"Attention is All You Need."* NeurIPS 2017.
 
