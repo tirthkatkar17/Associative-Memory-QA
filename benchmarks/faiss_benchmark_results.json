@@ -1,0 +1,32 @@
+{
+  "num_vectors": 10000,
+  "num_queries": 100,
+  "dimension": 384,
+  "seed": 42,
+  "hnsw": {
+    "recall@10_vs_flat_cosine": 0.995,
+    "p50_latency_ms": 0.33005000005914553,
+    "p95_latency_ms": 0.48355999996942955,
+    "build_time_s": 0.3216767000000118
+  },
+  "ivf": {
+    "recall@10_vs_flat_cosine": 0.8960000000000002,
+    "p50_latency_ms": 0.24999999999408828,
+    "p95_latency_ms": 0.39734500008421486,
+    "build_time_s": 0.11467960000004496
+  },
+  "flat_cosine": {
+    "p50_latency_ms": 1.4148500000032982,
+    "p95_latency_ms": 1.9458499999871033,
+    "build_time_s": 0.012417300000038267
+  },
+  "reranker_test": {
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "query": "Which NFL team represented the AFC at Super Bowl 50?",
+    "top1_before_id": "squad_doc_7940",
+    "top1_before_score": 0.48240378499031067,
+    "top1_after_id": "squad_doc_689",
+    "top1_after_score": -1.1607989072799683,
+    "order_reordered": true
+  }
+}

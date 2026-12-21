@@ -1,0 +1,622 @@
+{
+  "version": "1.0",
+  "description": "Central catalog of all committed benchmark result files, schemas, and metadata.",
+  "studies": {
+    "phase0_replication_results": {
+      "id": "phase0_replication_results",
+      "title": "Phase 0 Replication & Baseline Pipeline Gates",
+      "category": "replication",
+      "file_path": "results/phase0_replication_results.json",
+      "producing_script": "benchmarks/run_phase0_replication.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "446e14d8f7b648d2daf79927ddeace2482a2a34b",
+      "file_size_bytes": 33582,
+      "last_modified": 1794370959.3540936,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "all_in_10",
+        "wilson_ci_low",
+        "gate_passed_all"
+      ],
+      "top_level_schema_keys": [
+        "environment",
+        "target_numbers",
+        "datasets",
+        "gate_passed_all"
+      ],
+      "description": "Initial replication gate establishing baseline All@10 retrieval rates across methods A, G2, E, E', and G2->E.",
+      "queries_n": 300
+    },
+    "pre_phase2_results": {
+      "id": "pre_phase2_results",
+      "title": "Pre-Phase 2 Comprehensive Evaluation",
+      "category": "baselines",
+      "file_path": "results/pre_phase2_results.json",
+      "producing_script": "benchmarks/run_pre_phase2_comprehensive.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "705cfe78e2a1584944ff1e90946625f5a6f93b1c",
+      "file_size_bytes": 23963,
+      "last_modified": 1794394421.2729268,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "dev_scores",
+        "test_results",
+        "paired_differences"
+      ],
+      "top_level_schema_keys": [
+        "environment",
+        "datasets"
+      ],
+      "description": "Cross-dataset evaluations of transformed first-stage and single-vector hybrid pipelines prior to Phase 2.",
+      "queries_n": 300
+    },
+    "phase2_results": {
+      "id": "phase2_results",
+      "title": "Phase 2 Confirmatory Analysis (Composite & Ablations)",
+      "category": "multi_hop",
+      "file_path": "results/phase2_results.json",
+      "producing_script": "benchmarks/run_phase2_experiments.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "7bc4ac0f9d340b7df4dca2ee4b9705d4e021b54a",
+      "file_size_bytes": 26224,
+      "last_modified": 1794396036.3771658,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "single_vector_hybrid",
+        "confirmatory_family_analysis",
+        "reigning_strongest_baseline"
+      ],
+      "top_level_schema_keys": [
+        "timestamp",
+        "environment",
+        "datasets",
+        "confirmatory_family_analysis"
+      ],
+      "description": "Confirmatory analysis of composite retrieval vs title and BM25 ablations under pre-registered multiplicity rules.",
+      "queries_n": 300
+    },
+    "phase3_results": {
+      "id": "phase3_results",
+      "title": "Phase 3 Confirmatory Multi-Hop Experiments",
+      "category": "multi_hop",
+      "file_path": "results/phase3_results.json",
+      "producing_script": "benchmarks/run_phase3_experiments.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "9330dbfe27fac1512b23e1d606e1a6a16f09158d",
+      "file_size_bytes": 35135,
+      "last_modified": 1794398184.2620263,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "confirmatory_family",
+        "fusion_scale_check"
+      ],
+      "top_level_schema_keys": [
+        "timestamp",
+        "environment",
+        "datasets",
+        "confirmatory_family",
+        "fusion_scale_check"
+      ],
+      "description": "Multi-hop confirmatory evaluation including z-score vs RRF fusion and scale verification.",
+      "queries_n": 300
+    },
+    "phase3_closeout_results": {
+      "id": "phase3_closeout_results",
+      "title": "Phase 3 Closeout (Family S & Family C Synthesis)",
+      "category": "multi_hop",
+      "file_path": "results/phase3_closeout_results.json",
+      "producing_script": "benchmarks/run_phase3_closeout.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "d7416be6d7579d845907a01a84b19d39e6e1ca62",
+      "file_size_bytes": 28938,
+      "last_modified": 1794414792.34838,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "family_s",
+        "family_c",
+        "flatness_analysis",
+        "latency_live_vs_cached"
+      ],
+      "top_level_schema_keys": [
+        "datasets",
+        "dev_pipeline_selection",
+        "flatness_analysis",
+        "latency_live_vs_cached",
+        "fusion_population_check",
+        "family_s",
+        "family_c"
+      ],
+      "description": "Deduplicated Family S (superiority vs G2->E) and Family C (ablation claims) with Holm and Bonferroni p-values.",
+      "queries_n": 300
+    },
+    "phase4_results": {
+      "id": "phase4_results",
+      "title": "Phase 4 Trained Projection Layer Variants (T1-T3)",
+      "category": "trained_variants",
+      "file_path": "results/phase4_results.json",
+      "producing_script": "benchmarks/run_phase4_trained_variants.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "e5c5a7b0b6882ed8ef347c9357ec6eddfba8c0f3",
+      "file_size_bytes": 66019,
+      "last_modified": 1794403038.9901695,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "confirmatory_family_phase4",
+        "training_details",
+        "hyperparameters"
+      ],
+      "top_level_schema_keys": [
+        "timestamp",
+        "hyperparameters",
+        "datasets",
+        "training_details",
+        "confirmatory_family_phase4"
+      ],
+      "description": "Multi-seed evaluation of learned projection matrices (T1 query, T2 passage, T3 joint) vs frozen baselines.",
+      "queries_n": 300
+    },
+    "reranked_phase0_results": {
+      "id": "reranked_phase0_results",
+      "title": "Reranked First-Hop Headroom & Upper Bound Audit (Phase 0)",
+      "category": "reranked_first_hop",
+      "file_path": "results/reranked_phase0_results.json",
+      "producing_script": "benchmarks/run_reranked_phase0.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "0a06bb24684b27c631e047d8241a404c0945efa6",
+      "file_size_bytes": 19821,
+      "last_modified": 1794453319.5170195,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "headroom_controls",
+        "replication",
+        "candidate_recall_g2"
+      ],
+      "top_level_schema_keys": [
+        "study",
+        "phase",
+        "reranker_model",
+        "reranker_training_corpus",
+        "datasets",
+        "pre_registered_families"
+      ],
+      "description": "Headroom analysis (H1-H4) showing oracle first-hop insertion ceilings vs iterative re-encoding.",
+      "queries_n": 300
+    },
+    "reranked_phase1_results": {
+      "id": "reranked_phase1_results",
+      "title": "Cross-Encoder First-Hop Candidate Reranking (Phase 1)",
+      "category": "reranked_first_hop",
+      "file_path": "results/reranked_phase1_results.json",
+      "producing_script": "benchmarks/run_reranked_phase1.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "c47d9dbfcf8481431aca9cce8532a53cb6fb62a2",
+      "file_size_bytes": 41038,
+      "last_modified": 1794461723.517598,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "family_1_confirmatory_results",
+        "k_sweep",
+        "headroom_controls",
+        "dev_vs_test_gap"
+      ],
+      "top_level_schema_keys": [
+        "study",
+        "phase",
+        "reranker_model",
+        "reranker_training_corpus",
+        "evaluation_hardware",
+        "pre_registered_families",
+        "datasets",
+        "family_1_confirmatory_results"
+      ],
+      "description": "Cross-encoder top-K reranking (R1) vs single-shot (R2) and baseline G2->E, with optimism and question-type breakdowns.",
+      "queries_n": 300
+    },
+    "reranked_phase2_results": {
+      "id": "reranked_phase2_results",
+      "title": "Soft First-Hop Readout & Controls C1-C4 (Phase 2)",
+      "category": "reranked_first_hop",
+      "file_path": "results/reranked_phase2_results.json",
+      "producing_script": "benchmarks/run_reranked_phase2.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "1eeca49f8f93945312a6d70b56a3cb2cae4b682b",
+      "file_size_bytes": 12992,
+      "last_modified": 1794463502.2746098,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "family_2_confirmatory_results",
+        "test_scores",
+        "paired_differences"
+      ],
+      "top_level_schema_keys": [
+        "study",
+        "phase",
+        "reranker_model",
+        "reranker_training_corpus",
+        "evaluation_hardware",
+        "datasets",
+        "family_2_confirmatory_results",
+        "family_1_r3_tests"
+      ],
+      "description": "Hopfield continuous softmax readout (R3) over reranked candidates vs hard argmax (C1), uniform mean (C2), and oracle C4.",
+      "queries_n": 300
+    },
+    "reranked_phase3_results": {
+      "id": "reranked_phase3_results",
+      "title": "Confidence-Gated Iteration R4 & Final Synthesis (Phase 3)",
+      "category": "reranked_first_hop",
+      "file_path": "results/reranked_phase3_results.json",
+      "producing_script": "benchmarks/run_reranked_phase3.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "82deba359030794d33b1dc9474b1a24671746ede",
+      "file_size_bytes": 133789,
+      "last_modified": 1794492633.8067784,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "family_3_confirmatory_results",
+        "auroc",
+        "test_gating_sweep",
+        "mcnemar_small_differences"
+      ],
+      "top_level_schema_keys": [
+        "study",
+        "phase",
+        "reranker_model",
+        "reranker_training_corpus",
+        "evaluation_hardware",
+        "datasets",
+        "family_3_confirmatory_results",
+        "mcnemar_small_differences"
+      ],
+      "description": "Predictive AUROC of first-stage margins, confidence-gated skipping (R4), and final synthesis of all pipeline finalists.",
+      "queries_n": 300
+    },
+    "multihop_benchmark_results": {
+      "id": "multihop_benchmark_results",
+      "title": "Comprehensive Multi-Hop Benchmark (Fixed Splits)",
+      "category": "multi_hop",
+      "file_path": "results/multihop_benchmark_results.json",
+      "producing_script": "benchmarks/run_multihop_hopfield_benchmark.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "78247cabf89cb180ff829cc4da4a45804bbb1515",
+      "file_size_bytes": 145796,
+      "last_modified": 1793937333.895206,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "test_metrics_summary",
+        "method_h_reconciliation",
+        "comparison_polarization_analysis"
+      ],
+      "top_level_schema_keys": [
+        "benchmark",
+        "fixed_splits",
+        "embedder",
+        "bootstrap_resamples",
+        "pre_registered_decision_rule",
+        "datasets"
+      ],
+      "description": "Foundational multi-hop evaluation comparing Hopfield associative memory against BM25, dense cosine, and hybrid.",
+      "queries_n": 300
+    },
+    "temporal_benchmark_results": {
+      "id": "temporal_benchmark_results",
+      "title": "Temporal & Regulatory Amendments Benchmark (eCFR)",
+      "category": "temporal_legal",
+      "file_path": "results/temporal_benchmark_results.json",
+      "producing_script": "benchmarks/run_temporal_benchmark.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "b15e35b7566675337c17a8ccdbab663beed9d3ee",
+      "file_size_bytes": 55907,
+      "last_modified": 1793635213.4093845,
+      "datasets": [
+        "eCFR Regulations",
+        "Corporate Policies"
+      ],
+      "metric_keys": [
+        "summary_metrics",
+        "dev_tuning_results",
+        "selected_dev_config"
+      ],
+      "top_level_schema_keys": [
+        "benchmark",
+        "fixed_evaluation_date",
+        "embedder",
+        "use_projection",
+        "bootstrap_resamples",
+        "confidence_intervals",
+        "pre_registered_decision_rule",
+        "datasets"
+      ],
+      "description": "Retrieval accuracy over legally amended document corpora at fixed evaluation dates.",
+      "queries_n": null
+    },
+    "scaling_sweep_results": {
+      "id": "scaling_sweep_results",
+      "title": "Corpus Scaling Sweep & 1M Passage Extrapolation",
+      "category": "scale_and_latency",
+      "file_path": "benchmarks/scaling_sweep_results.json",
+      "producing_script": "benchmarks/run_scaling_sweep.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "0a28e7204edf8fc71bb906f11a1c6e2872048105",
+      "file_size_bytes": 7044,
+      "last_modified": 1793536711.0613232,
+      "datasets": [
+        "SQuAD 10k"
+      ],
+      "metric_keys": [
+        "empirical_results_10k",
+        "extrapolation_1m"
+      ],
+      "top_level_schema_keys": [
+        "benchmark_dataset",
+        "embedder",
+        "dimension",
+        "num_corpus",
+        "num_queries",
+        "seed",
+        "empirical_results_10k",
+        "extrapolation_1m"
+      ],
+      "description": "Empirical latency and memory consumption from 1k to 10k passages with theoretical extrapolation to 1M.",
+      "queries_n": null
+    },
+    "scaling_100k_results": {
+      "id": "scaling_100k_results",
+      "title": "100k Passage Empirical Scaling Benchmark",
+      "category": "scale_and_latency",
+      "file_path": "benchmarks/scaling_100k_results.json",
+      "producing_script": "benchmarks/run_100k_scaling.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "0c7b999284964cb1ec9dc9be8383308ca7c12e80",
+      "file_size_bytes": 1938,
+      "last_modified": 1793597126.6008425,
+      "datasets": [
+        "Real-world 100k Corpus"
+      ],
+      "metric_keys": [
+        "backends",
+        "num_corpus",
+        "num_queries"
+      ],
+      "top_level_schema_keys": [
+        "benchmark",
+        "num_corpus",
+        "num_queries",
+        "dimension",
+        "embedder",
+        "backends"
+      ],
+      "description": "Wall-clock search latency and memory footprint measured across Exact Flat Cosine, IVF-FAISS, and HNSW.",
+      "queries_n": null
+    },
+    "attention_entropy_results": {
+      "id": "attention_entropy_results",
+      "title": "Hopfield Attention Entropy & Temperature Sweep",
+      "category": "hopfield_dynamics",
+      "file_path": "benchmarks/attention_entropy_results.json",
+      "producing_script": "benchmarks/run_attention_entropy.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "0c7b999284964cb1ec9dc9be8383308ca7c12e80",
+      "file_size_bytes": 3122,
+      "last_modified": 1793596294.7457764,
+      "datasets": [
+        "BEIR-SciFact",
+        "HotpotQA"
+      ],
+      "metric_keys": [
+        "beta_metrics"
+      ],
+      "top_level_schema_keys": [
+        "metadata",
+        "beta_metrics"
+      ],
+      "description": "Quantification of Hopfield attention entropy, participation ratio, and rank sharpness across inverse temperatures beta.",
+      "queries_n": null
+    },
+    "drift_analysis_results": {
+      "id": "drift_analysis_results",
+      "title": "Iterative Query State Drift Analysis",
+      "category": "hopfield_dynamics",
+      "file_path": "benchmarks/drift_analysis_results.json",
+      "producing_script": "benchmarks/run_drift_analysis.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "0a28e7204edf8fc71bb906f11a1c6e2872048105",
+      "file_size_bytes": 7786,
+      "last_modified": 1793536912.4267836,
+      "datasets": [
+        "HotpotQA"
+      ],
+      "metric_keys": [
+        "num_drifting_queries",
+        "pct_drifting_queries",
+        "aggregate_per_iteration_stats"
+      ],
+      "top_level_schema_keys": [
+        "analysis_name",
+        "dataset",
+        "model",
+        "hopfield_config",
+        "total_queries_evaluated",
+        "cosine_gold_recall@10",
+        "hopfield_n3_gold_recall@10",
+        "num_drifting_queries",
+        "pct_drifting_queries",
+        "aggregate_per_iteration_stats",
+        "representative_case_studies"
+      ],
+      "description": "Tracking query vector displacement and gold recall degradation across repeated Hopfield update iterations.",
+      "queries_n": null
+    },
+    "hard_distractor_results": {
+      "id": "hard_distractor_results",
+      "title": "Hard Lexical Distractor Robustness Sweep",
+      "category": "robustness",
+      "file_path": "benchmarks/hard_distractor_results.json",
+      "producing_script": "benchmarks/run_hard_distractor_sweep.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "0c7b999284964cb1ec9dc9be8383308ca7c12e80",
+      "file_size_bytes": 5283,
+      "last_modified": 1793595709.872033,
+      "datasets": [
+        "HotpotQA Hard Distractors"
+      ],
+      "metric_keys": [
+        "distractor_counts",
+        "backends"
+      ],
+      "top_level_schema_keys": [
+        "benchmark",
+        "description",
+        "distractor_counts",
+        "backends"
+      ],
+      "description": "Recall@10 degradation as adversarially injected BM25/dense distractor passages scale from 0 to 50 per query.",
+      "queries_n": null
+    },
+    "per_type_corruption_results": {
+      "id": "per_type_corruption_results",
+      "title": "Fine-Grained Query Noise & Corruption Analysis",
+      "category": "robustness",
+      "file_path": "benchmarks/per_type_corruption_results.json",
+      "producing_script": "benchmarks/run_per_type_corruption.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "0c7b999284964cb1ec9dc9be8383308ca7c12e80",
+      "file_size_bytes": 11473,
+      "last_modified": 1793596657.9105527,
+      "datasets": [
+        "BEIR-SciFact",
+        "BEIR-NFCorpus",
+        "HotpotQA"
+      ],
+      "metric_keys": [
+        "corruption_types",
+        "rates"
+      ],
+      "top_level_schema_keys": [
+        "benchmark",
+        "rates",
+        "corruption_types",
+        "datasets"
+      ],
+      "description": "Retrieval resilience across typos, character swaps, word dropouts, and synonym replacements at rates 0.1 to 0.5.",
+      "queries_n": null
+    },
+    "extended_dev_grid_results": {
+      "id": "extended_dev_grid_results",
+      "title": "Extended Hyperparameter Grid & Landscape Flatness",
+      "category": "hyperparameters",
+      "file_path": "results/extended_dev_grid_results.json",
+      "producing_script": "benchmarks/run_extended_dev_grid.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "0c7b999284964cb1ec9dc9be8383308ca7c12e80",
+      "file_size_bytes": 127180,
+      "last_modified": 1793596233.1135283,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "datasets"
+      ],
+      "top_level_schema_keys": [
+        "metadata",
+        "datasets"
+      ],
+      "description": "Full dev grid search across beta, gamma, alpha, and pooling modes, measuring dev landscape flatness.",
+      "queries_n": null
+    },
+    "phase1_identity_audit_results": {
+      "id": "phase1_identity_audit_results",
+      "title": "Hopfield Mathematical Identity Audit",
+      "category": "mathematical_proofs",
+      "file_path": "results/phase1_identity_audit_results.json",
+      "producing_script": "benchmarks/run_phase1_audit.py",
+      "is_reference": true,
+      "status": "found",
+      "git_commit": "fe8ae414a84388cbd77143c2d7c4a8b4f69e2818",
+      "file_size_bytes": 4079,
+      "last_modified": 1794244618.6830194,
+      "datasets": [
+        "HotpotQA (Distractor)",
+        "MuSiQue",
+        "2WikiMultiHopQA"
+      ],
+      "metric_keys": [
+        "datasets",
+        "is_self_test"
+      ],
+      "top_level_schema_keys": [
+        "is_self_test",
+        "verdicts_withheld",
+        "timestamp",
+        "datasets"
+      ],
+      "description": "Empirical verification that 1-step unnormalized Hopfield energy ordering is strictly identical to cosine ranking.",
+      "queries_n": 300
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (AMD64, 12 logical cores)",
+  "timestamp": "2026-11-14T13:15:55Z",
+  "warmup_discarded_calls": 3,
+  "calibration_queries_dev": 20,
+  "calibration_queries_test": 20,
+  "label": "approximate, measured on AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (AMD64, 12 logical cores)",
+  "stages": {
+    "download_and_model_loading": {
+      "embedder_load_ms": 120.0,
+      "cross_encoder_load_ms": 250.0,
+      "note": "Cached in ~/.cache/huggingface/hub. If missing, network download adds 15-60s depending on bandwidth."
+    },
+    "corpus_encoding": {
+      "HotpotQA (Distractor)": {
+        "corpus_size": 4922,
+        "ms_per_passage": 2.11,
+        "estimated_total_sec_if_missing": 10.4,
+        "cache_exists": true
+      },
+      "MuSiQue": {
+        "corpus_size": 6950,
+        "ms_per_passage": 2.11,
+        "estimated_total_sec_if_missing": 14.7,
+        "cache_exists": true
+      },
+      "2WikiMultiHopQA": {
+        "corpus_size": 3196,
+        "ms_per_passage": 2.11,
+        "estimated_total_sec_if_missing": 6.7,
+        "cache_exists": true
+      }
+    },
+    "dev_tuning_r1_20q": {
+      "HotpotQA (Distractor)": {
+        "dev_queries": 20,
+        "k_candidates_evaluated": [
+          10,
+          20,
+          50
+        ],
+        "total_dev_tuning_time_sec": 25.49,
+        "avg_ms_per_dev_query": 1274.5
+      },
+      "MuSiQue": {
+        "dev_queries": 20,
+        "k_candidates_evaluated": [
+          10,
+          20,
+          50
+        ],
+        "total_dev_tuning_time_sec": 35.66,
+        "avg_ms_per_dev_query": 1782.9
+      },
+      "2WikiMultiHopQA": {
+        "dev_queries": 20,
+        "k_candidates_evaluated": [
+          10,
+          20,
+          50
+        ],
+        "total_dev_tuning_time_sec": 26.41,
+        "avg_ms_per_dev_query": 1320.4
+      }
+    },
+    "test_eval_per_query_ms": {
+      "HotpotQA (Distractor)": {
+        "cosine_ms": 2.1,
+        "hybrid_ms": 23.3,
+        "step2_encode_retrieve_ms": 32.7,
+        "g2e_total_ms": 56.0,
+        "rerank_ms": {
+          "K=10": 290.4,
+          "K=20": 536.9,
+          "K=50": 1541.5
+        },
+        "r1_total_k10_ms": 346.4,
+        "r1_total_k20_ms": 592.9,
+        "r1_total_k50_ms": 1597.5
+      },
+      "MuSiQue": {
+        "cosine_ms": 0.7,
+        "hybrid_ms": 75.4,
+        "step2_encode_retrieve_ms": 40.3,
+        "g2e_total_ms": 115.7,
+        "rerank_ms": {
+          "K=10": 371.2,
+          "K=20": 559.5,
+          "K=50": 1431.4
+        },
+        "r1_total_k10_ms": 486.9,
+        "r1_total_k20_ms": 675.2,
+        "r1_total_k50_ms": 1547.1
+      },
+      "2WikiMultiHopQA": {
+        "cosine_ms": 1.1,
+        "hybrid_ms": 15.3,
+        "step2_encode_retrieve_ms": 33.2,
+        "g2e_total_ms": 48.5,
+        "rerank_ms": {
+          "K=10": 388.5,
+          "K=20": 548.4,
+          "K=50": 1444.9
+        },
+        "r1_total_k10_ms": 437.0,
+        "r1_total_k20_ms": 596.9,
+        "r1_total_k50_ms": 1493.4
+      }
+    }
+  },
+  "presets": {
+    "offline_self_test": {
+      "description": "Synthetic data with hashing embedder (tests code integrity only; verdicts withheld)",
+      "estimated_seconds": 1.5,
+      "human_time": "< 2 seconds"
+    },
+    "smoke_test_50dev_50test": {
+      "description": "Smoke run on 50 dev / 50 test queries per dataset (all 3 datasets)",
+      "estimated_seconds_cosine": 0.2,
+      "estimated_seconds_g2e": 11.0,
+      "estimated_seconds_r1_k10": 282.4,
+      "estimated_seconds_r1_k50": 450.8
+    },
+    "full_replication_200dev_300test": {
+      "description": "Full published replication: 200 dev / 300 test queries per dataset (all 3 datasets)",
+      "estimated_seconds_cosine": 1.2,
+      "estimated_seconds_g2e": 66.1,
+      "estimated_seconds_r1_k10": 1256.6,
+      "estimated_seconds_r1_k50": 2267.0
+    }
+  }
+}

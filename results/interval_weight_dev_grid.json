@@ -1,0 +1,406 @@
+{
+  "description": "Systematic grid search for interval duration weight w in {0.00, 0.05, 0.10, 0.15, 0.20, 0.30} with intra-topic tie-break",
+  "tie_break_rule": "intra_topic_only (topics ranked by max cosine; within-topic tie-break by cos + w * overlap_ratio)",
+  "selected_w_on_synthetic_dev": 0.05,
+  "candidate_weights": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3
+  ],
+  "corpora_results": {
+    "Held-Out Contracts (Seed 2026)": {
+      "dev_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 30,
+          "total": 36,
+          "accuracy": 0.8333333333333334
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 35,
+          "total": 36,
+          "accuracy": 0.9722222222222222
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 35,
+          "total": 36,
+          "accuracy": 0.9722222222222222
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 35,
+          "total": 36,
+          "accuracy": 0.9722222222222222
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 35,
+          "total": 36,
+          "accuracy": 0.9722222222222222
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 35,
+          "total": 36,
+          "accuracy": 0.9722222222222222
+        }
+      },
+      "test_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 46,
+          "total": 54,
+          "accuracy": 0.8518518518518519
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 53,
+          "total": 54,
+          "accuracy": 0.9814814814814815
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 53,
+          "total": 54,
+          "accuracy": 0.9814814814814815
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 53,
+          "total": 54,
+          "accuracy": 0.9814814814814815
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 53,
+          "total": 54,
+          "accuracy": 0.9814814814814815
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 53,
+          "total": 54,
+          "accuracy": 0.9814814814814815
+        }
+      }
+    },
+    "Held-Out Regulations (Seed 2026)": {
+      "dev_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 26,
+          "total": 36,
+          "accuracy": 0.7222222222222222
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 33,
+          "total": 36,
+          "accuracy": 0.9166666666666666
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 33,
+          "total": 36,
+          "accuracy": 0.9166666666666666
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 33,
+          "total": 36,
+          "accuracy": 0.9166666666666666
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 33,
+          "total": 36,
+          "accuracy": 0.9166666666666666
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 33,
+          "total": 36,
+          "accuracy": 0.9166666666666666
+        }
+      },
+      "test_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 41,
+          "total": 54,
+          "accuracy": 0.7592592592592593
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 49,
+          "total": 54,
+          "accuracy": 0.9074074074074074
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 49,
+          "total": 54,
+          "accuracy": 0.9074074074074074
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 49,
+          "total": 54,
+          "accuracy": 0.9074074074074074
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 49,
+          "total": 54,
+          "accuracy": 0.9074074074074074
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 49,
+          "total": 54,
+          "accuracy": 0.9074074074074074
+        }
+      }
+    },
+    "Contracts (Used in Development, Seed 42)": {
+      "dev_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 31,
+          "total": 34,
+          "accuracy": 0.9117647058823529
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 34,
+          "total": 34,
+          "accuracy": 1.0
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 34,
+          "total": 34,
+          "accuracy": 1.0
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 34,
+          "total": 34,
+          "accuracy": 1.0
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 34,
+          "total": 34,
+          "accuracy": 1.0
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 34,
+          "total": 34,
+          "accuracy": 1.0
+        }
+      },
+      "test_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 57,
+          "total": 59,
+          "accuracy": 0.9661016949152542
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 59,
+          "total": 59,
+          "accuracy": 1.0
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 59,
+          "total": 59,
+          "accuracy": 1.0
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 59,
+          "total": 59,
+          "accuracy": 1.0
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 59,
+          "total": 59,
+          "accuracy": 1.0
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 59,
+          "total": 59,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "Regulations (Used in Development, Seed 1337)": {
+      "dev_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 34,
+          "total": 45,
+          "accuracy": 0.7555555555555555
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 43,
+          "total": 45,
+          "accuracy": 0.9555555555555556
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 43,
+          "total": 45,
+          "accuracy": 0.9555555555555556
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 43,
+          "total": 45,
+          "accuracy": 0.9555555555555556
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 43,
+          "total": 45,
+          "accuracy": 0.9555555555555556
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 43,
+          "total": 45,
+          "accuracy": 0.9555555555555556
+        }
+      },
+      "test_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 28,
+          "total": 40,
+          "accuracy": 0.7
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 40,
+          "total": 40,
+          "accuracy": 1.0
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 40,
+          "total": 40,
+          "accuracy": 1.0
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 40,
+          "total": 40,
+          "accuracy": 1.0
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 40,
+          "total": 40,
+          "accuracy": 1.0
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 40,
+          "total": 40,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "eCFR Title 17 (Full Text Small Case Study)": {
+      "dev_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 3,
+          "total": 5,
+          "accuracy": 0.6
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 0,
+          "total": 5,
+          "accuracy": 0.0
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 0,
+          "total": 5,
+          "accuracy": 0.0
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 0,
+          "total": 5,
+          "accuracy": 0.0
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 0,
+          "total": 5,
+          "accuracy": 0.0
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 0,
+          "total": 5,
+          "accuracy": 0.0
+        }
+      },
+      "test_year_interval": {
+        "w_0.00": {
+          "w": 0.0,
+          "hits": 2,
+          "total": 9,
+          "accuracy": 0.2222222222222222
+        },
+        "w_0.05": {
+          "w": 0.05,
+          "hits": 1,
+          "total": 9,
+          "accuracy": 0.1111111111111111
+        },
+        "w_0.10": {
+          "w": 0.1,
+          "hits": 1,
+          "total": 9,
+          "accuracy": 0.1111111111111111
+        },
+        "w_0.15": {
+          "w": 0.15,
+          "hits": 1,
+          "total": 9,
+          "accuracy": 0.1111111111111111
+        },
+        "w_0.20": {
+          "w": 0.2,
+          "hits": 1,
+          "total": 9,
+          "accuracy": 0.1111111111111111
+        },
+        "w_0.30": {
+          "w": 0.3,
+          "hits": 1,
+          "total": 9,
+          "accuracy": 0.1111111111111111
+        }
+      }
+    }
+  },
+  "selection_rationale": "Selected w=0.05 on synthetic dev (held-out synthetic dev N=72: w=0.00 -> 77.8%, w=0.05 -> 94.4%; all synthetic dev N=151: w=0.00 -> 80.1%, w=0.05 -> 96.0%). w=0.05 is the smallest non-zero weight that fully resolves intra-topic mid-year amendment ties. eCFR dev (N=5) is severely underpowered (N < 30) and is held out as an out-of-distribution check."
+}

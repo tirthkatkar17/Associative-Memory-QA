@@ -1,0 +1,575 @@
+{
+  "BEIR-SciFact": {
+    "dataset": "BEIR-SciFact",
+    "best_config": {
+      "beta": 1.0,
+      "n_iter": 1,
+      "update_rule": "residual"
+    },
+    "best_score": 0.6750147416951413,
+    "grid_results": [
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.6750147416951413,
+        "mrr": 0.6462558909528724,
+        "recall@10": 0.8058333333333334
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.5639487635478149,
+        "mrr": 0.5314541960232749,
+        "recall@10": 0.69
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.19932858494624703,
+        "mrr": 0.1803395215895216,
+        "recall@10": 0.29791666666666666
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.6750147416951413,
+        "mrr": 0.6462558909528724,
+        "recall@10": 0.8058333333333334
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.5601372632107836,
+        "mrr": 0.5277722847972461,
+        "recall@10": 0.685
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.24749185586673042,
+        "mrr": 0.22777580496988392,
+        "recall@10": 0.35875
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.6750147416951413,
+        "mrr": 0.6462558909528724,
+        "recall@10": 0.8058333333333334
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.6629357840533038,
+        "mrr": 0.6317072387322,
+        "recall@10": 0.7958333333333334
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.637472334994292,
+        "mrr": 0.617677675974696,
+        "recall@10": 0.7316666666666666
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.6750147416951413,
+        "mrr": 0.6462558909528724,
+        "recall@10": 0.8058333333333334
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.18721465638726514,
+        "mrr": 0.17137130873082884,
+        "recall@10": 0.28125
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.01612775612138861,
+        "mrr": 0.018567927170868345,
+        "recall@10": 0.0275
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.6750147416951413,
+        "mrr": 0.6462558909528724,
+        "recall@10": 0.8058333333333334
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.30650037601674696,
+        "mrr": 0.28585031583483594,
+        "recall@10": 0.4125
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.015100656959500141,
+        "mrr": 0.019449665831244776,
+        "recall@10": 0.0225
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.6750147416951413,
+        "mrr": 0.6462558909528724,
+        "recall@10": 0.8058333333333334
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.6482908078419258,
+        "mrr": 0.6261179463811043,
+        "recall@10": 0.7533333333333334
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.6289513591364266,
+        "mrr": 0.6103513520792933,
+        "recall@10": 0.7191666666666666
+      }
+    ]
+  },
+  "BEIR-NFCorpus": {
+    "dataset": "BEIR-NFCorpus",
+    "best_config": {
+      "beta": 30.0,
+      "n_iter": 3,
+      "update_rule": "residual"
+    },
+    "best_score": 0.2945197853440656,
+    "grid_results": [
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.286160494237331,
+        "mrr": 0.4921571687041888,
+        "recall@10": 0.12835644355886242
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.18454579931902018,
+        "mrr": 0.3487555381709794,
+        "recall@10": 0.06986112610196654
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.06908870692106818,
+        "mrr": 0.1461954701645104,
+        "recall@10": 0.019044457796939113
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.286160494237331,
+        "mrr": 0.4921571687041888,
+        "recall@10": 0.12835644355886242
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.19811579036950264,
+        "mrr": 0.36548239647349556,
+        "recall@10": 0.07791683904243975
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.0752016507612768,
+        "mrr": 0.15073203368269156,
+        "recall@10": 0.019575847422873355
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.286160494237331,
+        "mrr": 0.4921571687041888,
+        "recall@10": 0.12835644355886242
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.2945197853440656,
+        "mrr": 0.46677937288889304,
+        "recall@10": 0.12227637325891096
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.28553769905153026,
+        "mrr": 0.45351285264443164,
+        "recall@10": 0.11974769108389312
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.286160494237331,
+        "mrr": 0.4921571687041888,
+        "recall@10": 0.12835644355886242
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.06852480921624463,
+        "mrr": 0.14236774723384632,
+        "recall@10": 0.01856038136381809
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.01560793403862526,
+        "mrr": 0.034227253740411634,
+        "recall@10": 0.002433904203477263
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.286160494237331,
+        "mrr": 0.4921571687041888,
+        "recall@10": 0.12835644355886242
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.08839309839980153,
+        "mrr": 0.1736006398572188,
+        "recall@10": 0.02540107071219074
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.01851372732723933,
+        "mrr": 0.05484428275972394,
+        "recall@10": 0.0031399962333857135
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.286160494237331,
+        "mrr": 0.4921571687041888,
+        "recall@10": 0.12835644355886242
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.290514400288184,
+        "mrr": 0.4611159434820425,
+        "recall@10": 0.12002460301402161
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.2805169560023976,
+        "mrr": 0.44729947522807434,
+        "recall@10": 0.11737184514878958
+      }
+    ]
+  },
+  "HotpotQA": {
+    "dataset": "HotpotQA",
+    "best_config": {
+      "beta": 1.0,
+      "n_iter": 1,
+      "update_rule": "residual"
+    },
+    "best_score": 0.7453699434804107,
+    "grid_results": [
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.7453699434804107,
+        "mrr": 0.8753881578947369,
+        "recall@10": 0.7925
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.7444744104303862,
+        "mrr": 0.8849607843137255,
+        "recall@10": 0.79
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.711962578593569,
+        "mrr": 0.8529054091333503,
+        "recall@10": 0.7575
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.7453699434804107,
+        "mrr": 0.8753881578947369,
+        "recall@10": 0.7925
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.7329302129636721,
+        "mrr": 0.8665756578947369,
+        "recall@10": 0.7875
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.6732770700376607,
+        "mrr": 0.8043344615910405,
+        "recall@10": 0.74
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 1,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.7453699434804107,
+        "mrr": 0.8753881578947369,
+        "recall@10": 0.7925
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 3,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.7278038951403422,
+        "mrr": 0.870013157894737,
+        "recall@10": 0.795
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 5,
+          "update_rule": "residual"
+        },
+        "ndcg@10": 0.6990944352552725,
+        "mrr": 0.8674260366826155,
+        "recall@10": 0.75
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.7453699434804107,
+        "mrr": 0.8753881578947369,
+        "recall@10": 0.7925
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.6966112301579401,
+        "mrr": 0.8376479978354979,
+        "recall@10": 0.745
+      },
+      {
+        "config": {
+          "beta": 1.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.35595568077650613,
+        "mrr": 0.47212156694354834,
+        "recall@10": 0.415
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.7453699434804107,
+        "mrr": 0.8753881578947369,
+        "recall@10": 0.7925
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.6749969182578414,
+        "mrr": 0.805489709121288,
+        "recall@10": 0.74
+      },
+      {
+        "config": {
+          "beta": 8.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.4447839344419836,
+        "mrr": 0.5434861874236874,
+        "recall@10": 0.5325
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 1,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.7453699434804107,
+        "mrr": 0.8753881578947369,
+        "recall@10": 0.7925
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 3,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.7109794927209876,
+        "mrr": 0.868758116883117,
+        "recall@10": 0.77
+      },
+      {
+        "config": {
+          "beta": 30.0,
+          "n_iter": 5,
+          "update_rule": "legacy_momentum"
+        },
+        "ndcg@10": 0.689124263186605,
+        "mrr": 0.8654495409561198,
+        "recall@10": 0.7325
+      }
+    ]
+  }
+}

@@ -1,0 +1,1463 @@
+{
+  "benchmark": "Phase 5 True Bitemporal Memory Evaluation (Tightened)",
+  "fixed_evaluation_date": "2026-01-01",
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "use_projection": false,
+  "bootstrap_resamples": 20000,
+  "confidence_intervals": {
+    "binomial_proportions": "Wilson Score Interval (95%)",
+    "paired_differences": "Paired Bootstrap Interval (95%, B=20,000)"
+  },
+  "pre_registered_decision_rule": {
+    "criteria": "Method wins only if paired CI excludes 0 on at least 2 datasets vs strongest baseline on primary headline splits",
+    "total_headline_datasets_won": 0,
+    "overall_verdict": "NEGATIVE / NO_WIN"
+  },
+  "datasets": {
+    "Held-Out Contracts (Seed 2026, Novel Topics & Phrasings)": {
+      "dataset_name": "Held-Out Contracts (Seed 2026, Novel Topics & Phrasings)",
+      "dataset_type_tag": "[Synthetic Only - Primary Headline]",
+      "fixed_evaluation_date": "2026-01-01",
+      "corpus_size": 546,
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "total_dev_configs_tried": 3,
+      "dev_tuning_results": [
+        {
+          "config_id": "router_fallback_fc",
+          "fallback": "flat_cosine",
+          "dev_top1_acc": 0.865
+        },
+        {
+          "config_id": "router_fallback_hopfield",
+          "fallback": "hopfield",
+          "dev_top1_acc": 0.865
+        },
+        {
+          "config_id": "router_fallback_bm25",
+          "fallback": "bm25",
+          "dev_top1_acc": 0.865
+        }
+      ],
+      "selected_dev_config": {
+        "fallback": "flat_cosine",
+        "config_id": "router_fallback_fc"
+      },
+      "summary_metrics": {
+        "Unfiltered-FlatCosine": {
+          "recall@1": 0.24,
+          "recall@3": 0.55,
+          "recall@5": 0.9266666666666666,
+          "mrr": 0.45605952380952386,
+          "wrong_version_rate": 0.76,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Unfiltered-BM25": {
+          "recall@1": 0.21,
+          "recall@3": 0.5766666666666667,
+          "recall@5": 0.9166666666666666,
+          "mrr": 0.44427777777777777,
+          "wrong_version_rate": 0.79,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Unfiltered-Hopfield": {
+          "recall@1": 0.24,
+          "recall@3": 0.55,
+          "recall@5": 0.9266666666666666,
+          "mrr": 0.45605952380952386,
+          "wrong_version_rate": 0.76,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Filtered-FlatCosine": {
+          "recall@1": 0.9733333333333334,
+          "recall@3": 0.9966666666666667,
+          "recall@5": 1.0,
+          "mrr": 0.9858333333333333,
+          "wrong_version_rate": 0.023333333333333334,
+          "off_topic_rate": 0.0033333333333333335,
+          "wrong_version_share_of_errors": 0.875
+        },
+        "Filtered-BM25": {
+          "recall@1": 0.9566666666666667,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9783333333333334,
+          "wrong_version_rate": 0.043333333333333335,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Filtered-HybridRRF": {
+          "recall@1": 0.9733333333333334,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9866666666666667,
+          "wrong_version_rate": 0.02666666666666667,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Parsed-Filtered-FlatCosine": {
+          "recall@1": 0.7933333333333333,
+          "recall@3": 0.8333333333333334,
+          "recall@5": 0.8766666666666667,
+          "mrr": 0.8173333333333332,
+          "wrong_version_rate": 0.20333333333333334,
+          "off_topic_rate": 0.0033333333333333335,
+          "wrong_version_share_of_errors": 0.9838709677419355
+        },
+        "Parsed-Filtered-FaissHNSW": {
+          "recall@1": 0.7933333333333333,
+          "recall@3": 0.8333333333333334,
+          "recall@5": 0.8766666666666667,
+          "mrr": 0.8183333333333334,
+          "wrong_version_rate": 0.20333333333333334,
+          "off_topic_rate": 0.0033333333333333335,
+          "wrong_version_share_of_errors": 0.9838709677419355
+        },
+        "Parsed-Filtered-HybridRRF": {
+          "recall@1": 0.7933333333333333,
+          "recall@3": 0.8366666666666667,
+          "recall@5": 0.8733333333333333,
+          "mrr": 0.8205555555555556,
+          "wrong_version_rate": 0.20666666666666667,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "FlatTable-SameRules": {
+          "recall@1": 0.8733333333333333,
+          "recall@3": 0.8766666666666667,
+          "recall@5": 0.8766666666666667,
+          "mrr": 0.8744444444444446,
+          "wrong_version_rate": 0.12333333333333334,
+          "off_topic_rate": 0.0033333333333333335,
+          "wrong_version_share_of_errors": 0.9736842105263158
+        },
+        "LegalHybridRetriever": {
+          "recall@1": 0.8733333333333333,
+          "recall@3": 0.8766666666666667,
+          "recall@5": 0.8766666666666667,
+          "mrr": 0.8744444444444446,
+          "wrong_version_rate": 0.12333333333333334,
+          "off_topic_rate": 0.0033333333333333335,
+          "wrong_version_share_of_errors": 0.9736842105263158
+        }
+      },
+      "strongest_baseline_name": "Filtered-FlatCosine",
+      "paired_difference_vs_strongest": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": -0.1,
+        "ci_low": -0.13666666666666666,
+        "ci_high": -0.06333333333333334,
+        "b_resamples": 20000,
+        "excludes_zero": true,
+        "is_statistically_superior": false
+      },
+      "paired_difference_vs_flattable_same_rules": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "b_resamples": 20000,
+        "excludes_zero": false,
+        "statement": "The graph structure adds 0.00% accuracy beyond a relational flat table with foreign-key metadata rules."
+      },
+      "paired_difference_vs_unfiltered_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.6333333333333333,
+        "ci_low": 0.5766666666666667,
+        "ci_high": 0.69,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "parser_ablation_vs_parsed_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.08,
+        "ci_low": 0.05,
+        "ci_high": 0.11333333333333333,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "hopfield_fallback_ablation": {
+        "under_default_to_current_true": {
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "statement": "Hopfield fallback is unexercised under default_to_current=True because untimed queries route to graph.retrieve_current()."
+        },
+        "under_default_to_current_false": {
+          "metric": "top1_in_force_accuracy",
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        }
+      },
+      "parser_accuracy": {
+        "overall_accuracy": 0.8766666666666667,
+        "seen_phrasings_count": 0,
+        "seen_phrasings_parser_acc": 0.0,
+        "held_out_phrasings_count": 300,
+        "held_out_phrasings_parser_acc": 0.8766666666666667,
+        "router_end_to_end_acc_seen": 0.0,
+        "router_end_to_end_acc_held": 0.8733333333333333
+      },
+      "query_type_breakdown": {
+        "point_valid_time": {
+          "count": 149,
+          "small_sample_alert": false,
+          "router_acc": 1.0,
+          "router_ci_low": 0.9748663821299904,
+          "router_ci_high": 0.9999999999999999,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.9748663821299904,
+          "strongest_ci_high": 0.9999999999999999,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.9748663821299904,
+          "flattable_ci_high": 0.9999999999999999,
+          "unfiltered_fc_acc": 0.2953020134228188,
+          "unfiltered_fc_ci_low": 0.2279434141727399,
+          "unfiltered_fc_ci_high": 0.37295021461968014
+        },
+        "bitemporal_known_as_of": {
+          "count": 25,
+          "small_sample_alert": true,
+          "router_acc": 0.64,
+          "router_ci_low": 0.44518497748164865,
+          "router_ci_high": 0.7975211922554178,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8668077490609515,
+          "strongest_ci_high": 0.9999999999999999,
+          "flattable_acc": 0.64,
+          "flattable_ci_low": 0.44518497748164865,
+          "flattable_ci_high": 0.7975211922554178,
+          "unfiltered_fc_acc": 0.12,
+          "unfiltered_fc_ci_low": 0.04166817150440358,
+          "unfiltered_fc_ci_high": 0.2995579392092732
+        },
+        "year_interval": {
+          "count": 54,
+          "small_sample_alert": false,
+          "router_acc": 0.46296296296296297,
+          "router_ci_low": 0.336899011179811,
+          "router_ci_high": 0.5939464397898851,
+          "strongest_acc": 0.8518518518518519,
+          "strongest_ci_low": 0.7339988471639411,
+          "strongest_ci_high": 0.9229693686239466,
+          "flattable_acc": 0.46296296296296297,
+          "flattable_ci_low": 0.336899011179811,
+          "flattable_ci_high": 0.5939464397898851,
+          "unfiltered_fc_acc": 0.24074074074074073,
+          "unfiltered_fc_ci_low": 0.14644291495284428,
+          "unfiltered_fc_ci_high": 0.36947524183502795
+        },
+        "before_amendment": {
+          "count": 29,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8830302015002593,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8830302015002593,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8830302015002593,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.2413793103448276,
+          "unfiltered_fc_ci_low": 0.12218422442520088,
+          "unfiltered_fc_ci_high": 0.42107601617811335
+        },
+        "current_in_force": {
+          "count": 25,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8668077490609515,
+          "router_ci_high": 0.9999999999999999,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8668077490609515,
+          "strongest_ci_high": 0.9999999999999999,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8668077490609515,
+          "flattable_ci_high": 0.9999999999999999,
+          "unfiltered_fc_acc": 0.08,
+          "unfiltered_fc_ci_low": 0.022220401284847563,
+          "unfiltered_fc_ci_high": 0.24966108950395313
+        },
+        "untimed_general": {
+          "count": 18,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8241207763533425,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8241207763533425,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8241207763533425,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.16666666666666666,
+          "unfiltered_fc_ci_low": 0.05836576805861446,
+          "unfiltered_fc_ci_high": 0.39222038103915724
+        }
+      }
+    },
+    "Held-Out Regulations (Seed 2026, Novel Topics & Phrasings)": {
+      "dataset_name": "Held-Out Regulations (Seed 2026, Novel Topics & Phrasings)",
+      "dataset_type_tag": "[Synthetic Only - Primary Headline]",
+      "fixed_evaluation_date": "2026-01-01",
+      "corpus_size": 539,
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "total_dev_configs_tried": 3,
+      "dev_tuning_results": [
+        {
+          "config_id": "router_fallback_fc",
+          "fallback": "flat_cosine",
+          "dev_top1_acc": 0.825
+        },
+        {
+          "config_id": "router_fallback_hopfield",
+          "fallback": "hopfield",
+          "dev_top1_acc": 0.825
+        },
+        {
+          "config_id": "router_fallback_bm25",
+          "fallback": "bm25",
+          "dev_top1_acc": 0.825
+        }
+      ],
+      "selected_dev_config": {
+        "fallback": "flat_cosine",
+        "config_id": "router_fallback_fc"
+      },
+      "summary_metrics": {
+        "Unfiltered-FlatCosine": {
+          "recall@1": 0.18666666666666668,
+          "recall@3": 0.57,
+          "recall@5": 0.8433333333333334,
+          "mrr": 0.4226362433862434,
+          "wrong_version_rate": 0.76,
+          "off_topic_rate": 0.05333333333333334,
+          "wrong_version_share_of_errors": 0.9344262295081968
+        },
+        "Unfiltered-BM25": {
+          "recall@1": 0.17333333333333334,
+          "recall@3": 0.5366666666666666,
+          "recall@5": 0.91,
+          "mrr": 0.4182777777777778,
+          "wrong_version_rate": 0.8266666666666667,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Unfiltered-Hopfield": {
+          "recall@1": 0.18666666666666668,
+          "recall@3": 0.57,
+          "recall@5": 0.8433333333333334,
+          "mrr": 0.4226362433862434,
+          "wrong_version_rate": 0.76,
+          "off_topic_rate": 0.05333333333333334,
+          "wrong_version_share_of_errors": 0.9344262295081968
+        },
+        "Filtered-FlatCosine": {
+          "recall@1": 0.9066666666666666,
+          "recall@3": 0.99,
+          "recall@5": 0.9966666666666667,
+          "mrr": 0.9487037037037036,
+          "wrong_version_rate": 0.02666666666666667,
+          "off_topic_rate": 0.06666666666666667,
+          "wrong_version_share_of_errors": 0.2857142857142857
+        },
+        "Filtered-BM25": {
+          "recall@1": 0.9666666666666667,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9833333333333333,
+          "wrong_version_rate": 0.03333333333333333,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Filtered-HybridRRF": {
+          "recall@1": 0.9666666666666667,
+          "recall@3": 0.9966666666666667,
+          "recall@5": 1.0,
+          "mrr": 0.9823333333333333,
+          "wrong_version_rate": 0.02666666666666667,
+          "off_topic_rate": 0.006666666666666667,
+          "wrong_version_share_of_errors": 0.8
+        },
+        "Parsed-Filtered-FlatCosine": {
+          "recall@1": 0.73,
+          "recall@3": 0.8333333333333334,
+          "recall@5": 0.8666666666666667,
+          "mrr": 0.7873465608465609,
+          "wrong_version_rate": 0.2,
+          "off_topic_rate": 0.07,
+          "wrong_version_share_of_errors": 0.7407407407407407
+        },
+        "Parsed-Filtered-FaissHNSW": {
+          "recall@1": 0.73,
+          "recall@3": 0.8333333333333334,
+          "recall@5": 0.8666666666666667,
+          "mrr": 0.7894669312169312,
+          "wrong_version_rate": 0.2,
+          "off_topic_rate": 0.07,
+          "wrong_version_share_of_errors": 0.7407407407407407
+        },
+        "Parsed-Filtered-HybridRRF": {
+          "recall@1": 0.79,
+          "recall@3": 0.84,
+          "recall@5": 0.8733333333333333,
+          "mrr": 0.8219761904761905,
+          "wrong_version_rate": 0.2,
+          "off_topic_rate": 0.01,
+          "wrong_version_share_of_errors": 0.9523809523809523
+        },
+        "FlatTable-SameRules": {
+          "recall@1": 0.8166666666666667,
+          "recall@3": 0.8633333333333333,
+          "recall@5": 0.87,
+          "mrr": 0.8403703703703703,
+          "wrong_version_rate": 0.11333333333333333,
+          "off_topic_rate": 0.07,
+          "wrong_version_share_of_errors": 0.6181818181818182
+        },
+        "LegalHybridRetriever": {
+          "recall@1": 0.8166666666666667,
+          "recall@3": 0.8633333333333333,
+          "recall@5": 0.87,
+          "mrr": 0.8409259259259259,
+          "wrong_version_rate": 0.11333333333333333,
+          "off_topic_rate": 0.07,
+          "wrong_version_share_of_errors": 0.6181818181818182
+        }
+      },
+      "strongest_baseline_name": "Filtered-BM25",
+      "paired_difference_vs_strongest": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": -0.15,
+        "ci_low": -0.19333333333333333,
+        "ci_high": -0.10666666666666667,
+        "b_resamples": 20000,
+        "excludes_zero": true,
+        "is_statistically_superior": false
+      },
+      "paired_difference_vs_flattable_same_rules": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "b_resamples": 20000,
+        "excludes_zero": false,
+        "statement": "The graph structure adds 0.00% accuracy beyond a relational flat table with foreign-key metadata rules."
+      },
+      "paired_difference_vs_unfiltered_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.63,
+        "ci_low": 0.5666666666666667,
+        "ci_high": 0.6933333333333334,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "parser_ablation_vs_parsed_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.08666666666666667,
+        "ci_low": 0.056666666666666664,
+        "ci_high": 0.12,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "hopfield_fallback_ablation": {
+        "under_default_to_current_true": {
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "statement": "Hopfield fallback is unexercised under default_to_current=True because untimed queries route to graph.retrieve_current()."
+        },
+        "under_default_to_current_false": {
+          "metric": "top1_in_force_accuracy",
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        }
+      },
+      "parser_accuracy": {
+        "overall_accuracy": 0.87,
+        "seen_phrasings_count": 0,
+        "seen_phrasings_parser_acc": 0.0,
+        "held_out_phrasings_count": 300,
+        "held_out_phrasings_parser_acc": 0.87,
+        "router_end_to_end_acc_seen": 0.0,
+        "router_end_to_end_acc_held": 0.8166666666666667
+      },
+      "query_type_breakdown": {
+        "point_valid_time": {
+          "count": 149,
+          "small_sample_alert": false,
+          "router_acc": 0.9395973154362416,
+          "router_ci_low": 0.8891975134869227,
+          "router_ci_high": 0.9678997754998474,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.9748663821299904,
+          "strongest_ci_high": 0.9999999999999999,
+          "flattable_acc": 0.9395973154362416,
+          "flattable_ci_low": 0.8891975134869227,
+          "flattable_ci_high": 0.9678997754998474,
+          "unfiltered_fc_acc": 0.19463087248322147,
+          "unfiltered_fc_ci_low": 0.13907147405785514,
+          "unfiltered_fc_ci_high": 0.26554033282919765
+        },
+        "bitemporal_known_as_of": {
+          "count": 25,
+          "small_sample_alert": true,
+          "router_acc": 0.52,
+          "router_ci_low": 0.3349851695035678,
+          "router_ci_high": 0.6996871404588704,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8668077490609515,
+          "strongest_ci_high": 0.9999999999999999,
+          "flattable_acc": 0.52,
+          "flattable_ci_low": 0.3349851695035678,
+          "flattable_ci_high": 0.6996871404588704,
+          "unfiltered_fc_acc": 0.0,
+          "unfiltered_fc_ci_low": 1.3877787807814457e-17,
+          "unfiltered_fc_ci_high": 0.13319225093904846
+        },
+        "year_interval": {
+          "count": 54,
+          "small_sample_alert": false,
+          "router_acc": 0.4444444444444444,
+          "router_ci_low": 0.32002464172229655,
+          "router_ci_high": 0.5762435347322474,
+          "strongest_acc": 0.8148148148148148,
+          "strongest_ci_low": 0.6916405221784752,
+          "strongest_ci_high": 0.8961731445791086,
+          "flattable_acc": 0.4444444444444444,
+          "flattable_ci_low": 0.32002464172229655,
+          "flattable_ci_high": 0.5762435347322474,
+          "unfiltered_fc_acc": 0.2777777777777778,
+          "unfiltered_fc_ci_low": 0.1761682765302237,
+          "unfiltered_fc_ci_high": 0.40890442928795256
+        },
+        "before_amendment": {
+          "count": 29,
+          "small_sample_alert": true,
+          "router_acc": 0.9655172413793104,
+          "router_ci_low": 0.8282447812067973,
+          "router_ci_high": 0.9938867857072374,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8830302015002593,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 0.9655172413793104,
+          "flattable_ci_low": 0.8282447812067973,
+          "flattable_ci_high": 0.9938867857072374,
+          "unfiltered_fc_acc": 0.2413793103448276,
+          "unfiltered_fc_ci_low": 0.12218422442520088,
+          "unfiltered_fc_ci_high": 0.42107601617811335
+        },
+        "current_in_force": {
+          "count": 25,
+          "small_sample_alert": true,
+          "router_acc": 0.96,
+          "router_ci_low": 0.8045593626380625,
+          "router_ci_high": 0.9929037664980127,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8668077490609515,
+          "strongest_ci_high": 0.9999999999999999,
+          "flattable_acc": 0.96,
+          "flattable_ci_low": 0.8045593626380625,
+          "flattable_ci_high": 0.9929037664980127,
+          "unfiltered_fc_acc": 0.2,
+          "unfiltered_fc_ci_low": 0.08860584686802572,
+          "unfiltered_fc_ci_high": 0.3913095036954033
+        },
+        "untimed_general": {
+          "count": 18,
+          "small_sample_alert": true,
+          "router_acc": 0.8888888888888888,
+          "router_ci_low": 0.672002348698212,
+          "router_ci_high": 0.9689804773543876,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8241207763533425,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 0.8888888888888888,
+          "flattable_ci_low": 0.672002348698212,
+          "flattable_ci_high": 0.9689804773543876,
+          "unfiltered_fc_acc": 0.0,
+          "unfiltered_fc_ci_low": 1.3877787807814457e-17,
+          "unfiltered_fc_ci_high": 0.17587922364665765
+        }
+      }
+    },
+    "eCFR Title 17 Regulations [Real Data - Small Case Study (N=47)]": {
+      "dataset_name": "eCFR Title 17 Regulations [Real Data - Small Case Study (N=47)]",
+      "dataset_type_tag": "[Real Data - Small Case Study]",
+      "fixed_evaluation_date": "2026-01-01",
+      "corpus_size": 32,
+      "dev_queries_count": 31,
+      "test_queries_count": 47,
+      "total_dev_configs_tried": 3,
+      "dev_tuning_results": [
+        {
+          "config_id": "router_fallback_fc",
+          "fallback": "flat_cosine",
+          "dev_top1_acc": 0.8064516129032258
+        },
+        {
+          "config_id": "router_fallback_hopfield",
+          "fallback": "hopfield",
+          "dev_top1_acc": 0.8064516129032258
+        },
+        {
+          "config_id": "router_fallback_bm25",
+          "fallback": "bm25",
+          "dev_top1_acc": 0.8064516129032258
+        }
+      ],
+      "selected_dev_config": {
+        "fallback": "flat_cosine",
+        "config_id": "router_fallback_fc"
+      },
+      "summary_metrics": {
+        "Unfiltered-FlatCosine": {
+          "recall@1": 0.1276595744680851,
+          "recall@3": 0.5957446808510638,
+          "recall@5": 0.8723404255319149,
+          "mrr": 0.4114319486659912,
+          "wrong_version_rate": 0.6382978723404256,
+          "off_topic_rate": 0.23404255319148937,
+          "wrong_version_share_of_errors": 0.7317073170731707
+        },
+        "Unfiltered-BM25": {
+          "recall@1": 0.3404255319148936,
+          "recall@3": 0.7659574468085106,
+          "recall@5": 0.851063829787234,
+          "mrr": 0.5508189800742991,
+          "wrong_version_rate": 0.5106382978723404,
+          "off_topic_rate": 0.14893617021276595,
+          "wrong_version_share_of_errors": 0.7741935483870968
+        },
+        "Unfiltered-Hopfield": {
+          "recall@1": 0.1276595744680851,
+          "recall@3": 0.574468085106383,
+          "recall@5": 0.8723404255319149,
+          "mrr": 0.4078267477203647,
+          "wrong_version_rate": 0.6382978723404256,
+          "off_topic_rate": 0.23404255319148937,
+          "wrong_version_share_of_errors": 0.7317073170731707
+        },
+        "Filtered-FlatCosine": {
+          "recall@1": 0.7872340425531915,
+          "recall@3": 0.9574468085106383,
+          "recall@5": 0.9787234042553191,
+          "mrr": 0.8776595744680851,
+          "wrong_version_rate": 0.06382978723404255,
+          "off_topic_rate": 0.14893617021276595,
+          "wrong_version_share_of_errors": 0.3
+        },
+        "Filtered-BM25": {
+          "recall@1": 0.851063829787234,
+          "recall@3": 0.9574468085106383,
+          "recall@5": 1.0,
+          "mrr": 0.9148936170212766,
+          "wrong_version_rate": 0.02127659574468085,
+          "off_topic_rate": 0.1276595744680851,
+          "wrong_version_share_of_errors": 0.14285714285714285
+        },
+        "Filtered-HybridRRF": {
+          "recall@1": 0.8723404255319149,
+          "recall@3": 0.9574468085106383,
+          "recall@5": 0.9787234042553191,
+          "mrr": 0.9202127659574468,
+          "wrong_version_rate": 0.0425531914893617,
+          "off_topic_rate": 0.0851063829787234,
+          "wrong_version_share_of_errors": 0.3333333333333333
+        },
+        "Parsed-Filtered-FlatCosine": {
+          "recall@1": 0.6808510638297872,
+          "recall@3": 0.8936170212765957,
+          "recall@5": 0.9787234042553191,
+          "mrr": 0.8063829787234043,
+          "wrong_version_rate": 0.1276595744680851,
+          "off_topic_rate": 0.19148936170212766,
+          "wrong_version_share_of_errors": 0.4
+        },
+        "Parsed-Filtered-FaissHNSW": {
+          "recall@1": 0.7021276595744681,
+          "recall@3": 0.9148936170212766,
+          "recall@5": 1.0,
+          "mrr": 0.8205673758865247,
+          "wrong_version_rate": 0.10638297872340426,
+          "off_topic_rate": 0.19148936170212766,
+          "wrong_version_share_of_errors": 0.35714285714285715
+        },
+        "Parsed-Filtered-HybridRRF": {
+          "recall@1": 0.7659574468085106,
+          "recall@3": 0.9361702127659575,
+          "recall@5": 0.9787234042553191,
+          "mrr": 0.8581560283687943,
+          "wrong_version_rate": 0.1276595744680851,
+          "off_topic_rate": 0.10638297872340426,
+          "wrong_version_share_of_errors": 0.5454545454545454
+        },
+        "FlatTable-SameRules": {
+          "recall@1": 0.6595744680851063,
+          "recall@3": 0.9148936170212766,
+          "recall@5": 0.9361702127659575,
+          "mrr": 0.7843971631205673,
+          "wrong_version_rate": 0.1276595744680851,
+          "off_topic_rate": 0.2127659574468085,
+          "wrong_version_share_of_errors": 0.375
+        },
+        "LegalHybridRetriever": {
+          "recall@1": 0.6595744680851063,
+          "recall@3": 0.9787234042553191,
+          "recall@5": 1.0,
+          "mrr": 0.8127659574468085,
+          "wrong_version_rate": 0.1276595744680851,
+          "off_topic_rate": 0.2127659574468085,
+          "wrong_version_share_of_errors": 0.375
+        }
+      },
+      "strongest_baseline_name": "Filtered-HybridRRF",
+      "paired_difference_vs_strongest": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": -0.2127659574468085,
+        "ci_low": -0.3404255319148936,
+        "ci_high": -0.0851063829787234,
+        "b_resamples": 20000,
+        "excludes_zero": true,
+        "is_statistically_superior": false
+      },
+      "paired_difference_vs_flattable_same_rules": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "b_resamples": 20000,
+        "excludes_zero": false,
+        "statement": "The graph structure adds 0.00% accuracy beyond a relational flat table with foreign-key metadata rules."
+      },
+      "paired_difference_vs_unfiltered_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.5319148936170213,
+        "ci_low": 0.3617021276595745,
+        "ci_high": 0.7021276595744681,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "parser_ablation_vs_parsed_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": -0.02127659574468085,
+        "ci_low": -0.14893617021276595,
+        "ci_high": 0.10638297872340426,
+        "b_resamples": 20000,
+        "excludes_zero": false
+      },
+      "hopfield_fallback_ablation": {
+        "under_default_to_current_true": {
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "statement": "Hopfield fallback is unexercised under default_to_current=True because untimed queries route to graph.retrieve_current()."
+        },
+        "under_default_to_current_false": {
+          "metric": "top1_in_force_accuracy",
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        }
+      },
+      "parser_accuracy": {
+        "overall_accuracy": 1.0,
+        "seen_phrasings_count": 25,
+        "seen_phrasings_parser_acc": 1.0,
+        "held_out_phrasings_count": 22,
+        "held_out_phrasings_parser_acc": 1.0,
+        "router_end_to_end_acc_seen": 0.64,
+        "router_end_to_end_acc_held": 0.6818181818181818
+      },
+      "query_type_breakdown": {
+        "before_amendment": {
+          "count": 7,
+          "small_sample_alert": true,
+          "router_acc": 0.5714285714285714,
+          "router_ci_low": 0.2504583645276572,
+          "router_ci_high": 0.8417801447485302,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.6456695649333126,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 0.5714285714285714,
+          "flattable_ci_low": 0.2504583645276572,
+          "flattable_ci_high": 0.8417801447485302,
+          "unfiltered_fc_acc": 0.2857142857142857,
+          "unfiltered_fc_ci_low": 0.08221892400405678,
+          "unfiltered_fc_ci_high": 0.6410655481673808
+        },
+        "point_valid_time": {
+          "count": 18,
+          "small_sample_alert": true,
+          "router_acc": 0.8888888888888888,
+          "router_ci_low": 0.672002348698212,
+          "router_ci_high": 0.9689804773543876,
+          "strongest_acc": 0.9444444444444444,
+          "strongest_ci_low": 0.7424269921812741,
+          "strongest_ci_high": 0.990124809021697,
+          "flattable_acc": 0.8888888888888888,
+          "flattable_ci_low": 0.672002348698212,
+          "flattable_ci_high": 0.9689804773543876,
+          "unfiltered_fc_acc": 0.1111111111111111,
+          "unfiltered_fc_ci_low": 0.03101952264561239,
+          "unfiltered_fc_ci_high": 0.32799765130178804
+        },
+        "year_interval": {
+          "count": 9,
+          "small_sample_alert": true,
+          "router_acc": 0.1111111111111111,
+          "router_ci_low": 0.019890887638544935,
+          "router_ci_high": 0.434999705576656,
+          "strongest_acc": 0.5555555555555556,
+          "strongest_ci_low": 0.2666512934954931,
+          "strongest_ci_high": 0.8112214789023354,
+          "flattable_acc": 0.1111111111111111,
+          "flattable_ci_low": 0.019890887638544935,
+          "flattable_ci_high": 0.434999705576656,
+          "unfiltered_fc_acc": 0.1111111111111111,
+          "unfiltered_fc_ci_low": 0.019890887638544935,
+          "unfiltered_fc_ci_high": 0.434999705576656
+        },
+        "bitemporal_known_as_of": {
+          "count": 5,
+          "small_sample_alert": true,
+          "router_acc": 0.8,
+          "router_ci_low": 0.3755346297625253,
+          "router_ci_high": 0.9637758913675698,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.5655175352168251,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 0.8,
+          "flattable_ci_low": 0.3755346297625253,
+          "flattable_ci_high": 0.9637758913675698,
+          "unfiltered_fc_acc": 0.2,
+          "unfiltered_fc_ci_low": 0.036224108632430085,
+          "unfiltered_fc_ci_high": 0.6244653702374747
+        },
+        "untimed_general": {
+          "count": 4,
+          "small_sample_alert": true,
+          "router_acc": 0.75,
+          "router_ci_low": 0.30064184258240184,
+          "router_ci_high": 0.9544127391902995,
+          "strongest_acc": 0.75,
+          "strongest_ci_low": 0.30064184258240184,
+          "strongest_ci_high": 0.9544127391902995,
+          "flattable_acc": 0.75,
+          "flattable_ci_low": 0.30064184258240184,
+          "flattable_ci_high": 0.9544127391902995,
+          "unfiltered_fc_acc": 0.0,
+          "unfiltered_fc_ci_low": 0.0,
+          "unfiltered_fc_ci_high": 0.4898908364545973
+        },
+        "current_in_force": {
+          "count": 4,
+          "small_sample_alert": true,
+          "router_acc": 0.75,
+          "router_ci_low": 0.30064184258240184,
+          "router_ci_high": 0.9544127391902995,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.5101091635454027,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 0.75,
+          "flattable_ci_low": 0.30064184258240184,
+          "flattable_ci_high": 0.9544127391902995,
+          "unfiltered_fc_acc": 0.0,
+          "unfiltered_fc_ci_low": 0.0,
+          "unfiltered_fc_ci_high": 0.4898908364545973
+        }
+      }
+    },
+    "Contracts (Used in Development, Seed 42)": {
+      "dataset_name": "Contracts (Used in Development, Seed 42)",
+      "dataset_type_tag": "[Synthetic Only - Used in Development]",
+      "fixed_evaluation_date": "2026-01-01",
+      "corpus_size": 538,
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "total_dev_configs_tried": 3,
+      "dev_tuning_results": [
+        {
+          "config_id": "router_fallback_fc",
+          "fallback": "flat_cosine",
+          "dev_top1_acc": 1.0
+        },
+        {
+          "config_id": "router_fallback_hopfield",
+          "fallback": "hopfield",
+          "dev_top1_acc": 1.0
+        },
+        {
+          "config_id": "router_fallback_bm25",
+          "fallback": "bm25",
+          "dev_top1_acc": 1.0
+        }
+      ],
+      "selected_dev_config": {
+        "fallback": "flat_cosine",
+        "config_id": "router_fallback_fc"
+      },
+      "summary_metrics": {
+        "Unfiltered-FlatCosine": {
+          "recall@1": 0.18,
+          "recall@3": 0.52,
+          "recall@5": 0.9066666666666666,
+          "mrr": 0.42153703703703704,
+          "wrong_version_rate": 0.82,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Unfiltered-BM25": {
+          "recall@1": 0.19,
+          "recall@3": 0.5633333333333334,
+          "recall@5": 0.94,
+          "mrr": 0.4406111111111111,
+          "wrong_version_rate": 0.81,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Unfiltered-Hopfield": {
+          "recall@1": 0.18,
+          "recall@3": 0.52,
+          "recall@5": 0.9066666666666666,
+          "mrr": 0.42153703703703704,
+          "wrong_version_rate": 0.82,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Filtered-FlatCosine": {
+          "recall@1": 0.9933333333333333,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9966666666666667,
+          "wrong_version_rate": 0.006666666666666667,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Filtered-BM25": {
+          "recall@1": 0.9766666666666667,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9883333333333333,
+          "wrong_version_rate": 0.023333333333333334,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Filtered-HybridRRF": {
+          "recall@1": 0.9933333333333333,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9966666666666667,
+          "wrong_version_rate": 0.006666666666666667,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Parsed-Filtered-FlatCosine": {
+          "recall@1": 0.9466666666666667,
+          "recall@3": 0.98,
+          "recall@5": 0.9933333333333333,
+          "mrr": 0.965388888888889,
+          "wrong_version_rate": 0.05333333333333334,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Parsed-Filtered-FaissHNSW": {
+          "recall@1": 0.9466666666666667,
+          "recall@3": 0.98,
+          "recall@5": 0.9933333333333333,
+          "mrr": 0.965388888888889,
+          "wrong_version_rate": 0.05333333333333334,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Parsed-Filtered-HybridRRF": {
+          "recall@1": 0.9566666666666667,
+          "recall@3": 0.98,
+          "recall@5": 1.0,
+          "mrr": 0.972111111111111,
+          "wrong_version_rate": 0.043333333333333335,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "FlatTable-SameRules": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "wrong_version_rate": 0.0,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 0.0
+        },
+        "LegalHybridRetriever": {
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "wrong_version_rate": 0.0,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 0.0
+        }
+      },
+      "strongest_baseline_name": "FlatTable-SameRules",
+      "paired_difference_vs_strongest": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "b_resamples": 20000,
+        "excludes_zero": false,
+        "is_statistically_superior": false
+      },
+      "paired_difference_vs_flattable_same_rules": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "b_resamples": 20000,
+        "excludes_zero": false,
+        "statement": "The graph structure adds 0.00% accuracy beyond a relational flat table with foreign-key metadata rules."
+      },
+      "paired_difference_vs_unfiltered_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.82,
+        "ci_low": 0.7766666666666666,
+        "ci_high": 0.86,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "parser_ablation_vs_parsed_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.05333333333333334,
+        "ci_low": 0.03,
+        "ci_high": 0.08,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "hopfield_fallback_ablation": {
+        "under_default_to_current_true": {
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "statement": "Hopfield fallback is unexercised under default_to_current=True because untimed queries route to graph.retrieve_current()."
+        },
+        "under_default_to_current_false": {
+          "metric": "top1_in_force_accuracy",
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        }
+      },
+      "parser_accuracy": {
+        "overall_accuracy": 0.8933333333333333,
+        "seen_phrasings_count": 132,
+        "seen_phrasings_parser_acc": 0.8863636363636364,
+        "held_out_phrasings_count": 168,
+        "held_out_phrasings_parser_acc": 0.8988095238095238,
+        "router_end_to_end_acc_seen": 1.0,
+        "router_end_to_end_acc_held": 1.0
+      },
+      "query_type_breakdown": {
+        "point_valid_time": {
+          "count": 166,
+          "small_sample_alert": false,
+          "router_acc": 1.0,
+          "router_ci_low": 0.9773820900540565,
+          "router_ci_high": 0.9999999999999999,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.9773820900540565,
+          "strongest_ci_high": 0.9999999999999999,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.9773820900540565,
+          "flattable_ci_high": 0.9999999999999999,
+          "unfiltered_fc_acc": 0.19879518072289157,
+          "unfiltered_fc_ci_low": 0.14520172584970303,
+          "unfiltered_fc_ci_high": 0.26601388255146774
+        },
+        "year_interval": {
+          "count": 59,
+          "small_sample_alert": false,
+          "router_acc": 1.0,
+          "router_ci_low": 0.9388706294732116,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.9388706294732116,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.9388706294732116,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.2542372881355932,
+          "unfiltered_fc_ci_low": 0.16055977573236907,
+          "unfiltered_fc_ci_high": 0.37796144028927275
+        },
+        "bitemporal_known_as_of": {
+          "count": 22,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8513451253913791,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8513451253913791,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8513451253913791,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.09090909090909091,
+          "unfiltered_fc_ci_low": 0.025295428990995267,
+          "unfiltered_fc_ci_high": 0.27814946841605814
+        },
+        "current_in_force": {
+          "count": 21,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8453609810751531,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8453609810751531,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8453609810751531,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.09523809523809523,
+          "unfiltered_fc_ci_low": 0.02651876743807452,
+          "unfiltered_fc_ci_high": 0.2891413907391826
+        },
+        "untimed_general": {
+          "count": 16,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8063923194655637,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8063923194655637,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8063923194655637,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.0,
+          "unfiltered_fc_ci_low": 0.0,
+          "unfiltered_fc_ci_high": 0.1936076805344365
+        },
+        "before_amendment": {
+          "count": 16,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8063923194655637,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8063923194655637,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8063923194655637,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.125,
+          "unfiltered_fc_ci_low": 0.03497748774324047,
+          "unfiltered_fc_ci_high": 0.36022827265758695
+        }
+      }
+    },
+    "Regulations (Used in Development, Seed 1337)": {
+      "dataset_name": "Regulations (Used in Development, Seed 1337)",
+      "dataset_type_tag": "[Synthetic Only - Used in Development]",
+      "fixed_evaluation_date": "2026-01-01",
+      "corpus_size": 546,
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "total_dev_configs_tried": 3,
+      "dev_tuning_results": [
+        {
+          "config_id": "router_fallback_fc",
+          "fallback": "flat_cosine",
+          "dev_top1_acc": 0.985
+        },
+        {
+          "config_id": "router_fallback_hopfield",
+          "fallback": "hopfield",
+          "dev_top1_acc": 0.985
+        },
+        {
+          "config_id": "router_fallback_bm25",
+          "fallback": "bm25",
+          "dev_top1_acc": 0.985
+        }
+      ],
+      "selected_dev_config": {
+        "fallback": "flat_cosine",
+        "config_id": "router_fallback_fc"
+      },
+      "summary_metrics": {
+        "Unfiltered-FlatCosine": {
+          "recall@1": 0.17666666666666667,
+          "recall@3": 0.5233333333333333,
+          "recall@5": 0.76,
+          "mrr": 0.39257804232804233,
+          "wrong_version_rate": 0.8133333333333334,
+          "off_topic_rate": 0.01,
+          "wrong_version_share_of_errors": 0.9878542510121457
+        },
+        "Unfiltered-BM25": {
+          "recall@1": 0.14333333333333334,
+          "recall@3": 0.44666666666666666,
+          "recall@5": 0.8466666666666667,
+          "mrr": 0.37183333333333335,
+          "wrong_version_rate": 0.8566666666666667,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Unfiltered-Hopfield": {
+          "recall@1": 0.17666666666666667,
+          "recall@3": 0.5233333333333333,
+          "recall@5": 0.76,
+          "mrr": 0.39257804232804233,
+          "wrong_version_rate": 0.8133333333333334,
+          "off_topic_rate": 0.01,
+          "wrong_version_share_of_errors": 0.9878542510121457
+        },
+        "Filtered-FlatCosine": {
+          "recall@1": 0.9433333333333334,
+          "recall@3": 0.9966666666666667,
+          "recall@5": 0.9966666666666667,
+          "mrr": 0.97,
+          "wrong_version_rate": 0.04,
+          "off_topic_rate": 0.016666666666666666,
+          "wrong_version_share_of_errors": 0.7058823529411765
+        },
+        "Filtered-BM25": {
+          "recall@1": 0.96,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.98,
+          "wrong_version_rate": 0.04,
+          "off_topic_rate": 0.0,
+          "wrong_version_share_of_errors": 1.0
+        },
+        "Filtered-HybridRRF": {
+          "recall@1": 0.9566666666666667,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9777777777777777,
+          "wrong_version_rate": 0.04,
+          "off_topic_rate": 0.0033333333333333335,
+          "wrong_version_share_of_errors": 0.9230769230769231
+        },
+        "Parsed-Filtered-FlatCosine": {
+          "recall@1": 0.86,
+          "recall@3": 0.9566666666666667,
+          "recall@5": 0.9866666666666667,
+          "mrr": 0.9139444444444444,
+          "wrong_version_rate": 0.12333333333333334,
+          "off_topic_rate": 0.016666666666666666,
+          "wrong_version_share_of_errors": 0.8809523809523809
+        },
+        "Parsed-Filtered-FaissHNSW": {
+          "recall@1": 0.86,
+          "recall@3": 0.9566666666666667,
+          "recall@5": 0.9866666666666667,
+          "mrr": 0.9139444444444444,
+          "wrong_version_rate": 0.12333333333333334,
+          "off_topic_rate": 0.016666666666666666,
+          "wrong_version_share_of_errors": 0.8809523809523809
+        },
+        "Parsed-Filtered-HybridRRF": {
+          "recall@1": 0.8666666666666667,
+          "recall@3": 0.9633333333333334,
+          "recall@5": 0.9933333333333333,
+          "mrr": 0.9180873015873016,
+          "wrong_version_rate": 0.13,
+          "off_topic_rate": 0.0033333333333333335,
+          "wrong_version_share_of_errors": 0.975
+        },
+        "FlatTable-SameRules": {
+          "recall@1": 0.9833333333333333,
+          "recall@3": 0.9966666666666667,
+          "recall@5": 0.9966666666666667,
+          "mrr": 0.99,
+          "wrong_version_rate": 0.0,
+          "off_topic_rate": 0.016666666666666666,
+          "wrong_version_share_of_errors": 0.0
+        },
+        "LegalHybridRetriever": {
+          "recall@1": 0.9833333333333333,
+          "recall@3": 0.9966666666666667,
+          "recall@5": 0.9966666666666667,
+          "mrr": 0.99,
+          "wrong_version_rate": 0.0,
+          "off_topic_rate": 0.016666666666666666,
+          "wrong_version_share_of_errors": 0.0
+        }
+      },
+      "strongest_baseline_name": "FlatTable-SameRules",
+      "paired_difference_vs_strongest": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "b_resamples": 20000,
+        "excludes_zero": false,
+        "is_statistically_superior": false
+      },
+      "paired_difference_vs_flattable_same_rules": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "b_resamples": 20000,
+        "excludes_zero": false,
+        "statement": "The graph structure adds 0.00% accuracy beyond a relational flat table with foreign-key metadata rules."
+      },
+      "paired_difference_vs_unfiltered_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.8066666666666666,
+        "ci_low": 0.76,
+        "ci_high": 0.85,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "parser_ablation_vs_parsed_fc": {
+        "metric": "top1_in_force_accuracy",
+        "mean_difference": 0.12333333333333334,
+        "ci_low": 0.08666666666666667,
+        "ci_high": 0.16333333333333333,
+        "b_resamples": 20000,
+        "excludes_zero": true
+      },
+      "hopfield_fallback_ablation": {
+        "under_default_to_current_true": {
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "statement": "Hopfield fallback is unexercised under default_to_current=True because untimed queries route to graph.retrieve_current()."
+        },
+        "under_default_to_current_false": {
+          "metric": "top1_in_force_accuracy",
+          "mean_difference": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "b_resamples": 20000,
+          "excludes_zero": false
+        }
+      },
+      "parser_accuracy": {
+        "overall_accuracy": 0.8833333333333333,
+        "seen_phrasings_count": 145,
+        "seen_phrasings_parser_acc": 0.9103448275862069,
+        "held_out_phrasings_count": 155,
+        "held_out_phrasings_parser_acc": 0.8580645161290322,
+        "router_end_to_end_acc_seen": 1.0,
+        "router_end_to_end_acc_held": 0.967741935483871
+      },
+      "query_type_breakdown": {
+        "before_amendment": {
+          "count": 33,
+          "small_sample_alert": false,
+          "router_acc": 1.0,
+          "router_ci_low": 0.895730002457548,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.895730002457548,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.895730002457548,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.24242424242424243,
+          "unfiltered_fc_ci_low": 0.1283171337717501,
+          "unfiltered_fc_ci_high": 0.4102461982955736
+        },
+        "point_valid_time": {
+          "count": 156,
+          "small_sample_alert": false,
+          "router_acc": 0.9935897435897436,
+          "router_ci_low": 0.9645871355648048,
+          "router_ci_high": 0.998867534682875,
+          "strongest_acc": 0.9935897435897436,
+          "strongest_ci_low": 0.9645871355648048,
+          "strongest_ci_high": 0.998867534682875,
+          "flattable_acc": 0.9935897435897436,
+          "flattable_ci_low": 0.9645871355648048,
+          "flattable_ci_high": 0.998867534682875,
+          "unfiltered_fc_acc": 0.1858974358974359,
+          "unfiltered_fc_ci_low": 0.13266698335879779,
+          "unfiltered_fc_ci_high": 0.2542254992108603
+        },
+        "bitemporal_known_as_of": {
+          "count": 25,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8668077490609515,
+          "router_ci_high": 0.9999999999999999,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8668077490609515,
+          "strongest_ci_high": 0.9999999999999999,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8668077490609515,
+          "flattable_ci_high": 0.9999999999999999,
+          "unfiltered_fc_acc": 0.0,
+          "unfiltered_fc_ci_low": 1.3877787807814457e-17,
+          "unfiltered_fc_ci_high": 0.13319225093904846
+        },
+        "year_interval": {
+          "count": 40,
+          "small_sample_alert": false,
+          "router_acc": 1.0,
+          "router_ci_low": 0.9123783988027135,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.9123783988027135,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.9123783988027135,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.225,
+          "unfiltered_fc_ci_low": 0.12316091323540743,
+          "unfiltered_fc_ci_high": 0.37503096742310027
+        },
+        "untimed_general": {
+          "count": 22,
+          "small_sample_alert": true,
+          "router_acc": 1.0,
+          "router_ci_low": 0.8513451253913791,
+          "router_ci_high": 1.0,
+          "strongest_acc": 1.0,
+          "strongest_ci_low": 0.8513451253913791,
+          "strongest_ci_high": 1.0,
+          "flattable_acc": 1.0,
+          "flattable_ci_low": 0.8513451253913791,
+          "flattable_ci_high": 1.0,
+          "unfiltered_fc_acc": 0.22727272727272727,
+          "unfiltered_fc_ci_low": 0.10123039985248514,
+          "unfiltered_fc_ci_high": 0.4343995317522171
+        },
+        "current_in_force": {
+          "count": 24,
+          "small_sample_alert": true,
+          "router_acc": 0.8333333333333334,
+          "router_ci_low": 0.6414692935030095,
+          "router_ci_high": 0.9332132367136705,
+          "strongest_acc": 0.8333333333333334,
+          "strongest_ci_low": 0.6414692935030095,
+          "strongest_ci_high": 0.9332132367136705,
+          "flattable_acc": 0.8333333333333334,
+          "flattable_ci_low": 0.6414692935030095,
+          "flattable_ci_high": 0.9332132367136705,
+          "unfiltered_fc_acc": 0.08333333333333333,
+          "unfiltered_fc_ci_low": 0.02315881529704332,
+          "unfiltered_fc_ci_high": 0.2584880219321068
+        }
+      }
+    }
+  }
+}

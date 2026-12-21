@@ -1,0 +1,800 @@
+{
+  "environment": {
+    "python_version": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch_version": "2.11.0+cpu",
+    "cuda_available": false,
+    "device": "cpu",
+    "sentence_transformers_version": "5.4.0",
+    "transformers_version": "5.5.3",
+    "datasets_version": "5.0.1"
+  },
+  "target_numbers": {
+    "HotpotQA (Distractor)": {
+      "A": 0.6933,
+      "E": 0.74,
+      "D": 0.7,
+      "D_minus_E": -0.04
+    },
+    "MuSiQue": {
+      "A": 0.2367,
+      "E": 0.2733,
+      "D": 0.26,
+      "D_minus_E": -0.0133
+    },
+    "2WikiMultiHopQA": {
+      "A": 0.4267,
+      "E": 0.55,
+      "D": 0.5,
+      "D_minus_E": -0.05
+    }
+  },
+  "datasets": {
+    "HotpotQA (Distractor)": {
+      "corpus_size": 4922,
+      "corpus_sha256": "ee75ffd133b5f12688ed4409bea962163fce8abf5a4bd01c1cefc1608a450bd4",
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "skipped_invalid_dev": 0,
+      "skipped_invalid_test": 0,
+      "dev_scores": {
+        "Method A: FlatCosine": 0.635,
+        "Method B: Hopfield Control (n=1)": 0.635,
+        "Method C: Hopfield Residual (beta=30.0, iter=1)": 0.64,
+        "Method D: Designed Multi-Hop Hopfield (w=16.0)": 0.68,
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=32.0)": 0.675,
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": 0.68,
+        "Method E: Iterative Text Baseline": 0.695,
+        "Method E': Iterative Text (RRF k=60)": 0.705,
+        "Method F: Rocchio PRF (alpha=0.3, k=3)": 0.645,
+        "Method G1: BM25": 0.625,
+        "Method G2: HybridRRF": 0.715,
+        "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.77,
+        "Method H: Oracle hop-1 for vector mixing (w=16.0)": 0.565,
+        "Method H': Oracle hop-1 (RRF k=60) (w=32.0)": 0.84,
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.8,
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.845
+      },
+      "strongest_dev_baseline": "Baseline G2->E: Hybrid first stage then iterative text (RRF)",
+      "test_results": {
+        "Method A: FlatCosine": {
+          "all_in_10": 0.6933333333333334,
+          "wilson_ci_low": 0.6389838112035251,
+          "wilson_ci_high": 0.7427942399229839,
+          "hop1_in_10": 0.8333333333333334,
+          "hop2_in_10": 0.8466666666666667,
+          "latency_ms": 0.5319309999996827
+        },
+        "Method B: Hopfield Control (n=1)": {
+          "all_in_10": 0.6933333333333334,
+          "wilson_ci_low": 0.6389838112035251,
+          "wilson_ci_high": 0.7427942399229839,
+          "hop1_in_10": 0.8333333333333334,
+          "hop2_in_10": 0.8466666666666667,
+          "latency_ms": 0.5347663333335125
+        },
+        "Method C: Hopfield Residual (beta=30.0, iter=1)": {
+          "all_in_10": 0.6533333333333333,
+          "wilson_ci_low": 0.5978480299293977,
+          "wilson_ci_high": 0.7049414588950748,
+          "hop1_in_10": 0.8,
+          "hop2_in_10": 0.8366666666666667,
+          "latency_ms": 1.036741666666785
+        },
+        "Method D: Designed Multi-Hop Hopfield (w=16.0)": {
+          "all_in_10": 0.7,
+          "wilson_ci_low": 0.6458824752950584,
+          "wilson_ci_high": 0.749060336215123,
+          "hop1_in_10": 0.8233333333333334,
+          "hop2_in_10": 0.8533333333333334,
+          "latency_ms": 1.519135333332997
+        },
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=32.0)": {
+          "all_in_10": 0.7066666666666667,
+          "wilson_ci_low": 0.6527939127218992,
+          "wilson_ci_high": 0.755313659171955,
+          "hop1_in_10": 0.82,
+          "hop2_in_10": 0.87,
+          "latency_ms": 1.5048783333334843
+        },
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": {
+          "all_in_10": 0.7,
+          "wilson_ci_low": 0.6458824752950584,
+          "wilson_ci_high": 0.749060336215123,
+          "hop1_in_10": 0.8233333333333334,
+          "hop2_in_10": 0.8533333333333334,
+          "latency_ms": 1.139962333333339
+        },
+        "Method E: Iterative Text Baseline": {
+          "all_in_10": 0.74,
+          "wilson_ci_low": 0.6875519770721528,
+          "wilson_ci_high": 0.7863793967400652,
+          "hop1_in_10": 0.85,
+          "hop2_in_10": 0.8733333333333333,
+          "latency_ms": 0.5413593333332756
+        },
+        "Method E': Iterative Text (RRF k=60)": {
+          "all_in_10": 0.7466666666666667,
+          "wilson_ci_low": 0.6945458844004171,
+          "wilson_ci_high": 0.7925502497954735,
+          "hop1_in_10": 0.84,
+          "hop2_in_10": 0.8933333333333333,
+          "latency_ms": 0.9179356666663807
+        },
+        "Method F: Rocchio PRF (alpha=0.3, k=3)": {
+          "all_in_10": 0.6733333333333333,
+          "wilson_ci_low": 0.6183622089237593,
+          "wilson_ci_high": 0.7239215610517313,
+          "hop1_in_10": 0.8166666666666667,
+          "hop2_in_10": 0.8433333333333334,
+          "latency_ms": 1.136812333333334
+        },
+        "Method G1: BM25": {
+          "all_in_10": 0.52,
+          "wilson_ci_low": 0.4635710820137406,
+          "wilson_ci_high": 0.5759231991372776,
+          "hop1_in_10": 0.7433333333333333,
+          "hop2_in_10": 0.72,
+          "latency_ms": 22.902831333333324
+        },
+        "Method G2: HybridRRF": {
+          "all_in_10": 0.6666666666666666,
+          "wilson_ci_low": 0.6115124568840807,
+          "wilson_ci_high": 0.7176065527077372,
+          "hop1_in_10": 0.8166666666666667,
+          "hop2_in_10": 0.8366666666666667,
+          "latency_ms": 40.93075233333366
+        },
+        "Baseline G2->E: Hybrid first stage then iterative text (RRF)": {
+          "all_in_10": 0.7633333333333333,
+          "wilson_ci_low": 0.7120967390716028,
+          "wilson_ci_high": 0.8079112960834695,
+          "hop1_in_10": 0.8766666666666667,
+          "hop2_in_10": 0.88,
+          "latency_ms": 46.18219499999971
+        },
+        "Method H: Oracle hop-1 for vector mixing (w=16.0)": {
+          "all_in_10": 0.5466666666666666,
+          "wilson_ci_low": 0.49009847513929183,
+          "wilson_ci_high": 0.6020548475464171,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.5466666666666666,
+          "latency_ms": 1.2106233333338423
+        },
+        "Method H': Oracle hop-1 (RRF k=60) (w=32.0)": {
+          "all_in_10": 0.8666666666666667,
+          "wilson_ci_low": 0.8235282379361116,
+          "wilson_ci_high": 0.9005335831658879,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.8666666666666667,
+          "latency_ms": 1.818381999999777
+        },
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": {
+          "all_in_10": 0.8,
+          "wilson_ci_low": 0.7510710762322137,
+          "wilson_ci_high": 0.8413431410330587,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.8,
+          "latency_ms": 0.7074836666667277
+        },
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": {
+          "all_in_10": 0.8933333333333333,
+          "wilson_ci_low": 0.8532967116826325,
+          "wilson_ci_high": 0.9234241509540578,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.8933333333333333,
+          "latency_ms": 1.711491666666613
+        }
+      },
+      "paired_diffs": {
+        "D_vs_E": {
+          "mean": -0.04,
+          "ci_low": -0.07,
+          "ci_high": -0.013333333333333334,
+          "excludes_zero": true
+        },
+        "D_prime_vs_E": {
+          "mean": -0.03333333333333333,
+          "ci_low": -0.06666666666666667,
+          "ci_high": 0.0,
+          "excludes_zero": false
+        },
+        "D_vs_strongest": {
+          "baseline": "Baseline G2->E: Hybrid first stage then iterative text (RRF)",
+          "mean": -0.06333333333333334,
+          "ci_low": -0.11,
+          "ci_high": -0.016666666666666666,
+          "excludes_zero": true
+        },
+        "D_prime_vs_strongest": {
+          "baseline": "Baseline G2->E: Hybrid first stage then iterative text (RRF)",
+          "mean": -0.056666666666666664,
+          "ci_low": -0.1,
+          "ci_high": -0.013333333333333334,
+          "excludes_zero": true
+        },
+        "D_vs_A": {
+          "mean": 0.006666666666666667,
+          "ci_low": -0.03666666666666667,
+          "ci_high": 0.05,
+          "excludes_zero": false
+        },
+        "D_prime_vs_A": {
+          "mean": 0.013333333333333334,
+          "ci_low": -0.02666666666666667,
+          "ci_high": 0.05333333333333334,
+          "excludes_zero": false
+        },
+        "G2_to_E_vs_strongest": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "excludes_zero": false
+        }
+      },
+      "question_type_breakdown": {
+        "comparison": {
+          "count": 60,
+          "flag_n_less_30": false,
+          "scores": {
+            "Method A: FlatCosine": 0.85,
+            "Method B: Hopfield Control (n=1)": 0.85,
+            "Method C: Hopfield Residual (beta=30.0, iter=1)": 0.6,
+            "Method D: Designed Multi-Hop Hopfield (w=16.0)": 0.75,
+            "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=32.0)": 0.75,
+            "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": 0.75,
+            "Method E: Iterative Text Baseline": 0.8166666666666667,
+            "Method E': Iterative Text (RRF k=60)": 0.8166666666666667,
+            "Method F: Rocchio PRF (alpha=0.3, k=3)": 0.8333333333333334,
+            "Method G1: BM25": 0.7666666666666667,
+            "Method G2: HybridRRF": 0.8833333333333333,
+            "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.95,
+            "Method H: Oracle hop-1 for vector mixing (w=16.0)": 0.1,
+            "Method H': Oracle hop-1 (RRF k=60) (w=32.0)": 0.9,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.7166666666666667,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.9333333333333333
+          }
+        },
+        "bridge": {
+          "count": 240,
+          "flag_n_less_30": false,
+          "scores": {
+            "Method A: FlatCosine": 0.6541666666666667,
+            "Method B: Hopfield Control (n=1)": 0.6541666666666667,
+            "Method C: Hopfield Residual (beta=30.0, iter=1)": 0.6666666666666666,
+            "Method D: Designed Multi-Hop Hopfield (w=16.0)": 0.6875,
+            "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=32.0)": 0.6958333333333333,
+            "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": 0.6875,
+            "Method E: Iterative Text Baseline": 0.7208333333333333,
+            "Method E': Iterative Text (RRF k=60)": 0.7291666666666666,
+            "Method F: Rocchio PRF (alpha=0.3, k=3)": 0.6333333333333333,
+            "Method G1: BM25": 0.4583333333333333,
+            "Method G2: HybridRRF": 0.6125,
+            "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.7166666666666667,
+            "Method H: Oracle hop-1 for vector mixing (w=16.0)": 0.6583333333333333,
+            "Method H': Oracle hop-1 (RRF k=60) (w=32.0)": 0.8583333333333333,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.8208333333333333,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.8833333333333333
+          }
+        }
+      },
+      "replication_gate": {
+        "pass_a": true,
+        "pass_e": true,
+        "pass_de": true,
+        "overall_pass": true
+      }
+    },
+    "MuSiQue": {
+      "corpus_size": 6950,
+      "corpus_sha256": "35a97a2039e3eff611c20846974270f0325da392060c2273edead7f202f88503",
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "skipped_invalid_dev": 0,
+      "skipped_invalid_test": 0,
+      "dev_scores": {
+        "Method A: FlatCosine": 0.2,
+        "Method B: Hopfield Control (n=1)": 0.2,
+        "Method C: Hopfield Residual (beta=300.0, iter=1)": 0.23,
+        "Method D: Designed Multi-Hop Hopfield (w=16.0)": 0.24,
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": 0.265,
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": 0.24,
+        "Method E: Iterative Text Baseline": 0.28,
+        "Method E': Iterative Text (RRF k=60)": 0.31,
+        "Method F: Rocchio PRF (alpha=0.8, k=1)": 0.215,
+        "Method G1: BM25": 0.11,
+        "Method G2: HybridRRF": 0.19,
+        "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.28,
+        "Method H: Oracle hop-1 for vector mixing (w=16.0)": 0.225,
+        "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": 0.375,
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.335,
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.425
+      },
+      "strongest_dev_baseline": "Method E': Iterative Text (RRF k=60)",
+      "test_results": {
+        "Method A: FlatCosine": {
+          "all_in_10": 0.23666666666666666,
+          "wilson_ci_low": 0.19208870391653038,
+          "wilson_ci_high": 0.28790326092839713,
+          "hop1_in_10": 0.8066666666666666,
+          "hop2_in_10": 0.36666666666666664,
+          "latency_ms": 0.8575696666669804
+        },
+        "Method B: Hopfield Control (n=1)": {
+          "all_in_10": 0.23666666666666666,
+          "wilson_ci_low": 0.19208870391653038,
+          "wilson_ci_high": 0.28790326092839713,
+          "hop1_in_10": 0.8066666666666666,
+          "hop2_in_10": 0.36666666666666664,
+          "latency_ms": 1.1112196666666325
+        },
+        "Method C: Hopfield Residual (beta=300.0, iter=1)": {
+          "all_in_10": 0.19,
+          "wilson_ci_low": 0.14963485033440665,
+          "wilson_ci_high": 0.23820379182481183,
+          "hop1_in_10": 0.63,
+          "hop2_in_10": 0.39,
+          "latency_ms": 2.8845780000006016
+        },
+        "Method D: Designed Multi-Hop Hopfield (w=16.0)": {
+          "all_in_10": 0.26,
+          "wilson_ci_low": 0.21362060325993487,
+          "wilson_ci_high": 0.3124480229278472,
+          "hop1_in_10": 0.69,
+          "hop2_in_10": 0.4,
+          "latency_ms": 2.765204666667008
+        },
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": {
+          "all_in_10": 0.26666666666666666,
+          "wilson_ci_low": 0.21980599244000376,
+          "wilson_ci_high": 0.31942739413145094,
+          "hop1_in_10": 0.7433333333333333,
+          "hop2_in_10": 0.4266666666666667,
+          "latency_ms": 2.4561003333337794
+        },
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": {
+          "all_in_10": 0.26,
+          "wilson_ci_low": 0.21362060325993487,
+          "wilson_ci_high": 0.3124480229278472,
+          "hop1_in_10": 0.69,
+          "hop2_in_10": 0.4,
+          "latency_ms": 1.6124339999995148
+        },
+        "Method E: Iterative Text Baseline": {
+          "all_in_10": 0.2733333333333333,
+          "wilson_ci_low": 0.22600557283569578,
+          "wilson_ci_high": 0.3263925741194317,
+          "hop1_in_10": 0.7233333333333334,
+          "hop2_in_10": 0.44,
+          "latency_ms": 0.7880460000001221
+        },
+        "Method E': Iterative Text (RRF k=60)": {
+          "all_in_10": 0.2833333333333333,
+          "wilson_ci_low": 0.2353308526310286,
+          "wilson_ci_high": 0.33681443489960794,
+          "hop1_in_10": 0.7566666666666667,
+          "hop2_in_10": 0.44,
+          "latency_ms": 1.455758000000363
+        },
+        "Method F: Rocchio PRF (alpha=0.8, k=1)": {
+          "all_in_10": 0.19333333333333333,
+          "wilson_ci_low": 0.15263726685545376,
+          "wilson_ci_high": 0.2417837554956011,
+          "hop1_in_10": 0.6366666666666667,
+          "hop2_in_10": 0.38,
+          "latency_ms": 1.6797256666662481
+        },
+        "Method G1: BM25": {
+          "all_in_10": 0.07666666666666666,
+          "wilson_ci_low": 0.051627611786607464,
+          "wilson_ci_high": 0.1124101038501748,
+          "hop1_in_10": 0.55,
+          "hop2_in_10": 0.17333333333333334,
+          "latency_ms": 51.1463493333334
+        },
+        "Method G2: HybridRRF": {
+          "all_in_10": 0.17,
+          "wilson_ci_low": 0.13173009843992434,
+          "wilson_ci_high": 0.21661426256827604,
+          "hop1_in_10": 0.76,
+          "hop2_in_10": 0.31666666666666665,
+          "latency_ms": 70.60771933333324
+        },
+        "Baseline G2->E: Hybrid first stage then iterative text (RRF)": {
+          "all_in_10": 0.26,
+          "wilson_ci_low": 0.21362060325993487,
+          "wilson_ci_high": 0.3124480229278472,
+          "hop1_in_10": 0.7366666666666667,
+          "hop2_in_10": 0.42333333333333334,
+          "latency_ms": 70.8024023333337
+        },
+        "Method H: Oracle hop-1 for vector mixing (w=16.0)": {
+          "all_in_10": 0.17333333333333334,
+          "wilson_ci_low": 0.13470060049746765,
+          "wilson_ci_high": 0.22022614070256905,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.26666666666666666,
+          "latency_ms": 1.5266953333336157
+        },
+        "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": {
+          "all_in_10": 0.32666666666666666,
+          "wilson_ci_low": 0.2760784389482685,
+          "wilson_ci_high": 0.3816377910762407,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.44333333333333336,
+          "latency_ms": 2.184962999999698
+        },
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": {
+          "all_in_10": 0.29333333333333333,
+          "wilson_ci_low": 0.24468634082804494,
+          "wilson_ci_high": 0.34720608727810065,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.44666666666666666,
+          "latency_ms": 1.0349233333333054
+        },
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": {
+          "all_in_10": 0.35333333333333333,
+          "wilson_ci_low": 0.30140830066923496,
+          "wilson_ci_high": 0.40896697088996514,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.4766666666666667,
+          "latency_ms": 2.1625633333330065
+        }
+      },
+      "paired_diffs": {
+        "D_vs_E": {
+          "mean": -0.013333333333333334,
+          "ci_low": -0.03666666666666667,
+          "ci_high": 0.01,
+          "excludes_zero": false
+        },
+        "D_prime_vs_E": {
+          "mean": -0.006666666666666667,
+          "ci_low": -0.03333333333333333,
+          "ci_high": 0.02,
+          "excludes_zero": false
+        },
+        "D_vs_strongest": {
+          "baseline": "Method E': Iterative Text (RRF k=60)",
+          "mean": -0.023333333333333334,
+          "ci_low": -0.05,
+          "ci_high": 0.0,
+          "excludes_zero": false
+        },
+        "D_prime_vs_strongest": {
+          "baseline": "Method E': Iterative Text (RRF k=60)",
+          "mean": -0.016666666666666666,
+          "ci_low": -0.04,
+          "ci_high": 0.006666666666666667,
+          "excludes_zero": false
+        },
+        "D_vs_A": {
+          "mean": 0.023333333333333334,
+          "ci_low": -0.016666666666666666,
+          "ci_high": 0.06333333333333334,
+          "excludes_zero": false
+        },
+        "D_prime_vs_A": {
+          "mean": 0.03,
+          "ci_low": -0.01,
+          "ci_high": 0.07,
+          "excludes_zero": false
+        },
+        "G2_to_E_vs_strongest": {
+          "mean": -0.023333333333333334,
+          "ci_low": -0.07,
+          "ci_high": 0.023333333333333334,
+          "excludes_zero": false
+        }
+      },
+      "question_type_breakdown": {
+        "comparison": {
+          "count": 0,
+          "flag_n_less_30": true,
+          "scores": {
+            "Method A: FlatCosine": 0.0,
+            "Method B: Hopfield Control (n=1)": 0.0,
+            "Method C: Hopfield Residual (beta=300.0, iter=1)": 0.0,
+            "Method D: Designed Multi-Hop Hopfield (w=16.0)": 0.0,
+            "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": 0.0,
+            "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": 0.0,
+            "Method E: Iterative Text Baseline": 0.0,
+            "Method E': Iterative Text (RRF k=60)": 0.0,
+            "Method F: Rocchio PRF (alpha=0.8, k=1)": 0.0,
+            "Method G1: BM25": 0.0,
+            "Method G2: HybridRRF": 0.0,
+            "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.0,
+            "Method H: Oracle hop-1 for vector mixing (w=16.0)": 0.0,
+            "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": 0.0,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.0,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.0
+          }
+        },
+        "bridge": {
+          "count": 300,
+          "flag_n_less_30": false,
+          "scores": {
+            "Method A: FlatCosine": 0.23666666666666666,
+            "Method B: Hopfield Control (n=1)": 0.23666666666666666,
+            "Method C: Hopfield Residual (beta=300.0, iter=1)": 0.19,
+            "Method D: Designed Multi-Hop Hopfield (w=16.0)": 0.26,
+            "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": 0.26666666666666666,
+            "Method D Ablation: Rocchio k=1 + Masking (alpha=16.0)": 0.26,
+            "Method E: Iterative Text Baseline": 0.2733333333333333,
+            "Method E': Iterative Text (RRF k=60)": 0.2833333333333333,
+            "Method F: Rocchio PRF (alpha=0.8, k=1)": 0.19333333333333333,
+            "Method G1: BM25": 0.07666666666666666,
+            "Method G2: HybridRRF": 0.17,
+            "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.26,
+            "Method H: Oracle hop-1 for vector mixing (w=16.0)": 0.17333333333333334,
+            "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": 0.32666666666666666,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.29333333333333333,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.35333333333333333
+          }
+        }
+      },
+      "replication_gate": {
+        "pass_a": true,
+        "pass_e": true,
+        "pass_de": true,
+        "overall_pass": true
+      }
+    },
+    "2WikiMultiHopQA": {
+      "corpus_size": 3196,
+      "corpus_sha256": "94f898ad6636ab4dc938167d1d2ca389b71d60a26ba4897b3d7b3d3ddb18229b",
+      "dev_queries_count": 200,
+      "test_queries_count": 300,
+      "skipped_invalid_dev": 0,
+      "skipped_invalid_test": 0,
+      "dev_scores": {
+        "Method A: FlatCosine": 0.39,
+        "Method B: Hopfield Control (n=1)": 0.39,
+        "Method C: Hopfield Residual (beta=30.0, iter=1)": 0.385,
+        "Method D: Designed Multi-Hop Hopfield (w=4.0)": 0.475,
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": 0.48,
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=4.0)": 0.475,
+        "Method E: Iterative Text Baseline": 0.48,
+        "Method E': Iterative Text (RRF k=60)": 0.495,
+        "Method F: Rocchio PRF (alpha=0.3, k=1)": 0.405,
+        "Method G1: BM25": 0.27,
+        "Method G2: HybridRRF": 0.36,
+        "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.51,
+        "Method H: Oracle hop-1 for vector mixing (w=4.0)": 0.375,
+        "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": 0.625,
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.54,
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.635
+      },
+      "strongest_dev_baseline": "Baseline G2->E: Hybrid first stage then iterative text (RRF)",
+      "test_results": {
+        "Method A: FlatCosine": {
+          "all_in_10": 0.4266666666666667,
+          "wilson_ci_low": 0.3719735758386311,
+          "wilson_ci_high": 0.4832140599409689,
+          "hop1_in_10": 0.7,
+          "hop2_in_10": 0.72,
+          "latency_ms": 0.42785266666669486
+        },
+        "Method B: Hopfield Control (n=1)": {
+          "all_in_10": 0.4266666666666667,
+          "wilson_ci_low": 0.3719735758386311,
+          "wilson_ci_high": 0.4832140599409689,
+          "hop1_in_10": 0.7,
+          "hop2_in_10": 0.72,
+          "latency_ms": 0.4340976666662755
+        },
+        "Method C: Hopfield Residual (beta=30.0, iter=1)": {
+          "all_in_10": 0.4266666666666667,
+          "wilson_ci_low": 0.3719735758386311,
+          "wilson_ci_high": 0.4832140599409689,
+          "hop1_in_10": 0.69,
+          "hop2_in_10": 0.6966666666666667,
+          "latency_ms": 0.7633996666663734
+        },
+        "Method D: Designed Multi-Hop Hopfield (w=4.0)": {
+          "all_in_10": 0.5,
+          "wilson_ci_low": 0.4437795161339169,
+          "wilson_ci_high": 0.5562204838660831,
+          "hop1_in_10": 0.7366666666666667,
+          "hop2_in_10": 0.76,
+          "latency_ms": 0.9711063333331064
+        },
+        "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": {
+          "all_in_10": 0.5233333333333333,
+          "wilson_ci_low": 0.466878323217167,
+          "wilson_ci_high": 0.5791983381256874,
+          "hop1_in_10": 0.7466666666666667,
+          "hop2_in_10": 0.7666666666666667,
+          "latency_ms": 0.9913253333328005
+        },
+        "Method D Ablation: Rocchio k=1 + Masking (alpha=4.0)": {
+          "all_in_10": 0.5,
+          "wilson_ci_low": 0.4437795161339169,
+          "wilson_ci_high": 0.5562204838660831,
+          "hop1_in_10": 0.7366666666666667,
+          "hop2_in_10": 0.76,
+          "latency_ms": 0.8049960000001496
+        },
+        "Method E: Iterative Text Baseline": {
+          "all_in_10": 0.55,
+          "wilson_ci_low": 0.4934256045239535,
+          "wilson_ci_high": 0.6053100983535921,
+          "hop1_in_10": 0.7666666666666667,
+          "hop2_in_10": 0.7933333333333333,
+          "latency_ms": 0.4180016666668962
+        },
+        "Method E': Iterative Text (RRF k=60)": {
+          "all_in_10": 0.55,
+          "wilson_ci_low": 0.4934256045239535,
+          "wilson_ci_high": 0.6053100983535921,
+          "hop1_in_10": 0.7733333333333333,
+          "hop2_in_10": 0.77,
+          "latency_ms": 0.660917333332994
+        },
+        "Method F: Rocchio PRF (alpha=0.3, k=1)": {
+          "all_in_10": 0.44,
+          "wilson_ci_low": 0.38493919498482354,
+          "wilson_ci_high": 0.49657796156212186,
+          "hop1_in_10": 0.71,
+          "hop2_in_10": 0.7133333333333334,
+          "latency_ms": 0.9162893333329217
+        },
+        "Method G1: BM25": {
+          "all_in_10": 0.2833333333333333,
+          "wilson_ci_low": 0.2353308526310286,
+          "wilson_ci_high": 0.33681443489960794,
+          "hop1_in_10": 0.57,
+          "hop2_in_10": 0.5966666666666667,
+          "latency_ms": 14.184697666666276
+        },
+        "Method G2: HybridRRF": {
+          "all_in_10": 0.4066666666666667,
+          "wilson_ci_low": 0.3526017598634212,
+          "wilson_ci_high": 0.46309159476516065,
+          "hop1_in_10": 0.69,
+          "hop2_in_10": 0.7,
+          "latency_ms": 24.377926000000418
+        },
+        "Baseline G2->E: Hybrid first stage then iterative text (RRF)": {
+          "all_in_10": 0.57,
+          "wilson_ci_low": 0.513441160762328,
+          "wilson_ci_high": 0.6247888232662354,
+          "hop1_in_10": 0.7866666666666666,
+          "hop2_in_10": 0.79,
+          "latency_ms": 24.010825666665976
+        },
+        "Method H: Oracle hop-1 for vector mixing (w=4.0)": {
+          "all_in_10": 0.44666666666666666,
+          "wilson_ci_low": 0.39143715496049114,
+          "wilson_ci_high": 0.503244761970127,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.4666666666666667,
+          "latency_ms": 0.7161919999998645
+        },
+        "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": {
+          "all_in_10": 0.6833333333333333,
+          "wilson_ci_low": 0.628659261236736,
+          "wilson_ci_high": 0.7333716493142638,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.77,
+          "latency_ms": 1.199522333334547
+        },
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": {
+          "all_in_10": 0.6033333333333334,
+          "wilson_ci_low": 0.5470046178899679,
+          "wilson_ci_high": 0.6570491680569592,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.6766666666666666,
+          "latency_ms": 0.4118596666664113
+        },
+        "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": {
+          "all_in_10": 0.7,
+          "wilson_ci_low": 0.6458824752950584,
+          "wilson_ci_high": 0.749060336215123,
+          "hop1_in_10": 1.0,
+          "hop2_in_10": 0.7833333333333333,
+          "latency_ms": 1.057516333332084
+        }
+      },
+      "paired_diffs": {
+        "D_vs_E": {
+          "mean": -0.05,
+          "ci_low": -0.08333333333333333,
+          "ci_high": -0.02,
+          "excludes_zero": true
+        },
+        "D_prime_vs_E": {
+          "mean": -0.02666666666666667,
+          "ci_low": -0.056666666666666664,
+          "ci_high": 0.0033333333333333335,
+          "excludes_zero": false
+        },
+        "D_vs_strongest": {
+          "baseline": "Baseline G2->E: Hybrid first stage then iterative text (RRF)",
+          "mean": -0.07,
+          "ci_low": -0.11666666666666667,
+          "ci_high": -0.023333333333333334,
+          "excludes_zero": true
+        },
+        "D_prime_vs_strongest": {
+          "baseline": "Baseline G2->E: Hybrid first stage then iterative text (RRF)",
+          "mean": -0.04666666666666667,
+          "ci_low": -0.08666666666666667,
+          "ci_high": -0.006666666666666667,
+          "excludes_zero": true
+        },
+        "D_vs_A": {
+          "mean": 0.07333333333333333,
+          "ci_low": 0.02666666666666667,
+          "ci_high": 0.12,
+          "excludes_zero": true
+        },
+        "D_prime_vs_A": {
+          "mean": 0.09666666666666666,
+          "ci_low": 0.05333333333333334,
+          "ci_high": 0.14,
+          "excludes_zero": true
+        },
+        "G2_to_E_vs_strongest": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "excludes_zero": false
+        }
+      },
+      "question_type_breakdown": {
+        "comparison": {
+          "count": 129,
+          "flag_n_less_30": false,
+          "scores": {
+            "Method A: FlatCosine": 0.4883720930232558,
+            "Method B: Hopfield Control (n=1)": 0.4883720930232558,
+            "Method C: Hopfield Residual (beta=30.0, iter=1)": 0.31007751937984496,
+            "Method D: Designed Multi-Hop Hopfield (w=4.0)": 0.4108527131782946,
+            "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": 0.4418604651162791,
+            "Method D Ablation: Rocchio k=1 + Masking (alpha=4.0)": 0.4108527131782946,
+            "Method E: Iterative Text Baseline": 0.4496124031007752,
+            "Method E': Iterative Text (RRF k=60)": 0.4573643410852713,
+            "Method F: Rocchio PRF (alpha=0.3, k=1)": 0.4108527131782946,
+            "Method G1: BM25": 0.43410852713178294,
+            "Method G2: HybridRRF": 0.5348837209302325,
+            "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.5038759689922481,
+            "Method H: Oracle hop-1 for vector mixing (w=4.0)": 0.07751937984496124,
+            "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": 0.5116279069767442,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.32558139534883723,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.5426356589147286
+          }
+        },
+        "bridge": {
+          "count": 171,
+          "flag_n_less_30": false,
+          "scores": {
+            "Method A: FlatCosine": 0.38011695906432746,
+            "Method B: Hopfield Control (n=1)": 0.38011695906432746,
+            "Method C: Hopfield Residual (beta=30.0, iter=1)": 0.5146198830409356,
+            "Method D: Designed Multi-Hop Hopfield (w=4.0)": 0.5672514619883041,
+            "Method D': Designed Multi-Hop Hopfield (RRF k=60) (w=4.0)": 0.5847953216374269,
+            "Method D Ablation: Rocchio k=1 + Masking (alpha=4.0)": 0.5672514619883041,
+            "Method E: Iterative Text Baseline": 0.6257309941520468,
+            "Method E': Iterative Text (RRF k=60)": 0.6198830409356725,
+            "Method F: Rocchio PRF (alpha=0.3, k=1)": 0.4619883040935672,
+            "Method G1: BM25": 0.1695906432748538,
+            "Method G2: HybridRRF": 0.30994152046783624,
+            "Baseline G2->E: Hybrid first stage then iterative text (RRF)": 0.6198830409356725,
+            "Method H: Oracle hop-1 for vector mixing (w=4.0)": 0.7251461988304093,
+            "Method H': Oracle hop-1 (RRF k=60) (w=4.0)": 0.8128654970760234,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (max-cosine)": 0.8128654970760234,
+            "Baseline E-oracle: Iterative text with TRUE hop-1 (RRF k=60)": 0.8187134502923976
+          }
+        }
+      },
+      "replication_gate": {
+        "pass_a": true,
+        "pass_e": true,
+        "pass_de": true,
+        "overall_pass": true
+      }
+    }
+  },
+  "gate_passed_all": true
+}
